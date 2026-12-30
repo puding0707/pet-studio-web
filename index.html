@@ -73,7 +73,7 @@
   <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6 sm:space-y-8">
     <!-- 主視覺與品牌自傳大區塊 -->
     <section class="rounded-[28px] bg-white border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] overflow-hidden">
-      <!-- 上半部：品牌自傳與官方 LINE 預約卡 -->
+      <!-- 上半部：品牌自傳與 LINE 預約卡 -->
       <div class="p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
         <div class="space-y-4 max-w-2xl">
           <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#6e6e73]">
@@ -117,23 +117,29 @@
         <!-- 右側快速預約卡 -->
         <div class="bg-[#f5f5f7] border border-black/[0.05] rounded-2xl p-5 sm:p-6 lg:w-72 shrink-0 space-y-3.5">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73]">官方 LINE 真人預約</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73]">LINE 真人預約</span>
             <span class="inline-flex items-center gap-1 text-[11px] font-medium text-[#1d1d1f]">
               <span class="w-1.5 h-1.5 rounded-full bg-[#06c755]"></span>
               真人回覆
             </span>
           </div>
-          <div class="text-xl font-semibold tracking-tight text-[#1d1d1f]">@wks8271u</div>
+          <div class="text-xl font-semibold tracking-tight text-[#1d1d1f]">彼特 LINE 聯絡</div>
           <p class="text-xs text-[#6e6e73] leading-relaxed">
-            下方挑選品項加入購物車，一鍵帶出明細與總金額傳 LINE，預約與估價都最快。
+            下方挑選品項加入購物車，一鍵複製明細與總金額後開啟 LINE 傳給彼特，預約與估價都最快。
           </p>
           <div class="flex gap-2 pt-1">
             <button onclick="openCartDrawer()" class="flex-1 py-2.5 px-3.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-xs transition active:scale-[0.98]">
               查看購物車
             </button>
-            <button onclick="copyLineId()" class="py-2.5 px-3.5 rounded-full bg-white hover:bg-[#ebebef] text-[#1d1d1f] border border-black/[0.08] font-medium text-xs transition active:scale-[0.98]">
-              複製 ID
-            </button>
+            <a
+              href="https://line.me/ti/p/5kuLZnyOes"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="copyOrderSilentlyIfNotEmpty()"
+              class="py-2.5 px-3.5 rounded-full bg-[#06c755] hover:bg-[#05b34c] text-white font-medium text-xs transition active:scale-[0.98] flex items-center justify-center"
+            >
+              加 LINE
+            </a>
           </div>
         </div>
       </div>
@@ -169,7 +175,7 @@
             <div class="text-[11px] font-semibold tracking-wider text-[#0071e3]">03</div>
             <h2 class="text-sm font-semibold text-[#1d1d1f] leading-snug">配件與施工一次到位</h2>
             <p class="text-xs text-[#6e6e73] leading-relaxed">
-              保貼、傳輸線、保護殼與清潔不只賣料，更顧貼合度與耐用度；購物車一鍵帶出品項與金額傳 LINE @wks8271u 最快。
+              保貼、傳輸線、保護殼與清潔不只賣料，更顧貼合度與耐用度；購物車一鍵帶出品項與金額直接傳 LINE 預約最快。
             </p>
           </div>
 
@@ -187,7 +193,7 @@
             <div class="text-[11px] font-semibold tracking-wider text-[#0071e3]">05</div>
             <h2 class="text-sm font-semibold text-[#1d1d1f] leading-snug">真人回覆、售後找得到人</h2>
             <p class="text-xs text-[#6e6e73] leading-relaxed">
-              不是罐頭客服或免洗攤位，有任何問題直接回 @wks8271u，後續使用狀況都有專人接手處理。
+              不是罐頭客服或免洗攤位，有任何問題直接回 LINE 找彼特，後續使用狀況都有專人接手處理。
             </p>
           </div>
         </div>
@@ -305,7 +311,7 @@
 
     <!-- 資料同步狀態列 -->
     <footer class="pt-2 pb-6 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#86868b] px-1">
-      <div>彼特到府工作室｜彼特通訊工作室（官方 LINE：@wks8271u）</div>
+      <div>彼特到府工作室｜彼特通訊工作室（<a href="https://line.me/ti/p/5kuLZnyOes" target="_blank" rel="noopener noreferrer" class="underline decoration-black/20 hover:text-[#1d1d1f] transition">加入彼特 LINE</a>）</div>
       <div id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black/[0.06] text-[#6e6e73] font-medium">
         <span class="w-1.5 h-1.5 rounded-full bg-[#0071e3] animate-pulse"></span>
         <span>正在同步最新雲端報價...</span>
@@ -343,7 +349,7 @@
           複製訂單
         </button>
         <a
-          href="https://line.me/R/ti/p/@wks8271u"
+          href="https://line.me/ti/p/5kuLZnyOes"
           target="_blank"
           rel="noopener noreferrer"
           onclick="copyOrderSilentlyIfNotEmpty()"
@@ -362,7 +368,7 @@
       <div class="px-6 py-4 border-b border-black/[0.06] flex items-center justify-between bg-[#fbfbfd]">
         <div>
           <h3 class="text-lg font-semibold tracking-tight text-[#1d1d1f]">購物車</h3>
-          <p class="text-xs text-[#6e6e73]">調整數量或填寫備註後，一鍵複製並傳送至 LINE（@wks8271u）</p>
+          <p class="text-xs text-[#6e6e73]">調整數量或填寫備註後，一鍵複製並傳送至彼特 LINE</p>
         </div>
         <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#6e6e73] hover:text-[#1d1d1f] text-sm font-medium flex items-center justify-center transition">
           ✕
@@ -419,7 +425,7 @@
             一鍵複製訂單
           </button>
           <a
-            href="https://line.me/R/ti/p/@wks8271u"
+            href="https://line.me/ti/p/5kuLZnyOes"
             target="_blank"
             rel="noopener noreferrer"
             onclick="copyOrderSilentlyIfNotEmpty()"
@@ -972,8 +978,8 @@
     }
 
     function copyLineId() {
-      navigator.clipboard?.writeText("@wks8271u");
-      showToast("已複製官方 LINE ID：@wks8271u");
+      navigator.clipboard?.writeText("https://line.me/ti/p/5kuLZnyOes");
+      showToast("已複製彼特 LINE 加好友連結");
     }
 
     function getCartItemQty(key) {
@@ -1197,7 +1203,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       const preview = document.getElementById("orderMessagePreview");
       if (preview) preview.value = msg;
       navigator.clipboard?.writeText(msg);
-      showToast("已一鍵複製訂單與總金額，可直接貼到 LINE（@wks8271u）");
+      showToast("已一鍵複製訂單與總金額，可直接貼到彼特 LINE");
     }
 
     function quickCopyOrder() {
