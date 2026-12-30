@@ -9,14 +9,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --apple-bg: #f5f5f7;
+      --apple-surface: #ffffff;
+      --apple-text: #1d1d1f;
+      --apple-muted: #6e6e73;
+      --apple-blue: #0071e3;
+      --apple-blue-hover: #0077ed;
+    }
     body {
-      font-family: 'Inter', 'Noto Sans TC', sans-serif;
-      color: #0f172a;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.24), transparent 36%),
-        radial-gradient(circle at 88% 14%, rgba(37, 99, 235, 0.22), transparent 40%),
-        linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 38%, #f8fafc 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Sans TC', sans-serif;
+      color: #1d1d1f;
+      background-color: #f5f5f7;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       -webkit-tap-highlight-color: transparent;
     }
     .no-scrollbar::-webkit-scrollbar {
@@ -26,198 +33,194 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    .hero-tech-gradient {
-      background:
-        radial-gradient(ellipse at 78% 25%, rgba(125, 211, 252, 0.35), transparent 48%),
-        radial-gradient(ellipse at 15% 85%, rgba(14, 165, 233, 0.35), transparent 52%),
-        linear-gradient(125deg, #071e46 0%, #0b3a82 38%, #0284c7 76%, #38bdf8 100%);
+    .apple-card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .ribbon-wave {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
+    .apple-card:hover {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 0, 0, 0.1);
     }
   </style>
 </head>
 <body class="pb-32">
   <!-- 頂部導覽列 -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 border-b border-sky-100">
-    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-2.5">
-        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-700 via-sky-600 to-cyan-400 text-white font-black flex items-center justify-center shadow-md shadow-sky-500/25">
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-white/80 border-b border-black/[0.06]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="w-8 h-8 rounded-lg bg-[#1d1d1f] text-white text-sm font-semibold flex items-center justify-center tracking-tight">
           P
         </span>
         <div>
-          <div class="text-sm sm:text-base font-black tracking-tight text-slate-900 leading-none">
-            彼特到府工作室 <span class="text-sky-600 font-bold">｜彼特通訊工作室</span>
+          <div class="text-sm sm:text-[15px] font-semibold tracking-tight text-[#1d1d1f] leading-none">
+            彼特到府工作室 <span class="text-[#6e6e73] font-normal">｜彼特通訊工作室</span>
           </div>
-          <div class="text-[11px] text-slate-500 mt-0.5">大台中到府服務・安心保固・快速預約</div>
+          <div class="text-[11px] text-[#86868b] mt-0.5">大里永隆里核心・大台中到府服務・真人售後</div>
         </div>
       </a>
-      <button onclick="openCartDrawer()" class="relative px-3.5 py-1.5 rounded-full bg-gradient-to-r from-blue-700 to-sky-500 text-white text-xs sm:text-sm font-bold shadow-sm hover:opacity-95 active:scale-95 transition flex items-center gap-1.5">
-        <span>🛒 購物車</span>
-        <span id="headerCartBadge" class="px-1.5 py-0.2 rounded-full bg-white text-blue-800 text-[11px] font-black">0</span>
+      <button onclick="openCartDrawer()" class="relative px-3.5 py-1.5 rounded-full bg-[#1d1d1f] hover:bg-[#323236] text-white text-xs font-medium active:scale-95 transition flex items-center gap-2">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span>購物車</span>
+        <span id="headerCartBadge" class="min-w-4 h-4 px-1 rounded-full bg-white text-[#1d1d1f] text-[10px] font-bold flex items-center justify-center">0</span>
       </button>
     </div>
   </header>
 
-  <main id="top" class="max-w-5xl mx-auto px-4 pt-4 space-y-6">
-    <!-- 主視覺橫幅區 -->
-    <section class="relative rounded-3xl hero-tech-gradient text-white shadow-xl shadow-sky-900/15 overflow-hidden border border-sky-300/30">
-      <div class="ribbon-wave opacity-45">
-        <svg viewBox="0 0 1200 420" fill="none" class="w-full h-full object-cover" preserveAspectRatio="none">
-          <path d="M-80 340 C 220 120, 520 420, 860 150 C 1020 30, 1140 90, 1280 40" stroke="url(#g1)" stroke-width="46" stroke-linecap="round"/>
-          <path d="M-60 90 C 260 280, 580 20, 920 260 C 1060 360, 1160 290, 1280 230" stroke="url(#g2)" stroke-width="26" stroke-linecap="round"/>
-          <defs>
-            <linearGradient id="g1" x1="0" y1="0" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.75"/>
-              <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#0284c7" stop-opacity="0.7"/>
-            </linearGradient>
-            <linearGradient id="g2" x1="1200" y1="0" x2="0" y2="400" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.65"/>
-              <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.25"/>
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
-      <div class="relative z-10 p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6 sm:space-y-8">
+    <!-- 主視覺與品牌自傳大區塊 -->
+    <section class="rounded-[28px] bg-white border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] overflow-hidden">
+      <!-- 上半部：品牌自傳與官方 LINE 預約卡 -->
+      <div class="p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
         <div class="space-y-4 max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs font-bold text-sky-100">
-            <span>手機攝影聊洗車</span>
-            <span>・</span>
+          <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#6e6e73]">
             <span>彼特通訊工作室</span>
+            <span class="text-black/20">•</span>
+            <span>大里永隆里核心・大台中到府服務</span>
           </div>
 
-          <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight drop-shadow">
+          <h1 class="text-3xl sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.15] text-[#1d1d1f]">
             彼特到府工作室
-            <span class="block text-base sm:text-xl font-bold text-sky-200 mt-1.5">
-              保貼類・傳輸線類・保護殼類・五匹車架配件
+            <span class="block text-base sm:text-xl font-medium text-[#6e6e73] mt-2 tracking-[-0.01em]">
+              把門市的專業手藝與透明報價，直接帶到你面前。
             </span>
           </h1>
 
-          <!-- 四大特色徽章 -->
-          <div class="flex flex-wrap gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-950/55 border border-sky-300/30 text-xs font-bold text-white">
-              <span class="w-4 h-4 rounded-full bg-sky-400 text-slate-950 flex items-center justify-center text-[10px] font-black">✓</span>
-              10年經驗
+          <p class="text-sm sm:text-[15px] text-[#424245] leading-relaxed max-w-xl">
+            以大里區永隆里為核心出發，服務整個大台中。我們不走免洗攤位或罐頭話術——從到府貼膜、配件選配、手機檢測維修到中古機實務估價，堅持先講清楚報價再動手，做完更由真人直接負責售後，讓你省下跑門市排隊的時間，也用得更安心。
+          </p>
+
+          <!-- 精簡核心標籤 -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f5f7] text-xs font-medium text-[#1d1d1f]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0071e3]"></span>
+              大里永隆里核心
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-950/55 border border-sky-300/30 text-xs font-bold text-white">
-              <span class="w-4 h-4 rounded-full bg-sky-400 text-slate-950 flex items-center justify-center text-[10px] font-black">✓</span>
-              線上諮詢
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f5f7] text-xs font-medium text-[#1d1d1f]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0071e3]"></span>
+              先報價再動手
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-950/55 border border-sky-300/30 text-xs font-bold text-white">
-              <span class="w-4 h-4 rounded-full bg-sky-400 text-slate-950 flex items-center justify-center text-[10px] font-black">✓</span>
-              透明報價
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f5f7] text-xs font-medium text-[#1d1d1f]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0071e3]"></span>
+              中古機實務估價
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-950/55 border border-sky-300/30 text-xs font-bold text-white">
-              <span class="w-4 h-4 rounded-full bg-sky-400 text-slate-950 flex items-center justify-center text-[10px] font-black">✓</span>
-              預約到府
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f5f7] text-xs font-medium text-[#1d1d1f]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#06c755]"></span>
+              真人回覆售後
             </span>
           </div>
-
-          <p class="text-xs sm:text-sm text-sky-100/95 leading-relaxed">
-            攜帶專業工具到府服務，先確認型號與透明報價再施作。預約貼膜享全機清潔服務，可依下方大類別快速挑選商品加入購物車並計算總金額。
-          </p>
         </div>
 
         <!-- 右側快速預約卡 -->
-        <div class="bg-white/12 backdrop-blur-md border border-white/25 rounded-2xl p-4 sm:p-5 lg:w-72 shrink-0 space-y-3">
+        <div class="bg-[#f5f5f7] border border-black/[0.05] rounded-2xl p-5 sm:p-6 lg:w-72 shrink-0 space-y-3.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-200">官方 LINE 預約</span>
-            <span class="px-2 py-0.5 rounded-md bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 text-[11px] font-bold">
-              快速到府
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73]">官方 LINE 真人預約</span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-medium text-[#1d1d1f]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#06c755]"></span>
+              真人回覆
             </span>
           </div>
-          <div class="text-lg font-black tracking-wide text-white">@wks8271u</div>
-          <p class="text-xs text-sky-100/90 leading-relaxed">
-            把想要的商品加入購物車並自動算好總金額，一鍵複製或開啟 LINE 即可直接傳送。
+          <div class="text-xl font-semibold tracking-tight text-[#1d1d1f]">@wks8271u</div>
+          <p class="text-xs text-[#6e6e73] leading-relaxed">
+            下方挑選品項加入購物車，一鍵帶出明細與總金額傳 LINE，預約與估價都最快。
           </p>
           <div class="flex gap-2 pt-1">
-            <button onclick="openCartDrawer()" class="flex-1 py-2.5 px-3 rounded-xl bg-white text-blue-900 font-black text-xs sm:text-sm hover:bg-sky-50 transition shadow">
-              查看購物車總計
+            <button onclick="openCartDrawer()" class="flex-1 py-2.5 px-3.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-xs transition active:scale-[0.98]">
+              查看購物車
             </button>
-            <button onclick="copyLineId()" class="py-2.5 px-3 rounded-xl bg-sky-950/60 hover:bg-sky-950/80 text-white border border-white/25 font-bold text-xs transition">
+            <button onclick="copyLineId()" class="py-2.5 px-3.5 rounded-full bg-white hover:bg-[#ebebef] text-[#1d1d1f] border border-black/[0.08] font-medium text-xs transition active:scale-[0.98]">
               複製 ID
             </button>
           </div>
         </div>
       </div>
 
-      <!-- 主視覺底部資訊條 -->
-      <div class="relative z-10 bg-slate-950/55 backdrop-blur-sm border-t border-white/15 px-5 py-2.5 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs font-bold text-sky-100">
-        <div>📍 大台中到府服務</div>
-        <div class="hidden sm:block text-sky-400/60">|</div>
-        <div>🛡️ 安心保固</div>
-        <div class="hidden sm:block text-sky-400/60">|</div>
-        <div>⚡ 快速預約（LINE：@wks8271u）</div>
-      </div>
-    </section>
-
-    <!-- 四大核心服務卡片 -->
-    <section aria-label="四大服務亮點" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <div class="bg-white rounded-2xl p-4 border border-sky-100 shadow-sm hover:shadow-md hover:border-sky-300 transition">
-        <div class="w-11 h-11 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-xl mb-3">
-          🔬
+      <!-- 下半部：五大服務堅持（Apple 風格極簡 Bento 網格） -->
+      <div class="border-t border-black/[0.06] bg-[#fbfbfd] p-6 sm:px-10 sm:py-8">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">Why Peter Studio・五大服務承諾</span>
+          <span class="hidden sm:inline text-xs text-[#86868b]">大里永隆里・大台中約點到府</span>
         </div>
-        <div class="font-black text-sm sm:text-base text-slate-900">攜帶專業工具</div>
-        <div class="text-xs text-slate-600 mt-1 leading-relaxed">專業貼膜服務，精準對位、減少氣泡入塵。</div>
-      </div>
 
-      <div class="bg-white rounded-2xl p-4 border border-sky-100 shadow-sm hover:shadow-md hover:border-sky-300 transition">
-        <div class="w-11 h-11 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-xl mb-3">
-          🛠️
-        </div>
-        <div class="font-black text-sm sm:text-base text-slate-900">線上專業諮詢</div>
-        <div class="text-xs text-slate-600 mt-1 leading-relaxed">透明報價、先報價再服務，型號與配件一次確認。</div>
-      </div>
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-3.5">
+          <!-- 01 -->
+          <div class="md:col-span-2 rounded-2xl bg-white border border-black/[0.06] p-4 sm:p-5 space-y-1.5">
+            <div class="text-[11px] font-semibold tracking-wider text-[#0071e3]">01</div>
+            <h2 class="text-sm font-semibold text-[#1d1d1f] leading-snug">大里＆大台中到府服務，不用跑門市排隊</h2>
+            <p class="text-xs text-[#6e6e73] leading-relaxed">
+              以大里區永隆里為核心，支援約點到府貼膜、檢測與配件交付，省去塞車與等待時間。
+            </p>
+          </div>
 
-      <div class="bg-white rounded-2xl p-4 border border-sky-100 shadow-sm hover:shadow-md hover:border-sky-300 transition">
-        <div class="w-11 h-11 rounded-xl bg-cyan-50 border border-cyan-200 flex items-center justify-center text-xl mb-3">
-          🧰
-        </div>
-        <div class="font-black text-sm sm:text-base text-slate-900">豐富品牌配件</div>
-        <div class="text-xs text-slate-600 mt-1 leading-relaxed">保貼類、傳輸線類、保護殼類、五匹車架配件洽詢訂購。</div>
-      </div>
+          <!-- 02 -->
+          <div class="md:col-span-2 rounded-2xl bg-white border border-black/[0.06] p-4 sm:p-5 space-y-1.5">
+            <div class="text-[11px] font-semibold tracking-wider text-[#0071e3]">02</div>
+            <h2 class="text-sm font-semibold text-[#1d1d1f] leading-snug">先講清楚、再動手，報價透明不灌水</h2>
+            <p class="text-xs text-[#6e6e73] leading-relaxed">
+              保護貼規格、傳輸線長度定價（如 cowhorn 1m / 2m）、配件與維修項目先確認再施作，現場不亂加價。
+            </p>
+          </div>
 
-      <div class="bg-white rounded-2xl p-4 border border-sky-100 shadow-sm hover:shadow-md hover:border-sky-300 transition">
-        <div class="w-11 h-11 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-xl mb-3">
-          ✨
+          <!-- 03 -->
+          <div class="md:col-span-2 rounded-2xl bg-white border border-black/[0.06] p-4 sm:p-5 space-y-1.5">
+            <div class="text-[11px] font-semibold tracking-wider text-[#0071e3]">03</div>
+            <h2 class="text-sm font-semibold text-[#1d1d1f] leading-snug">配件與施工一次到位</h2>
+            <p class="text-xs text-[#6e6e73] leading-relaxed">
+              保貼、傳輸線、保護殼與清潔不只賣料，更顧貼合度與耐用度；購物車一鍵帶出品項與金額傳 LINE @wks8271u 最快。
+            </p>
+          </div>
+
+          <!-- 04 -->
+          <div class="md:col-span-3 rounded-2xl bg-white border border-black/[0.06] p-4 sm:p-5 space-y-1.5">
+            <div class="text-[11px] font-semibold tracking-wider text-[#0071e3]">04</div>
+            <h2 class="text-sm font-semibold text-[#1d1d1f] leading-snug">中古機估價＆收購實務派</h2>
+            <p class="text-xs text-[#6e6e73] leading-relaxed">
+              依實際機況、電池健康度、外觀與配件完整度給出合理區間，實話實說、不玩話術套路。
+            </p>
+          </div>
+
+          <!-- 05 -->
+          <div class="md:col-span-3 rounded-2xl bg-white border border-black/[0.06] p-4 sm:p-5 space-y-1.5">
+            <div class="text-[11px] font-semibold tracking-wider text-[#0071e3]">05</div>
+            <h2 class="text-sm font-semibold text-[#1d1d1f] leading-snug">真人回覆、售後找得到人</h2>
+            <p class="text-xs text-[#6e6e73] leading-relaxed">
+              不是罐頭客服或免洗攤位，有任何問題直接回 @wks8271u，後續使用狀況都有專人接手處理。
+            </p>
+          </div>
         </div>
-        <div class="font-black text-sm sm:text-base text-slate-900">預約貼膜即享</div>
-        <div class="text-xs text-slate-600 mt-1 leading-relaxed">全機清潔服務，讓機身與邊角縫隙清爽乾淨。</div>
       </div>
     </section>
 
     <!-- 大類別切換列（保貼類 / 傳輸線類 / 保護殼類 / 車架配件） -->
-    <nav aria-label="商品大類別" class="bg-white/95 rounded-2xl p-2.5 border border-sky-100 shadow-sm flex items-center gap-2 overflow-x-auto no-scrollbar">
-      <button id="mainCat-all" onclick="setMainCategory('all')" class="main-cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition bg-blue-700 text-white shadow-xs">
+    <nav aria-label="商品大類別" class="bg-white/90 backdrop-blur-md rounded-full p-1.5 border border-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.03)] flex items-center gap-1 overflow-x-auto no-scrollbar">
+      <button id="mainCat-all" onclick="setMainCategory('all')" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-[#1d1d1f] text-white">
         全部商品
       </button>
-      <button id="mainCat-protector" onclick="setMainCategory('protector')" class="main-cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition bg-slate-50 text-slate-700 hover:bg-sky-50 hover:text-sky-700">
-        🛡️ 保貼類
+      <button id="mainCat-protector" onclick="setMainCategory('protector')" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
+        保貼類
       </button>
-      <button id="mainCat-cable" onclick="setMainCategory('cable')" class="main-cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition bg-slate-50 text-slate-700 hover:bg-sky-50 hover:text-sky-700">
-        🔌 傳輸線類
+      <button id="mainCat-cable" onclick="setMainCategory('cable')" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
+        傳輸線類
       </button>
-      <button id="mainCat-case" onclick="setMainCategory('case')" class="main-cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition bg-slate-50 text-slate-700 hover:bg-sky-50 hover:text-sky-700">
-        📱 保護殼類
+      <button id="mainCat-case" onclick="setMainCategory('case')" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
+        保護殼類
       </button>
-      <button id="mainCat-mount" onclick="setMainCategory('mount')" class="main-cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition bg-slate-50 text-slate-700 hover:bg-sky-50 hover:text-sky-700">
-        🏍️ 五匹車架/配件
+      <button id="mainCat-mount" onclick="setMainCategory('mount')" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
+        五匹車架 / 配件
       </button>
     </nav>
 
     <!-- 1. 保貼類 -->
-    <section id="protectors" class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-sky-100 shadow-sm space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-100 pb-4">
+    <section id="protectors" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-black/[0.06]">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Category 01・保貼類</span>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">保貼類・報價與型號下拉選單</h2>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">01・Screen Protectors</span>
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] mt-1">保貼類・報價與型號選擇</h2>
         </div>
-        <p class="text-xs text-slate-500">在每款保護貼下方下拉選擇手機/平板型號，再點「加入購物車」</p>
+        <p class="text-xs text-[#6e6e73]">選擇手機或平板型號後加入購物車</p>
       </div>
 
       <!-- 功能篩選標籤列 -->
@@ -232,31 +235,29 @@
     </section>
 
     <!-- 2. 傳輸線類（cowhorn 1米 $250 / 2米 $350 即時切換） -->
-    <section id="cowhorn" class="bg-gradient-to-br from-slate-900 via-blue-950 to-sky-900 text-white rounded-3xl p-5 sm:p-7 shadow-lg border border-sky-400/25 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <section id="cowhorn" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-black/[0.06]">
         <div>
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-sky-400/15 border border-sky-300/30 text-[11px] font-bold text-sky-200 mb-2">
-            <span>Category 02・傳輸線類（cowhorn）</span>
-          </div>
-          <h2 class="text-xl sm:text-2xl font-black tracking-tight">傳輸線類・cowhorn 規格切換</h2>
-          <p class="text-xs sm:text-sm text-sky-100/85 mt-1">
-            切換 1 米（$250）或 2 米（$350）後點擊「加入購物車」，會自動帶入對應長度與價格。
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">02・Cables</span>
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] mt-1">傳輸線類・cowhorn</h2>
+          <p class="text-xs text-[#6e6e73] mt-1">
+            切換長度規格後加入購物車，系統將自動帶入對應金額。
           </p>
         </div>
 
-        <!-- 長度切換開關 -->
-        <div class="inline-flex p-1 rounded-2xl bg-slate-950/70 border border-white/15 self-start sm:self-auto">
+        <!-- Apple 風格分段切換開關 -->
+        <div class="inline-flex p-1 rounded-full bg-[#f5f5f7] border border-black/[0.06] self-start sm:self-auto">
           <button
             id="lenBtn1m"
             onclick="setCableLength('1m')"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition bg-sky-400 text-slate-950 shadow"
+            class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white text-[#1d1d1f] shadow-xs"
           >
             1米 $250
           </button>
           <button
             id="lenBtn2m"
             onclick="setCableLength('2m')"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition text-sky-100 hover:text-white"
+            class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f]"
           >
             2米 $350
           </button>
@@ -269,14 +270,14 @@
     </section>
 
     <!-- 3. 保護殼類 -->
-    <section id="cases" class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-sky-100 shadow-sm space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-100 pb-4">
+    <section id="cases" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-black/[0.06]">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Category 03・保護殼類</span>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">保護殼類・DEVILCASE 惡魔防摔殼 / 耳機 / 穿戴殼</h2>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">03・Cases</span>
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] mt-1">保護殼類・DEVILCASE 惡魔防摔殼</h2>
         </div>
-        <div class="text-xs text-slate-500">
-          點選卡片下方按鈕即可加入購物車自動加總
+        <div class="text-xs text-[#6e6e73]">
+          手機防摔殼、AirPods 與 Apple Watch 保護殼
         </div>
       </div>
 
@@ -286,14 +287,14 @@
     </section>
 
     <!-- 4. 五匹車架/配件 -->
-    <section id="mounts" class="bg-white/95 rounded-3xl p-5 sm:p-6 border border-sky-100 shadow-sm space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-100 pb-4">
+    <section id="mounts" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-black/[0.06]">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Category 04・五匹車架/配件</span>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">五匹車架/配件・MWUPP 支架與配件</h2>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">04・Mounts &amp; Accessories</span>
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] mt-1">五匹車架 / 配件・MWUPP</h2>
         </div>
-        <div class="text-xs text-slate-500">
-          點選卡片下方按鈕即可加入購物車自動加總
+        <div class="text-xs text-[#6e6e73]">
+          點選加入購物車即可自動加總報價
         </div>
       </div>
 
@@ -301,24 +302,35 @@
         <!-- 由 JS 渲染 -->
       </div>
     </section>
+
+    <!-- 資料同步狀態列 -->
+    <footer class="pt-2 pb-6 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#86868b] px-1">
+      <div>彼特到府工作室｜彼特通訊工作室（官方 LINE：@wks8271u）</div>
+      <div id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black/[0.06] text-[#6e6e73] font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#0071e3] animate-pulse"></span>
+        <span>正在同步最新雲端報價...</span>
+      </div>
+    </footer>
   </main>
 
   <!-- 底部固定購物車總計列 -->
-  <div class="fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur-md text-white border-t border-sky-400/25 shadow-2xl">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-white/90 backdrop-blur-xl text-[#1d1d1f] border-t border-black/[0.08] shadow-[0_-4px_24px_rgba(0,0,0,0.05)]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <button onclick="openCartDrawer()" class="flex items-center gap-3 text-left min-w-0 group">
-        <div class="relative w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-300/30 flex items-center justify-center text-lg shrink-0">
-          🛒
-          <span id="bottomCartQty" class="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-amber-300 text-slate-950 text-[11px] font-black flex items-center justify-center">
+        <div class="relative w-10 h-10 rounded-full bg-[#f5f5f7] border border-black/[0.06] flex items-center justify-center text-[#1d1d1f] shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span id="bottomCartQty" class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-[#0071e3] text-white text-[10px] font-semibold flex items-center justify-center">
             0
           </span>
         </div>
         <div class="min-w-0">
-          <div class="text-[11px] text-sky-200 font-bold truncate group-hover:underline">
-            點此查看已選明細（<span id="bottomCartSummary">尚未挑選商品</span>）
+          <div class="text-[11px] text-[#6e6e73] font-medium truncate group-hover:text-[#0071e3] transition">
+            查看已選明細（<span id="bottomCartSummary">尚未挑選商品</span>）
           </div>
-          <div class="text-base sm:text-lg font-black text-white leading-tight">
-            總金額：<span id="bottomCartTotal" class="text-sky-300">NT$0</span>
+          <div class="text-base sm:text-lg font-semibold tracking-tight text-[#1d1d1f] leading-tight">
+            總金額 <span id="bottomCartTotal" class="text-[#1d1d1f]">NT$0</span>
           </div>
         </div>
       </button>
@@ -326,16 +338,16 @@
       <div class="flex items-center gap-2 shrink-0">
         <button
           onclick="quickCopyOrder()"
-          class="px-3.5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs sm:text-sm font-black shadow transition active:scale-95"
+          class="px-4 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs sm:text-sm font-medium transition active:scale-[0.98]"
         >
-          一鍵複製訂單
+          複製訂單
         </button>
         <a
           href="https://line.me/R/ti/p/@wks8271u"
           target="_blank"
           rel="noopener noreferrer"
           onclick="copyOrderSilentlyIfNotEmpty()"
-          class="px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs sm:text-sm font-black shadow transition active:scale-95 flex items-center gap-1"
+          class="px-4 py-2.5 rounded-full bg-[#06c755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-medium transition active:scale-[0.98] flex items-center gap-1"
         >
           <span>傳給彼特</span>
         </a>
@@ -344,66 +356,66 @@
   </div>
 
   <!-- 購物車明細與一鍵傳送抽屜/彈窗 -->
-  <div id="cartModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/65 backdrop-blur-xs p-0 sm:p-4">
-    <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-sky-100 overflow-hidden">
+  <div id="cartModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-black/[0.08] overflow-hidden">
       <!-- 標題列 -->
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-sky-50/60">
+      <div class="px-6 py-4 border-b border-black/[0.06] flex items-center justify-between bg-[#fbfbfd]">
         <div>
-          <h3 class="text-lg font-black text-slate-900">已選商品購物車</h3>
-          <p class="text-xs text-slate-500">可增減數量、填寫備註後一鍵複製或傳送至 LINE（@wks8271u）</p>
+          <h3 class="text-lg font-semibold tracking-tight text-[#1d1d1f]">購物車</h3>
+          <p class="text-xs text-[#6e6e73]">調整數量或填寫備註後，一鍵複製並傳送至 LINE（@wks8271u）</p>
         </div>
-        <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 font-bold flex items-center justify-center">
+        <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#6e6e73] hover:text-[#1d1d1f] text-sm font-medium flex items-center justify-center transition">
           ✕
         </button>
       </div>
 
       <!-- 商品明細列表 -->
-      <div id="cartItemsContainer" class="p-5 overflow-y-auto space-y-3 flex-1">
+      <div id="cartItemsContainer" class="p-6 overflow-y-auto space-y-3 flex-1 bg-white">
         <!-- 由 JS 渲染 -->
       </div>
 
       <!-- 填寫備註與一鍵傳送區 -->
-      <div class="px-5 py-4 border-t border-slate-100 bg-slate-50/80 space-y-3">
+      <div class="px-6 py-4 border-t border-black/[0.06] bg-[#f5f5f7] space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 mb-1">補充備註（選填）</label>
+            <label class="block text-[11px] font-medium text-[#6e6e73] mb-1">補充備註（選填）</label>
             <input
               id="orderDeviceNote"
               type="text"
               oninput="updateOrderPreview()"
-              placeholder="例如：需全機清潔、指定某款色系"
-              class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+              placeholder="例如：需全機清潔、指定色系"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-black/[0.08] text-xs sm:text-sm text-[#1d1d1f] placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30 focus:border-[#0071e3]"
             />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 mb-1">大台中地區 / 方便時間</label>
+            <label class="block text-[11px] font-medium text-[#6e6e73] mb-1">大台中地區 / 方便時間</label>
             <input
               id="orderAreaNote"
               type="text"
               value="大台中地區 / 平日晚間或假日可約"
               oninput="updateOrderPreview()"
-              class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-black/[0.08] text-xs sm:text-sm text-[#1d1d1f] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30 focus:border-[#0071e3]"
             />
           </div>
         </div>
 
         <div class="flex items-center justify-between pt-1">
-          <button onclick="clearCart()" class="text-xs font-bold text-rose-600 hover:underline">
+          <button onclick="clearCart()" class="text-xs font-medium text-[#6e6e73] hover:text-red-600 transition">
             清空購物車
           </button>
           <div class="text-right">
-            <span class="text-xs text-slate-500 mr-1">購物車總金額</span>
-            <span id="modalCartTotal" class="text-xl font-black text-blue-700">NT$0</span>
+            <span class="text-xs text-[#6e6e73] mr-1.5">總金額</span>
+            <span id="modalCartTotal" class="text-xl font-semibold tracking-tight text-[#1d1d1f]">NT$0</span>
           </div>
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold text-slate-700 mb-1">LINE 訂單摘要預覽</label>
-          <textarea id="orderMessagePreview" rows="5" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 leading-relaxed focus:outline-none"></textarea>
+          <label class="block text-[11px] font-medium text-[#6e6e73] mb-1">LINE 訂單摘要預覽</label>
+          <textarea id="orderMessagePreview" rows="5" class="w-full px-3 py-2 rounded-xl bg-white border border-black/[0.08] text-xs text-[#1d1d1f] leading-relaxed focus:outline-none"></textarea>
         </div>
 
         <div class="flex gap-2.5 pt-1">
-          <button onclick="copyOrderText()" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-black text-xs sm:text-sm transition shadow-xs">
+          <button onclick="copyOrderText()" class="flex-1 py-2.5 px-4 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-xs sm:text-sm transition">
             一鍵複製訂單
           </button>
           <a
@@ -411,7 +423,7 @@
             target="_blank"
             rel="noopener noreferrer"
             onclick="copyOrderSilentlyIfNotEmpty()"
-            class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs sm:text-sm transition shadow-xs flex items-center justify-center"
+            class="flex-1 py-2.5 px-4 rounded-full bg-[#06c755] hover:bg-[#05b34c] text-white font-medium text-xs sm:text-sm transition flex items-center justify-center"
           >
             開啟 LINE 傳送
           </a>
@@ -421,13 +433,20 @@
   </div>
 
   <!-- 提示 Toast -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-lg">
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#1d1d1f]/95 backdrop-blur-md text-white text-xs sm:text-sm font-medium shadow-lg">
     已複製到剪貼簿
   </div>
 
   <script>
+    // Supabase 公開連線設定（僅具備 RLS 公開唯讀權限）
+    const SUPABASE_URL = "https://simjzkljamtraiurruqj.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_NQmKIW1tCTCTzIKVbPrfYg_46w4oGfg";
+    const CART_STORAGE_KEY = "pet_studio_cart_v1";
+    const NOTES_STORAGE_KEY = "pet_studio_notes_v1";
+
+    // 離線 / 載入中預設報價資料（連線 Supabase 成功後會自動以雲端資料取代）
     // 1. 保貼類報價資料
-    const PROTECTOR_ITEMS = [
+    const DEFAULT_PROTECTOR_ITEMS = [
       {
         id: "prot-hd-glass",
         name: "高透滿版鋼化玻璃貼",
@@ -476,7 +495,7 @@
     ];
 
     // 2. 各品牌手機與平板型號清單
-    const PHONE_MODEL_GROUPS = [
+    const DEFAULT_PHONE_MODEL_GROUPS = [
       {
         brand: "iPhone / iPad",
         models: [
@@ -557,7 +576,7 @@
     ];
 
     // 3. 傳輸線類（cowhorn 1米 $250 / 2米 $350）
-    const COWHORN_CABLES = [
+    const DEFAULT_COWHORN_CABLES = [
       {
         id: "cowhorn-usbc-usbc",
         name: "cowhorn Type-C to Type-C 快充傳輸線",
@@ -582,7 +601,7 @@
     ];
 
     // 4. 保護殼類
-    const CASE_PRODUCTS = [
+    const DEFAULT_CASE_PRODUCTS = [
       {
         id: "devilcase-ultra-2",
         category: "保護殼類",
@@ -708,7 +727,7 @@
     ];
 
     // 5. 五匹車架/配件
-    const MOUNT_PRODUCTS = [
+    const DEFAULT_MOUNT_PRODUCTS = [
       {
         id: "mwupp-zongheng-shock",
         category: "五匹車架/配件",
@@ -772,15 +791,145 @@
       }
     ];
 
+    // 動態商品與型號資料（預設先用本地資料，載入 Supabase 後即時覆蓋）
+    let protectorItems = DEFAULT_PROTECTOR_ITEMS.map(item => ({ ...item, features: [...item.features] }));
+    let phoneModelGroups = DEFAULT_PHONE_MODEL_GROUPS.map(group => ({ ...group, models: [...group.models] }));
+    let cowhornCables = DEFAULT_COWHORN_CABLES.map(item => ({ ...item, prices: { ...item.prices } }));
+    let caseProducts = DEFAULT_CASE_PRODUCTS.map(item => ({ ...item }));
+    let mountProducts = DEFAULT_MOUNT_PRODUCTS.map(item => ({ ...item }));
+
+    // 安全跳脫與網址驗證工具
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getSafeImageUrl(url) {
+      if (typeof url !== "string") return "";
+      const trimmed = url.trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return "";
+    }
+
+    function renderProductImageHtml(imageUrl, altText) {
+      const safeUrl = getSafeImageUrl(imageUrl);
+      if (!safeUrl) return "";
+      return `
+        <div class="mb-3.5 rounded-xl overflow-hidden border border-black/[0.05] bg-[#f5f5f7] aspect-[16/10]">
+          <img
+            src="${escapeHtml(safeUrl)}"
+            alt="${escapeHtml(altText)}"
+            loading="lazy"
+            onerror="this.parentElement.remove()"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      `;
+    }
+
+    function getDefaultModelName() {
+      for (const group of phoneModelGroups) {
+        if (group.models && group.models.length > 0) return group.models[0];
+      }
+      return "未指定型號（待確認）";
+    }
+
+    function hasModelInGroups(modelName) {
+      if (modelName === "未指定型號（待確認）") return true;
+      return phoneModelGroups.some(group => group.models.includes(modelName));
+    }
+
+    function syncSelectedProtectorModels() {
+      const fallbackModel = getDefaultModelName();
+      protectorItems.forEach(p => {
+        const prev = selectedProtectorModels[p.id];
+        if (!prev || !hasModelInGroups(prev)) {
+          selectedProtectorModels[p.id] = fallbackModel;
+        }
+      });
+    }
+
+    function loadCartFromStorage() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed
+          .filter(i => i && typeof i.key === "string" && typeof i.name === "string" && Number(i.qty) > 0)
+          .map(i => ({
+            key: i.key,
+            id: String(i.id || ""),
+            name: String(i.name),
+            variant: String(i.variant || ""),
+            unitPrice: Number(i.unitPrice) || 0,
+            qty: Math.max(1, Math.floor(Number(i.qty) || 1)),
+            priceNote: String(i.priceNote || "")
+          }));
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch {
+        // 忽略無痕模式或容量限制錯誤
+      }
+    }
+
+    function loadNotesFromStorage() {
+      try {
+        const raw = localStorage.getItem(NOTES_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        const deviceInput = document.getElementById("orderDeviceNote");
+        const areaInput = document.getElementById("orderAreaNote");
+        if (deviceInput && typeof parsed.deviceNote === "string") {
+          deviceInput.value = parsed.deviceNote;
+        }
+        if (areaInput && typeof parsed.areaNote === "string" && parsed.areaNote.length > 0) {
+          areaInput.value = parsed.areaNote;
+        }
+      } catch {
+        // 忽略讀取錯誤
+      }
+    }
+
+    function saveNotesToStorage() {
+      try {
+        const deviceNote = document.getElementById("orderDeviceNote")?.value || "";
+        const areaNote = document.getElementById("orderAreaNote")?.value || "";
+        localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify({ deviceNote, areaNote }));
+      } catch {
+        // 忽略寫入錯誤
+      }
+    }
+
+    function setSyncStatus(state, text) {
+      const badge = document.getElementById("syncStatusBadge");
+      if (!badge) return;
+      const dotColor =
+        state === "ok"
+          ? "bg-emerald-500"
+          : state === "fallback"
+          ? "bg-amber-500"
+          : "bg-sky-500 animate-pulse";
+      badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span><span>${escapeHtml(text)}</span>`;
+    }
+
     // 狀態管理
     let activeMainCategory = "all";
     let selectedFeature = "全部";
     let cableLength = "1m";
     const selectedProtectorModels = {};
-    PROTECTOR_ITEMS.forEach(p => {
-      selectedProtectorModels[p.id] = PHONE_MODEL_GROUPS[0].models[0];
-    });
-    let cart = [];
+    syncSelectedProtectorModels();
+    let cart = loadCartFromStorage();
 
     function setMainCategory(cat) {
       activeMainCategory = cat;
@@ -794,11 +943,11 @@
       };
 
       document.querySelectorAll(".main-cat-btn").forEach(btn => {
-        btn.className = "main-cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition bg-slate-50 text-slate-700 hover:bg-sky-50 hover:text-sky-700";
+        btn.className = "main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]";
       });
       const activeBtn = document.getElementById(map[cat]);
       if (activeBtn) {
-        activeBtn.className = "main-cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition bg-blue-700 text-white shadow-xs";
+        activeBtn.className = "main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-[#1d1d1f] text-white";
       }
 
       const secProt = document.getElementById("protectors");
@@ -832,6 +981,16 @@
       return found ? found.qty : 0;
     }
 
+    function rerenderAllSections() {
+      renderCartUI();
+      renderFeatureChips();
+      renderProtectors();
+      updateCableToggleLabels();
+      renderCowhorn();
+      renderProductCards("caseGrid", caseProducts);
+      renderProductCards("mountGrid", mountProducts);
+    }
+
     function addToCart({ id, name, variant = "", unitPrice, priceNote = "" }) {
       const key = `${id}__${variant}`;
       const existing = cart.find(i => i.key === key);
@@ -848,19 +1007,16 @@
           priceNote
         });
       }
-      renderCartUI();
-      renderProtectors();
-      renderCowhorn();
-      renderProductCards("caseGrid", CASE_PRODUCTS);
-      renderProductCards("mountGrid", MOUNT_PRODUCTS);
+      saveCartToStorage();
+      rerenderAllSections();
       showToast(`已加入購物車：${name}${variant ? `（${variant}）` : ""}`);
     }
 
     function addProtectorToCart(protectorId) {
-      const item = PROTECTOR_ITEMS.find(p => p.id === protectorId);
+      const item = protectorItems.find(p => p.id === protectorId);
       if (!item) return;
       const selectEl = document.getElementById(`modelSelect-${protectorId}`);
-      const chosenModel = selectEl ? selectEl.value : (selectedProtectorModels[protectorId] || "");
+      const chosenModel = selectEl ? selectEl.value : (selectedProtectorModels[protectorId] || getDefaultModelName());
       selectedProtectorModels[protectorId] = chosenModel;
       addToCart({
         id: item.id,
@@ -870,41 +1026,56 @@
       });
     }
 
+    function addCableToCart(cableId) {
+      const c = cowhornCables.find(item => item.id === cableId);
+      if (!c) return;
+      const label = cableLength === "1m" ? "1米" : "2米";
+      const price = c.prices?.[cableLength] ?? c.price ?? 0;
+      addToCart({
+        id: c.id,
+        name: c.name,
+        variant: label,
+        unitPrice: price
+      });
+    }
+
+    function addCatalogProductToCart(productId) {
+      const p = [...caseProducts, ...mountProducts].find(item => item.id === productId);
+      if (!p) return;
+      addToCart({
+        id: p.id,
+        name: p.name,
+        unitPrice: p.price,
+        priceNote: p.priceLabel || ""
+      });
+    }
+
     function onProtectorModelChange(protectorId, val) {
       selectedProtectorModels[protectorId] = val;
       renderProtectors();
     }
 
-    function changeCartQty(key, delta) {
-      const idx = cart.findIndex(i => i.key === key);
-      if (idx === -1) return;
+    function changeCartQtyByIndex(idx, delta) {
+      if (idx < 0 || idx >= cart.length) return;
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) {
         cart.splice(idx, 1);
       }
-      renderCartUI();
-      renderProtectors();
-      renderCowhorn();
-      renderProductCards("caseGrid", CASE_PRODUCTS);
-      renderProductCards("mountGrid", MOUNT_PRODUCTS);
+      saveCartToStorage();
+      rerenderAllSections();
     }
 
-    function removeCartItem(key) {
-      cart = cart.filter(i => i.key !== key);
-      renderCartUI();
-      renderProtectors();
-      renderCowhorn();
-      renderProductCards("caseGrid", CASE_PRODUCTS);
-      renderProductCards("mountGrid", MOUNT_PRODUCTS);
+    function removeCartItemByIndex(idx) {
+      if (idx < 0 || idx >= cart.length) return;
+      cart.splice(idx, 1);
+      saveCartToStorage();
+      rerenderAllSections();
     }
 
     function clearCart() {
       cart = [];
-      renderCartUI();
-      renderProtectors();
-      renderCowhorn();
-      renderProductCards("caseGrid", CASE_PRODUCTS);
-      renderProductCards("mountGrid", MOUNT_PRODUCTS);
+      saveCartToStorage();
+      rerenderAllSections();
       showToast("已清空購物車");
     }
 
@@ -943,6 +1114,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
     }
 
     function updateOrderPreview() {
+      saveNotesToStorage();
       const preview = document.getElementById("orderMessagePreview");
       if (preview) {
         preview.value = buildOrderMessage();
@@ -969,32 +1141,34 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       if (container) {
         if (!cart.length) {
           container.innerHTML = `
-            <div class="text-center py-10 space-y-2">
-              <div class="text-3xl">🛒</div>
-              <div class="text-sm font-bold text-slate-700">購物車目前還沒有商品</div>
-              <p class="text-xs text-slate-500">在各分類卡片下方點「加入購物車」，即可自動加總金額。</p>
+            <div class="text-center py-12 space-y-2">
+              <div class="w-12 h-12 mx-auto rounded-full bg-[#f5f5f7] text-[#86868b] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <div class="text-sm font-semibold text-[#1d1d1f]">購物車目前沒有商品</div>
+              <p class="text-xs text-[#6e6e73]">點選任一商品的「加入購物車」，即可自動試算總金額。</p>
             </div>
           `;
         } else {
-          container.innerHTML = cart.map(item => {
+          container.innerHTML = cart.map((item, idx) => {
             const subtotal = item.unitPrice * item.qty;
             return `
-              <div class="rounded-2xl border border-slate-200 bg-white p-3.5 flex items-center justify-between gap-3">
+              <div class="rounded-2xl border border-black/[0.06] bg-[#fbfbfd] p-4 flex items-center justify-between gap-3">
                 <div class="min-w-0 flex-1">
-                  <div class="font-black text-xs sm:text-sm text-slate-900 truncate">${item.name}</div>
-                  <div class="text-[11px] text-slate-500 mt-0.5 flex flex-wrap gap-1.5">
-                    ${item.variant ? `<span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 font-bold">${item.variant}</span>` : ""}
+                  <div class="font-semibold text-xs sm:text-sm text-[#1d1d1f] truncate">${escapeHtml(item.name)}</div>
+                  <div class="text-[11px] text-[#6e6e73] mt-1 flex flex-wrap items-center gap-1.5">
+                    ${item.variant ? `<span class="px-2 py-0.5 rounded-full bg-white border border-black/[0.06] text-[#1d1d1f] font-medium">${escapeHtml(item.variant)}</span>` : ""}
                     <span>單價 NT$${item.unitPrice.toLocaleString()}</span>
-                    ${item.priceNote ? `<span class="text-amber-700">・${item.priceNote}</span>` : ""}
+                    ${item.priceNote ? `<span class="text-[#86868b]">・${escapeHtml(item.priceNote)}</span>` : ""}
                   </div>
-                  <div class="text-xs font-black text-blue-700 mt-1">小計：NT$${subtotal.toLocaleString()}</div>
+                  <div class="text-xs font-semibold text-[#1d1d1f] mt-1.5">小計 NT$${subtotal.toLocaleString()}</div>
                 </div>
 
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button onclick="changeCartQty('${item.key.replace(/'/g, "\\'")}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-sm flex items-center justify-center">-</button>
-                  <span class="w-6 text-center text-xs font-black text-slate-900">${item.qty}</span>
-                  <button onclick="changeCartQty('${item.key.replace(/'/g, "\\'")}', 1)" class="w-7 h-7 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-black text-sm flex items-center justify-center">+</button>
-                  <button onclick="removeCartItem('${item.key.replace(/'/g, "\\'")}')" class="ml-1 w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs flex items-center justify-center" title="移除">✕</button>
+                  <button onclick="changeCartQtyByIndex(${idx}, -1)" class="w-7 h-7 rounded-full bg-white hover:bg-[#e8e8ed] border border-black/[0.08] text-[#1d1d1f] font-medium text-sm flex items-center justify-center transition">-</button>
+                  <span class="w-6 text-center text-xs font-semibold text-[#1d1d1f]">${item.qty}</span>
+                  <button onclick="changeCartQtyByIndex(${idx}, 1)" class="w-7 h-7 rounded-full bg-white hover:bg-[#e8e8ed] border border-black/[0.08] text-[#1d1d1f] font-medium text-sm flex items-center justify-center transition">+</button>
+                  <button onclick="removeCartItemByIndex(${idx})" class="ml-1 w-7 h-7 rounded-full bg-transparent hover:bg-black/[0.06] text-[#86868b] hover:text-[#1d1d1f] text-xs flex items-center justify-center transition" title="移除">✕</button>
                 </div>
               </div>
             `;
@@ -1046,11 +1220,12 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
 
     function buildModelDropdownOptions(selectedValue) {
       const optionsHtml = [];
-      PHONE_MODEL_GROUPS.forEach(group => {
-        optionsHtml.push(`<optgroup label="${group.brand}">`);
+      phoneModelGroups.forEach(group => {
+        if (!group.models || !group.models.length) return;
+        optionsHtml.push(`<optgroup label="${escapeHtml(group.brand)}">`);
         group.models.forEach(model => {
           const isSel = selectedValue === model ? "selected" : "";
-          optionsHtml.push(`<option value="${model.replace(/"/g, "&quot;")}" ${isSel}>${model}</option>`);
+          optionsHtml.push(`<option value="${escapeHtml(model)}" ${isSel}>${escapeHtml(model)}</option>`);
         });
         optionsHtml.push(`</optgroup>`);
       });
@@ -1061,21 +1236,26 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
 
     function renderFeatureChips() {
       const featureSet = new Set(["全部", "新品上架"]);
-      PROTECTOR_ITEMS.forEach(item => item.features.forEach(f => featureSet.add(f)));
+      protectorItems.forEach(item => (item.features || []).forEach(f => featureSet.add(f)));
+
+      if (!featureSet.has(selectedFeature)) {
+        selectedFeature = "全部";
+      }
 
       const container = document.getElementById("featureFilterChips");
       container.innerHTML = Array.from(featureSet).map(feat => {
         const active = selectedFeature === feat;
         return `
           <button
-            onclick="selectFeature('${feat.replace(/'/g, "\\'")}')"
-            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
+            data-feature="${escapeHtml(feat)}"
+            onclick="selectFeature(this.dataset.feature)"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${
               active
-                ? "bg-sky-600 text-white border-sky-600 shadow-xs"
-                : "bg-slate-50 text-slate-700 border-slate-200 hover:border-sky-300"
+                ? "bg-[#1d1d1f] text-white border-[#1d1d1f]"
+                : "bg-[#f5f5f7] text-[#424245] border-transparent hover:bg-[#e8e8ed]"
             }"
           >
-            ${feat}
+            ${escapeHtml(feat)}
           </button>
         `;
       }).join("");
@@ -1088,65 +1268,81 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
     }
 
     function renderProtectors() {
-      const filtered = PROTECTOR_ITEMS.filter(item => {
+      const filtered = protectorItems.filter(item => {
         return (
           selectedFeature === "全部" ||
           (selectedFeature === "新品上架" && item.isNew) ||
-          item.features.includes(selectedFeature)
+          (item.features || []).includes(selectedFeature)
         );
       });
 
       const grid = document.getElementById("protectorGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-[#6e6e73]">目前沒有符合此條件的保貼商品。</div>`;
+        return;
+      }
+
       grid.innerHTML = filtered.map(item => {
-        const currentModel = selectedProtectorModels[item.id] || PHONE_MODEL_GROUPS[0].models[0];
+        const currentModel = selectedProtectorModels[item.id] || getDefaultModelName();
         const qtyInCart = getCartItemQty(`${item.id}__${currentModel}`);
+        const displayPrice = item.priceLabel ? escapeHtml(item.priceLabel) : `NT$${Number(item.price).toLocaleString()}`;
         return `
-          <div class="rounded-2xl border border-slate-200/90 hover:border-sky-300 bg-white p-4 flex flex-col justify-between gap-3.5 transition shadow-2xs">
-            <div class="space-y-2">
-              <div class="flex items-start justify-between gap-2">
+          <div class="rounded-2xl border border-black/[0.06] hover:border-black/[0.12] bg-[#fbfbfd] p-5 flex flex-col justify-between gap-4 transition">
+            <div class="space-y-2.5">
+              ${renderProductImageHtml(item.imageUrl, item.name)}
+              <div class="flex items-start justify-between gap-3">
                 <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <h3 class="font-black text-base text-slate-900">${item.name}</h3>
-                    ${item.isNew ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-black">NEW 新品</span>` : ""}
-                  </div>
-                  <p class="text-xs text-slate-500 mt-0.5">${item.modelHint}</p>
+                  ${item.isNew ? `<div class="text-[11px] font-semibold tracking-wide text-[#bf4800] mb-0.5">全新</div>` : ""}
+                  <h3 class="font-semibold text-base tracking-tight text-[#1d1d1f]">${escapeHtml(item.name)}</h3>
+                  ${item.modelHint ? `<p class="text-xs text-[#6e6e73] mt-1 leading-relaxed">${escapeHtml(item.modelHint)}</p>` : ""}
                 </div>
                 <div class="text-right shrink-0">
-                  <span class="text-lg font-black text-blue-700">$${item.price}</span>
+                  <span class="text-base sm:text-lg font-semibold tracking-tight text-[#1d1d1f]">${displayPrice}</span>
                 </div>
               </div>
 
               <div class="flex flex-wrap gap-1.5 pt-0.5">
-                ${item.features.map(f => `
-                  <span class="px-2.5 py-0.5 rounded-lg bg-sky-50 text-sky-700 border border-sky-100 text-[11px] font-bold">${f}</span>
+                ${(item.features || []).map(f => `
+                  <span class="px-2.5 py-0.5 rounded-full bg-white text-[#424245] border border-black/[0.06] text-[11px] font-medium">${escapeHtml(f)}</span>
                 `).join("")}
               </div>
-              <p class="text-[11px] text-slate-400">${item.note}</p>
+              ${item.note ? `<p class="text-[11px] text-[#86868b]">${escapeHtml(item.note)}</p>` : ""}
             </div>
 
-            <div class="space-y-2 pt-2 border-t border-slate-100">
-              <label for="modelSelect-${item.id}" class="block text-[11px] font-bold text-slate-700">
+            <div class="space-y-2.5 pt-3 border-t border-black/[0.06]">
+              <label for="modelSelect-${escapeHtml(item.id)}" class="block text-[11px] font-medium text-[#6e6e73]">
                 選擇手機 / 平板型號
               </label>
               <select
-                id="modelSelect-${item.id}"
-                onchange="onProtectorModelChange('${item.id}', this.value)"
-                class="w-full px-3 py-2 rounded-xl bg-slate-50 hover:bg-sky-50/50 border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none transition"
+                id="modelSelect-${escapeHtml(item.id)}"
+                data-protector-id="${escapeHtml(item.id)}"
+                onchange="onProtectorModelChange(this.dataset.protectorId, this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white hover:border-black/20 border border-black/[0.1] focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 text-xs sm:text-sm font-medium text-[#1d1d1f] focus:outline-none transition"
               >
                 ${buildModelDropdownOptions(currentModel)}
               </select>
 
               <button
-                onclick="addProtectorToCart('${item.id}')"
-                class="w-full py-2.5 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-black text-xs transition flex items-center justify-center gap-1.5 shadow-2xs"
+                data-protector-id="${escapeHtml(item.id)}"
+                onclick="addProtectorToCart(this.dataset.protectorId)"
+                class="w-full py-2.5 px-4 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-xs sm:text-sm transition active:scale-[0.99] flex items-center justify-center gap-2"
               >
-                <span>🛒 加入購物車</span>
-                ${qtyInCart > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black">此型號已選 ${qtyInCart}</span>` : ""}
+                <span>加入購物車</span>
+                ${qtyInCart > 0 ? `<span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-medium">已選 ${qtyInCart}</span>` : ""}
               </button>
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    function updateCableToggleLabels() {
+      const btn1m = document.getElementById("lenBtn1m");
+      const btn2m = document.getElementById("lenBtn2m");
+      const sample1m = cowhornCables.find(c => c.prices && typeof c.prices["1m"] === "number")?.prices["1m"];
+      const sample2m = cowhornCables.find(c => c.prices && typeof c.prices["2m"] === "number")?.prices["2m"];
+      if (btn1m && typeof sample1m === "number") btn1m.textContent = `1米 $${sample1m.toLocaleString()}`;
+      if (btn2m && typeof sample2m === "number") btn2m.textContent = `2米 $${sample2m.toLocaleString()}`;
     }
 
     function setCableLength(len) {
@@ -1155,11 +1351,11 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       const btn2m = document.getElementById("lenBtn2m");
 
       if (len === "1m") {
-        btn1m.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition bg-sky-400 text-slate-950 shadow";
-        btn2m.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition text-sky-100 hover:text-white";
+        btn1m.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white text-[#1d1d1f] shadow-xs";
+        btn2m.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f]";
       } else {
-        btn2m.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition bg-sky-400 text-slate-950 shadow";
-        btn1m.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition text-sky-100 hover:text-white";
+        btn2m.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white text-[#1d1d1f] shadow-xs";
+        btn1m.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f]";
       }
       renderCowhorn();
     }
@@ -1167,31 +1363,32 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
     function renderCowhorn() {
       const label = cableLength === "1m" ? "1米" : "2米";
       const grid = document.getElementById("cowhornGrid");
-      grid.innerHTML = COWHORN_CABLES.map(c => {
-        const price = c.prices[cableLength];
+      grid.innerHTML = cowhornCables.map(c => {
+        const price = c.prices?.[cableLength] ?? c.price ?? 0;
         const qtyInCart = getCartItemQty(`${c.id}__${label}`);
         return `
-          <div class="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 p-4 flex flex-col justify-between gap-4">
+          <div class="rounded-2xl bg-[#fbfbfd] border border-black/[0.06] hover:border-black/[0.12] p-5 flex flex-col justify-between gap-4 transition">
             <div>
+              ${renderProductImageHtml(c.imageUrl, c.name)}
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 rounded-md bg-sky-400/20 text-sky-200 text-[11px] font-bold">${label}規格</span>
-                ${c.isNew ? `<span class="px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black">NEW</span>` : ""}
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-black/[0.06] text-[#6e6e73] text-[11px] font-medium">${label}規格</span>
+                ${c.isNew ? `<span class="text-[11px] font-semibold text-[#bf4800]">全新</span>` : ""}
               </div>
-              <h3 class="font-black text-sm sm:text-base text-white mt-2">${c.name}</h3>
-              <p class="text-xs text-sky-100/75 mt-1">${c.spec}</p>
+              <h3 class="font-semibold text-sm sm:text-base tracking-tight text-[#1d1d1f] mt-2.5">${escapeHtml(c.name)}</h3>
+              ${c.spec ? `<p class="text-xs text-[#6e6e73] mt-1 leading-relaxed">${escapeHtml(c.spec)}</p>` : ""}
             </div>
 
-            <div class="flex items-center justify-between pt-2 border-t border-white/10 gap-2">
-              <div>
-                <span class="text-xs text-sky-200">售價</span>
-                <span class="text-xl font-black text-sky-300 ml-1">$${price}</span>
+            <div class="flex items-center justify-between pt-3 border-t border-black/[0.06] gap-2">
+              <div class="text-base sm:text-lg font-semibold tracking-tight text-[#1d1d1f]">
+                NT$${Number(price).toLocaleString()}
               </div>
               <button
-                onclick="addToCart({ id: '${c.id}', name: '${c.name.replace(/'/g, "\\'")}', variant: '${label}', unitPrice: ${price} })"
-                class="px-3.5 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-xs transition flex items-center gap-1"
+                data-cable-id="${escapeHtml(c.id)}"
+                onclick="addCableToCart(this.dataset.cableId)"
+                class="px-4 py-2 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-xs transition active:scale-[0.98] flex items-center gap-1.5"
               >
-                <span>🛒 加入購物車</span>
-                ${qtyInCart > 0 ? `<span class="px-1.5 py-0.2 rounded-full bg-slate-950 text-amber-300 text-[10px]">${qtyInCart}</span>` : ""}
+                <span>加入購物車</span>
+                ${qtyInCart > 0 ? `<span class="px-1.5 py-0.2 rounded-full bg-white/20 text-white text-[10px]">${qtyInCart}</span>` : ""}
               </button>
             </div>
           </div>
@@ -1203,32 +1400,33 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       const grid = document.getElementById(targetId);
       if (!grid) return;
       grid.innerHTML = items.map(p => {
-        const displayPrice = p.priceLabel ? p.priceLabel : `NT$${p.price.toLocaleString()}`;
+        const displayPrice = p.priceLabel ? escapeHtml(p.priceLabel) : `NT$${Number(p.price).toLocaleString()}`;
         const qtyInCart = getCartItemQty(`${p.id}__`);
-        const priceNote = p.priceLabel ? p.priceLabel : "";
         return `
-          <div class="rounded-2xl border border-slate-200/90 hover:border-sky-300 bg-white p-4 flex flex-col justify-between gap-3 transition shadow-2xs">
-            <div class="space-y-1.5">
+          <div class="rounded-2xl border border-black/[0.06] hover:border-black/[0.12] bg-[#fbfbfd] p-5 flex flex-col justify-between gap-4 transition">
+            <div class="space-y-2">
+              ${renderProductImageHtml(p.imageUrl, p.name)}
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-100 text-[11px] font-bold">${p.brand}</span>
-                <div class="flex items-center gap-1.5">
-                  ${p.isNew ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-black">新品</span>` : ""}
-                  <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">${p.status || "洽詢"}</span>
+                <span class="text-[11px] font-medium text-[#6e6e73]">${escapeHtml(p.brand)}</span>
+                <div class="flex items-center gap-2">
+                  ${p.isNew ? `<span class="text-[11px] font-semibold text-[#bf4800]">新品</span>` : ""}
+                  <span class="px-2 py-0.5 rounded-full bg-white border border-black/[0.06] text-[#6e6e73] text-[10px] font-medium">${escapeHtml(p.status || "洽詢")}</span>
                 </div>
               </div>
-              <h3 class="font-black text-sm sm:text-base text-slate-900 leading-snug pt-1">${p.name}</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">${p.spec}</p>
-              ${p.note ? `<p class="text-[11px] text-sky-700/90">${p.note}</p>` : ""}
+              <h3 class="font-semibold text-sm sm:text-base tracking-tight text-[#1d1d1f] leading-snug">${escapeHtml(p.name)}</h3>
+              ${p.spec ? `<p class="text-xs text-[#6e6e73] leading-relaxed">${escapeHtml(p.spec)}</p>` : ""}
+              ${p.note ? `<p class="text-[11px] text-[#86868b]">${escapeHtml(p.note)}</p>` : ""}
             </div>
 
-            <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 gap-2">
-              <div class="font-black text-xs sm:text-sm text-blue-700">${displayPrice}</div>
+            <div class="flex items-center justify-between pt-3 border-t border-black/[0.06] gap-2">
+              <div class="font-semibold text-xs sm:text-sm tracking-tight text-[#1d1d1f]">${displayPrice}</div>
               <button
-                onclick="addToCart({ id: '${p.id}', name: '${p.name.replace(/'/g, "\\'")}', unitPrice: ${p.price}, priceNote: '${priceNote.replace(/'/g, "\\'")}' })"
-                class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-blue-700 text-white font-bold text-xs transition shrink-0 flex items-center gap-1"
+                data-product-id="${escapeHtml(p.id)}"
+                onclick="addCatalogProductToCart(this.dataset.productId)"
+                class="px-3.5 py-2 rounded-full bg-[#1d1d1f] hover:bg-[#323236] text-white font-medium text-xs transition active:scale-[0.98] shrink-0 flex items-center gap-1.5"
               >
-                <span>🛒 加入購物車</span>
-                ${qtyInCart > 0 ? `<span class="px-1.5 py-0.2 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black">${qtyInCart}</span>` : ""}
+                <span>加入購物車</span>
+                ${qtyInCart > 0 ? `<span class="px-1.5 py-0.2 rounded-full bg-white/20 text-white text-[10px]">${qtyInCart}</span>` : ""}
               </button>
             </div>
           </div>
@@ -1236,13 +1434,133 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       }).join("");
     }
 
-    // 初始化渲染
-    renderFeatureChips();
-    renderProtectors();
-    renderCowhorn();
-    renderProductCards("caseGrid", CASE_PRODUCTS);
-    renderProductCards("mountGrid", MOUNT_PRODUCTS);
-    renderCartUI();
+    async function fetchSupabaseTable(queryPath) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${queryPath}`, {
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Accept: "application/json"
+        }
+      });
+      if (!res.ok) {
+        throw new Error(`Supabase REST error ${res.status}`);
+      }
+      return res.json();
+    }
+
+    async function loadCatalogFromSupabase() {
+      try {
+        const [productsRows, brandsRows] = await Promise.all([
+          fetchSupabaseTable(
+            "products?select=slug,category,brand,name,spec,price,price_label,features,status,is_new,note,image_url,sort_order,product_variants(variant_code,label,price,sort_order)&is_active=eq.true&order=sort_order.asc,id.asc"
+          ),
+          fetchSupabaseTable(
+            "device_brands?select=name,sort_order,device_models(name,device_type,sort_order)&is_active=eq.true&order=sort_order.asc,id.asc"
+          )
+        ]);
+
+        if (Array.isArray(productsRows) && productsRows.length > 0) {
+          const nextProtectors = [];
+          const nextCables = [];
+          const nextCases = [];
+          const nextMounts = [];
+
+          productsRows.forEach(row => {
+            if (row.category === "protector") {
+              nextProtectors.push({
+                id: row.slug,
+                name: row.name,
+                modelHint: row.spec || "",
+                price: Number(row.price) || 0,
+                priceLabel: row.price_label || "",
+                features: Array.isArray(row.features) ? row.features : [],
+                isNew: Boolean(row.is_new),
+                note: row.note || "",
+                imageUrl: row.image_url || ""
+              });
+            } else if (row.category === "cable") {
+              const variants = Array.isArray(row.product_variants)
+                ? [...row.product_variants].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+                : [];
+              const prices = {};
+              variants.forEach(v => {
+                prices[v.variant_code] = Number(v.price) || 0;
+              });
+              if (typeof prices["1m"] !== "number") prices["1m"] = Number(row.price) || 0;
+              if (typeof prices["2m"] !== "number") prices["2m"] = Number(row.price) || 0;
+              nextCables.push({
+                id: row.slug,
+                name: row.name,
+                spec: row.spec || "",
+                price: Number(row.price) || 0,
+                prices,
+                isNew: Boolean(row.is_new),
+                imageUrl: row.image_url || ""
+              });
+            } else if (row.category === "case") {
+              nextCases.push({
+                id: row.slug,
+                category: "保護殼類",
+                brand: row.brand,
+                name: row.name,
+                spec: row.spec || "",
+                price: Number(row.price) || 0,
+                priceLabel: row.price_label || "",
+                status: row.status || "現貨/洽詢",
+                isNew: Boolean(row.is_new),
+                note: row.note || "",
+                imageUrl: row.image_url || ""
+              });
+            } else if (row.category === "mount") {
+              nextMounts.push({
+                id: row.slug,
+                category: "五匹車架/配件",
+                brand: row.brand,
+                name: row.name,
+                spec: row.spec || "",
+                price: Number(row.price) || 0,
+                priceLabel: row.price_label || "",
+                status: row.status || "現貨/洽詢",
+                isNew: Boolean(row.is_new),
+                note: row.note || "",
+                imageUrl: row.image_url || ""
+              });
+            }
+          });
+
+          protectorItems = nextProtectors;
+          cowhornCables = nextCables;
+          caseProducts = nextCases;
+          mountProducts = nextMounts;
+        }
+
+        if (Array.isArray(brandsRows) && brandsRows.length > 0) {
+          const nextGroups = brandsRows
+            .map(b => ({
+              brand: b.name,
+              models: (Array.isArray(b.device_models) ? [...b.device_models] : [])
+                .sort((a, b2) => (a.sort_order ?? 0) - (b2.sort_order ?? 0))
+                .map(m => m.name)
+            }))
+            .filter(g => g.models.length > 0);
+
+          if (nextGroups.length > 0) {
+            phoneModelGroups = nextGroups;
+          }
+        }
+
+        syncSelectedProtectorModels();
+        rerenderAllSections();
+        setSyncStatus("ok", "已同步雲端最新報價與型號");
+      } catch (err) {
+        console.warn("Supabase 報價同步失敗，改用內建快取資料：", err);
+        setSyncStatus("fallback", "使用內建備援報價（離線模式）");
+      }
+    }
+
+    // 初始化渲染（先立即呈現預設資料與本地購物車，再背景同步 Supabase 最新資料）
+    loadNotesFromStorage();
+    rerenderAllSections();
+    loadCatalogFromSupabase();
   </script>
 </body>
 </html>
