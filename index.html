@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>彼特到府工作室｜彼特通訊工作室 — UAG軍規保護殼、手機保護貼、cowhorn傳輸線</title>
+  <title>彼特到府工作室｜彼特通訊工作室 — 美國軍規 UAG 保護殼、手機保護貼、cowhorn傳輸線、快充充電頭</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,23 +48,29 @@
 <body class="pb-32">
   <!-- 頂部導覽列 -->
   <header class="sticky top-0 z-30 backdrop-blur-xl bg-white/80 border-b border-black/[0.06]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-3 group">
-        <span class="w-8 h-8 rounded-lg bg-[#1d1d1f] text-white text-sm font-semibold flex items-center justify-center tracking-tight">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <a href="#top" onclick="event.preventDefault(); goHome();" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
+        <span class="w-8 h-8 rounded-lg bg-[#1d1d1f] text-white text-sm font-semibold flex items-center justify-center tracking-tight shrink-0">
           P
         </span>
-        <div>
-          <div class="text-sm sm:text-[15px] font-semibold tracking-tight text-[#1d1d1f] leading-none">
-            彼特到府工作室 <span class="text-[#6e6e73] font-normal">｜彼特通訊工作室</span>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-[15px] font-semibold tracking-tight text-[#1d1d1f] leading-none truncate">
+            彼特到府工作室 <span class="hidden sm:inline text-[#6e6e73] font-normal">｜彼特通訊工作室</span>
           </div>
-          <div class="text-[11px] text-[#86868b] mt-0.5">大里永隆里核心・大台中到府服務・真人售後</div>
+          <div class="hidden sm:block text-[11px] text-[#86868b] mt-0.5 truncate">大里永隆里核心・大台中到府服務・真人售後</div>
         </div>
       </a>
-      <div class="flex items-center gap-2">
-        <button onclick="setMainCategory('uag', true)" class="px-3 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition active:scale-95">
-          UAG 專區
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="goHome()" class="px-3 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition active:scale-95 flex items-center gap-1.5" title="回到主頁頂部">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>回主頁</span>
         </button>
-        <button onclick="openCartDrawer()" class="relative px-3.5 py-1.5 rounded-full bg-[#1d1d1f] hover:bg-[#323236] text-white text-xs font-medium active:scale-95 transition flex items-center gap-2">
+        <button onclick="setMainCategory('uag', true)" class="hidden md:inline-flex px-3 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition active:scale-95">
+          美國軍規 UAG
+        </button>
+        <button onclick="openCartDrawer()" class="relative px-3 sm:px-3.5 py-1.5 rounded-full bg-[#1d1d1f] hover:bg-[#323236] text-white text-xs font-medium active:scale-95 transition flex items-center gap-1.5 sm:gap-2">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
           </svg>
@@ -75,31 +81,37 @@
     </div>
   </header>
 
-  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6 sm:space-y-8">
-    <!-- 主視覺與品牌自傳大區塊 -->
-    <section id="heroSection" class="rounded-[28px] bg-white border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] overflow-hidden">
+  <main id="top" class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-3.5 sm:pt-8 space-y-4 sm:space-y-8">
+    <!-- 主視覺與品牌自傳大區塊（手機版精簡呈現，電腦版完整展開） -->
+    <section id="heroSection" class="rounded-[24px] sm:rounded-[28px] bg-white border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] overflow-hidden">
       <!-- 上半部：品牌自傳與 LINE 預約卡 -->
-      <div class="p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-        <div class="space-y-4 max-w-2xl">
-          <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#6e6e73]">
-            <span>彼特通訊工作室</span>
+      <div class="p-4 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-8">
+        <div class="space-y-2.5 sm:space-y-4 max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold tracking-wide text-[#6e6e73]">
+            <span>大里永隆里核心</span>
             <span class="text-black/20">•</span>
-            <span>大里永隆里核心・大台中到府服務</span>
+            <span>大台中到府服務</span>
           </div>
 
-          <h1 class="text-3xl sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.15] text-[#1d1d1f]">
+          <h1 class="text-2xl sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.15] text-[#1d1d1f]">
             彼特到府工作室
-            <span class="block text-base sm:text-xl font-medium text-[#6e6e73] mt-2 tracking-[-0.01em]">
+            <span class="hidden sm:block text-base sm:text-xl font-medium text-[#6e6e73] mt-2 tracking-[-0.01em]">
               把門市的專業手藝與透明報價，直接帶到你面前。
             </span>
           </h1>
 
-          <p class="text-sm sm:text-[15px] text-[#424245] leading-relaxed max-w-xl">
+          <!-- 手機版精簡一句話介紹 -->
+          <p class="sm:hidden text-xs text-[#424245] leading-relaxed">
+            先報價再動手、真人負責售後。提供美國軍規 UAG、到府貼膜、快充配件與中古機實務估價。
+          </p>
+
+          <!-- 電腦版完整自傳 -->
+          <p class="hidden sm:block text-[15px] text-[#424245] leading-relaxed max-w-xl">
             以大里區永隆里為核心出發，服務整個大台中。我們不走免洗攤位或罐頭話術——從到府貼膜、配件選配、手機檢測維修到中古機實務估價，堅持先講清楚報價再動手，做完更由真人直接負責售後，讓你省下跑門市排隊的時間，也用得更安心。
           </p>
 
-          <!-- 精簡核心標籤 -->
-          <div class="flex flex-wrap gap-2 pt-1">
+          <!-- 電腦版精簡核心標籤 -->
+          <div class="hidden sm:flex flex-wrap gap-2 pt-1">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f5f7] text-xs font-medium text-[#1d1d1f]">
               <span class="w-1.5 h-1.5 rounded-full bg-[#0071e3]"></span>
               大里永隆里核心
@@ -119,8 +131,8 @@
           </div>
         </div>
 
-        <!-- 右側快速預約卡 -->
-        <div class="bg-[#f5f5f7] border border-black/[0.05] rounded-2xl p-5 sm:p-6 lg:w-72 shrink-0 space-y-3.5">
+        <!-- 右側快速預約卡（僅桌面寬螢幕顯示，手機版已由底部「傳給彼特」常駐按鈕承接） -->
+        <div class="hidden lg:block bg-[#f5f5f7] border border-black/[0.05] rounded-2xl p-5 sm:p-6 lg:w-72 shrink-0 space-y-3.5">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73]">LINE 真人預約</span>
             <span class="inline-flex items-center gap-1 text-[11px] font-medium text-[#1d1d1f]">
@@ -149,54 +161,66 @@
         </div>
       </div>
 
-      <!-- 下半部：五大服務堅持（Apple 風格極簡 Bento 網格） -->
-      <div class="border-t border-black/[0.06] bg-[#fbfbfd] p-6 sm:px-10 sm:py-8">
-        <div class="flex items-center justify-between mb-4">
+      <!-- 手機版：五大服務承諾折疊開關（預設收合，讓第一屏直接露出四大分類按鈕） -->
+      <div class="sm:hidden border-t border-black/[0.06] bg-[#fbfbfd] px-4 py-2.5">
+        <button
+          id="mobileWhyToggleBtn"
+          onclick="toggleMobileWhyPanel()"
+          class="w-full flex items-center justify-between text-xs font-medium text-[#6e6e73] hover:text-[#1d1d1f] transition"
+        >
+          <span>為什麼選彼特？查看五大服務承諾</span>
+          <span id="mobileWhyChevron" class="text-[11px] text-[#0071e3]">展開 ▾</span>
+        </button>
+      </div>
+
+      <!-- 下半部：五大服務堅持（手機預設收合、電腦版直接展開） -->
+      <div id="whyPeterPanel" class="hidden sm:block border-t border-black/[0.06] bg-[#fbfbfd] p-4 sm:px-10 sm:py-8">
+        <div class="hidden sm:flex items-center justify-between mb-4">
           <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">Why Peter Studio・五大服務承諾</span>
-          <span class="hidden sm:inline text-xs text-[#86868b]">大里永隆里・大台中約點到府</span>
+          <span class="text-xs text-[#86868b]">大里永隆里・大台中約點到府</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-6 gap-3.5">
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-2.5 sm:gap-3.5">
           <!-- 01 -->
-          <div class="md:col-span-2 rounded-2xl bg-white border border-black/[0.06] p-4 sm:p-5 space-y-1.5">
+          <div class="md:col-span-2 rounded-2xl bg-white border border-black/[0.06] p-3.5 sm:p-5 space-y-1">
             <div class="text-[11px] font-semibold tracking-wider text-[#0071e3]">01</div>
-            <h2 class="text-sm font-semibold text-[#1d1d1f] leading-snug">大里＆大台中到府服務，不用跑門市排隊</h2>
+            <h2 class="text-xs sm:text-sm font-semibold text-[#1d1d1f] leading-snug">大里＆大台中到府服務，不用跑門市排隊</h2>
             <p class="text-xs text-[#6e6e73] leading-relaxed">
               以大里區永隆里為核心，支援約點到府貼膜、檢測與配件交付，省去塞車與等待時間。
             </p>
           </div>
 
           <!-- 02 -->
-          <div class="md:col-span-2 rounded-2xl bg-white border border-black/[0.06] p-4 sm:p-5 space-y-1.5">
+          <div class="md:col-span-2 rounded-2xl bg-white border border-black/[0.06] p-3.5 sm:p-5 space-y-1">
             <div class="text-[11px] font-semibold tracking-wider text-[#0071e3]">02</div>
-            <h2 class="text-sm font-semibold text-[#1d1d1f] leading-snug">先講清楚、再動手，報價透明不灌水</h2>
+            <h2 class="text-xs sm:text-sm font-semibold text-[#1d1d1f] leading-snug">先講清楚、再動手，報價透明不灌水</h2>
             <p class="text-xs text-[#6e6e73] leading-relaxed">
               保護貼規格、傳輸線長度定價（如 cowhorn 1m / 2m）、配件與維修項目先確認再施作，現場不亂加價。
             </p>
           </div>
 
           <!-- 03 -->
-          <div class="md:col-span-2 rounded-2xl bg-white border border-black/[0.06] p-4 sm:p-5 space-y-1.5">
+          <div class="md:col-span-2 rounded-2xl bg-white border border-black/[0.06] p-3.5 sm:p-5 space-y-1">
             <div class="text-[11px] font-semibold tracking-wider text-[#0071e3]">03</div>
-            <h2 class="text-sm font-semibold text-[#1d1d1f] leading-snug">配件與施工一次到位</h2>
+            <h2 class="text-xs sm:text-sm font-semibold text-[#1d1d1f] leading-snug">配件與施工一次到位</h2>
             <p class="text-xs text-[#6e6e73] leading-relaxed">
               保貼、傳輸線、保護殼與清潔不只賣料，更顧貼合度與耐用度；購物車一鍵帶出品項與金額直接傳 LINE 預約最快。
             </p>
           </div>
 
           <!-- 04 -->
-          <div class="md:col-span-3 rounded-2xl bg-white border border-black/[0.06] p-4 sm:p-5 space-y-1.5">
+          <div class="md:col-span-3 rounded-2xl bg-white border border-black/[0.06] p-3.5 sm:p-5 space-y-1">
             <div class="text-[11px] font-semibold tracking-wider text-[#0071e3]">04</div>
-            <h2 class="text-sm font-semibold text-[#1d1d1f] leading-snug">中古機估價＆收購實務派</h2>
+            <h2 class="text-xs sm:text-sm font-semibold text-[#1d1d1f] leading-snug">中古機估價＆收購實務派</h2>
             <p class="text-xs text-[#6e6e73] leading-relaxed">
               依實際機況、電池健康度、外觀與配件完整度給出合理區間，實話實說、不玩話術套路。
             </p>
           </div>
 
           <!-- 05 -->
-          <div class="md:col-span-3 rounded-2xl bg-white border border-black/[0.06] p-4 sm:p-5 space-y-1.5">
+          <div class="md:col-span-3 rounded-2xl bg-white border border-black/[0.06] p-3.5 sm:p-5 space-y-1">
             <div class="text-[11px] font-semibold tracking-wider text-[#0071e3]">05</div>
-            <h2 class="text-sm font-semibold text-[#1d1d1f] leading-snug">真人回覆、售後找得到人</h2>
+            <h2 class="text-xs sm:text-sm font-semibold text-[#1d1d1f] leading-snug">真人回覆、售後找得到人</h2>
             <p class="text-xs text-[#6e6e73] leading-relaxed">
               不是罐頭客服或免洗攤位，有任何問題直接回 LINE 找彼特，後續使用狀況都有專人接手處理。
             </p>
@@ -205,13 +229,13 @@
       </div>
     </section>
 
-    <!-- 大類別分頁切換列（全部商品 / UAG 獨立分頁 / 保貼類 / 傳輸線類） -->
-    <nav aria-label="商品大類別" class="bg-white/90 backdrop-blur-md rounded-full p-1.5 border border-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.03)] flex items-center gap-1 overflow-x-auto no-scrollbar">
+    <!-- 大類別分頁切換列（手機在「全部商品」主頁改由下方 2x2 圖卡操作，避免重複兩排選單） -->
+    <nav id="mainCategoryNav" aria-label="商品大類別" class="hidden sm:flex bg-white/90 backdrop-blur-md rounded-full p-1.5 border border-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.03)] items-center gap-1 overflow-x-auto no-scrollbar">
       <button id="mainCat-all" onclick="setMainCategory('all', true)" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-[#1d1d1f] text-white">
         全部商品
       </button>
       <button id="mainCat-uag" onclick="setMainCategory('uag', true)" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
-        UAG 軍規保護殼
+        美國軍規 UAG
       </button>
       <button id="mainCat-protector" onclick="setMainCategory('protector', true)" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
         保貼類
@@ -219,17 +243,90 @@
       <button id="mainCat-cable" onclick="setMainCategory('cable', true)" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
         傳輸線類
       </button>
+      <button id="mainCat-charger" onclick="setMainCategory('charger', true)" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
+        充電頭
+      </button>
     </nav>
+
+    <!-- 全部商品主頁限定：四大分類快捷按鈕卡片 -->
+    <section id="homeCategoryShortcuts" aria-label="商品分類快捷入口" class="space-y-2.5 sm:space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">選擇商品分類</span>
+        <span class="text-[11px] sm:text-xs text-[#6e6e73]">點選直接進入專區</span>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        <button onclick="setMainCategory('uag', true)" class="apple-card rounded-2xl p-3 sm:p-5 text-left group flex flex-col justify-between gap-2.5 sm:gap-3 active:scale-[0.98]">
+          <div class="w-full h-16 sm:h-24 rounded-xl bg-[#f5f5f7] border border-black/[0.04] p-2 sm:p-2.5 flex items-center justify-center overflow-hidden">
+            <img src="images/uag/uag-monarch-pro-lens.jpg" alt="美國軍規 UAG" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="space-y-0.5 sm:space-y-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-semibold text-xs sm:text-[15px] text-[#1d1d1f] tracking-tight">美國軍規 UAG</span>
+              <span class="text-xs text-[#0071e3] group-hover:translate-x-0.5 transition">→</span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] text-[#6e6e73] leading-snug">
+              <span id="shortcutCountUag">20</span> 款系列・主力 4 機型
+            </div>
+          </div>
+        </button>
+
+        <button onclick="setMainCategory('protector', true)" class="apple-card rounded-2xl p-3 sm:p-5 text-left group flex flex-col justify-between gap-2.5 sm:gap-3 active:scale-[0.98]">
+          <div class="w-full h-16 sm:h-24 rounded-xl bg-[#f5f5f7] border border-black/[0.04] p-2 sm:p-2.5 flex items-center justify-center overflow-hidden">
+            <img src="images/protectors/prot-hd-glass.jpg" alt="保貼類" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="space-y-0.5 sm:space-y-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-semibold text-xs sm:text-[15px] text-[#1d1d1f] tracking-tight">保貼類</span>
+              <span class="text-xs text-[#0071e3] group-hover:translate-x-0.5 transition">→</span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] text-[#6e6e73] leading-snug">
+              <span id="shortcutCountProtector">5</span> 款精選・全機型可選
+            </div>
+          </div>
+        </button>
+
+        <button onclick="setMainCategory('cable', true)" class="apple-card rounded-2xl p-3 sm:p-5 text-left group flex flex-col justify-between gap-2.5 sm:gap-3 active:scale-[0.98]">
+          <div class="w-full h-16 sm:h-24 rounded-xl bg-[#f5f5f7] border border-black/[0.04] p-2 sm:p-2.5 flex items-center justify-center overflow-hidden">
+            <img src="images/cables/cowhorn-usbc-usbc.jpg" alt="傳輸線類" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="space-y-0.5 sm:space-y-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-semibold text-xs sm:text-[15px] text-[#1d1d1f] tracking-tight">傳輸線類</span>
+              <span class="text-xs text-[#0071e3] group-hover:translate-x-0.5 transition">→</span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] text-[#6e6e73] leading-snug">
+              <span id="shortcutCountCable">3</span> 款牛角編織・65W / 30W
+            </div>
+          </div>
+        </button>
+
+        <button onclick="setMainCategory('charger', true)" class="apple-card rounded-2xl p-3 sm:p-5 text-left group flex flex-col justify-between gap-2.5 sm:gap-3 active:scale-[0.98]">
+          <div class="w-full h-16 sm:h-24 rounded-xl bg-[#f5f5f7] border border-black/[0.04] p-2 sm:p-2.5 flex items-center justify-center overflow-hidden">
+            <img src="images/chargers/lapo-70w-black.jpg" alt="充電頭" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="space-y-0.5 sm:space-y-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-semibold text-xs sm:text-[15px] text-[#1d1d1f] tracking-tight">充電頭</span>
+              <span class="text-xs text-[#0071e3] group-hover:translate-x-0.5 transition">→</span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] text-[#6e6e73] leading-snug">
+              <span id="shortcutCountCharger">12</span> 款 GaN 快充・多色可選
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
 
     <!-- 1. UAG 軍規耐衝擊保護殼獨立分頁專區（主力 4 機型，每款獨立分類） -->
     <section id="uagSection" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-black/[0.06]">
         <div class="space-y-2">
           <div class="flex items-center flex-wrap gap-2">
-            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">UAG Dedicated Tab・主力推薦</span>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">USA Military-Grade・主力推薦</span>
             <span class="px-2.5 py-0.5 rounded-full bg-[#f5f5f7] text-[11px] font-medium text-[#424245]">20 款系列獨立分類</span>
           </div>
-          <h2 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#1d1d1f]">UAG 軍規耐衝擊保護殼</h2>
+          <h2 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#1d1d1f]">美國軍規 UAG 保護殼</h2>
           <p class="text-xs sm:text-sm text-[#6e6e73]">
             主力供應四款旗艦機型，請點選下方款式分類，並在每張卡片內以「型號」與「顏色」下拉選單挑選加入購物車。
           </p>
@@ -300,7 +397,7 @@
       </div>
     </section>
 
-    <!-- 3. 傳輸線類（cowhorn 1米 $250 / 2米 $350 即時切換） -->
+    <!-- 3. 傳輸線類（cowhorn 1米 $350 / 2米 $450 即時切換） -->
     <section id="cowhorn" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-black/[0.06]">
         <div>
@@ -318,19 +415,61 @@
             onclick="setCableLength('1m')"
             class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white text-[#1d1d1f] shadow-xs"
           >
-            1米 $250
+            1米 $350
           </button>
           <button
             id="lenBtn2m"
             onclick="setCableLength('2m')"
             class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f]"
           >
-            2米 $350
+            2米 $450
           </button>
         </div>
       </div>
 
       <div id="cowhornGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- 由 JS 渲染 -->
+      </div>
+    </section>
+
+    <!-- 4. 快充充電頭獨立分頁專區（同型號多色下拉選單，即時切換實品圖） -->
+    <section id="chargerSection" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-black/[0.06]">
+        <div class="space-y-1.5">
+          <div class="flex items-center flex-wrap gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">04・Chargers・GaN 快充專區</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#f5f5f7] text-[11px] font-medium text-[#424245]">12 款主力型號</span>
+          </div>
+          <h2 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#1d1d1f]">快充充電頭</h2>
+          <p class="text-xs sm:text-sm text-[#6e6e73]">
+            精選 LaPO、IMOS、Allite、CP、MeetMind、MINIQ 與 Power Rider，下拉選顏色即可預覽對應實品圖並加入購物車。
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 self-start sm:self-end">
+          <button
+            id="chargerBackBtn"
+            onclick="setMainCategory('all', true)"
+            class="hidden px-3.5 py-2 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition"
+          >
+            ← 返回全部商品
+          </button>
+          <button
+            onclick="copyChargerTabLink()"
+            class="px-3.5 py-2 rounded-full bg-white hover:bg-[#f5f5f7] text-[#424245] border border-black/[0.08] text-xs font-medium transition"
+          >
+            複製充電頭分頁連結
+          </button>
+        </div>
+      </div>
+
+      <!-- 品牌篩選標籤列 -->
+      <div id="chargerBrandTabs" class="flex gap-1.5 overflow-x-auto sm:flex-wrap no-scrollbar pb-1">
+        <!-- 由 JS 渲染 -->
+      </div>
+
+      <!-- 充電頭卡片列表（同型號多色下拉選單） -->
+      <div id="chargerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- 由 JS 渲染 -->
       </div>
     </section>
@@ -346,40 +485,40 @@
   </main>
 
   <!-- 底部固定購物車總計列 -->
-  <div class="fixed bottom-0 inset-x-0 z-30 bg-white/90 backdrop-blur-xl text-[#1d1d1f] border-t border-black/[0.08] shadow-[0_-4px_24px_rgba(0,0,0,0.05)]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-      <button onclick="openCartDrawer()" class="flex items-center gap-3 text-left min-w-0 group">
-        <div class="relative w-10 h-10 rounded-full bg-[#f5f5f7] border border-black/[0.06] flex items-center justify-center text-[#1d1d1f] shrink-0">
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-white/92 backdrop-blur-xl text-[#1d1d1f] border-t border-black/[0.08] shadow-[0_-4px_24px_rgba(0,0,0,0.05)]">
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3">
+      <button onclick="openCartDrawer()" class="flex items-center gap-2.5 sm:gap-3 text-left min-w-0 group">
+        <div class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#f5f5f7] border border-black/[0.06] flex items-center justify-center text-[#1d1d1f] shrink-0">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
           </svg>
-          <span id="bottomCartQty" class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-[#0071e3] text-white text-[10px] font-semibold flex items-center justify-center">
+          <span id="bottomCartQty" class="absolute -top-1 -right-1 min-w-4 h-4 sm:min-w-5 sm:h-5 px-1 rounded-full bg-[#0071e3] text-white text-[10px] font-semibold flex items-center justify-center">
             0
           </span>
         </div>
         <div class="min-w-0">
-          <div class="text-[11px] text-[#6e6e73] font-medium truncate group-hover:text-[#0071e3] transition">
-            查看已選明細（<span id="bottomCartSummary">尚未挑選商品</span>）
+          <div class="text-[10px] sm:text-[11px] text-[#6e6e73] font-medium truncate group-hover:text-[#0071e3] transition">
+            <span class="hidden sm:inline">查看已選明細（</span><span id="bottomCartSummary">尚未挑選商品</span><span class="hidden sm:inline">）</span>
           </div>
-          <div class="text-base sm:text-lg font-semibold tracking-tight text-[#1d1d1f] leading-tight">
-            總金額 <span id="bottomCartTotal" class="text-[#1d1d1f]">NT$0</span>
+          <div class="text-sm sm:text-lg font-semibold tracking-tight text-[#1d1d1f] leading-tight">
+            <span class="hidden sm:inline">總金額 </span><span id="bottomCartTotal" class="text-[#1d1d1f]">NT$0</span>
           </div>
         </div>
       </button>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button
           onclick="quickCopyOrder()"
-          class="px-4 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs sm:text-sm font-medium transition active:scale-[0.98]"
+          class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs sm:text-sm font-medium transition active:scale-[0.98]"
         >
-          複製訂單
+          複製<span class="hidden sm:inline">訂單</span>
         </button>
         <a
           href="https://line.me/ti/p/5kuLZnyOes"
           target="_blank"
           rel="noopener noreferrer"
           onclick="copyOrderSilentlyIfNotEmpty()"
-          class="px-4 py-2.5 rounded-full bg-[#06c755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-medium transition active:scale-[0.98] flex items-center gap-1"
+          class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-[#06c755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-medium transition active:scale-[0.98] flex items-center gap-1"
         >
           <span>傳給彼特</span>
         </a>
@@ -486,7 +625,8 @@
         price: 390,
         features: ["高透光", "滑順抗指紋", "附全機清潔"],
         isNew: false,
-        note: "預約貼膜即享全機清潔服務"
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/prot-hd-glass.jpg"
       },
       {
         id: "prot-anti-peep",
@@ -495,7 +635,8 @@
         price: 490,
         features: ["防窺隱私", "滑順抗指紋", "附全機清潔"],
         isNew: true,
-        note: "側視防偷窺，正面清晰不吃色"
+        note: "側視防偷窺，正面清晰不吃色",
+        imageUrl: "images/protectors/prot-hd-glass.jpg"
       },
       {
         id: "prot-blue-light",
@@ -504,7 +645,8 @@
         price: 450,
         features: ["抗藍光", "高透光", "附全機清潔"],
         isNew: false,
-        note: "降低螢幕藍光刺激，維持自然色彩"
+        note: "降低螢幕藍光刺激，維持自然色彩",
+        imageUrl: "images/protectors/prot-hd-glass.jpg"
       },
       {
         id: "prot-matte-film",
@@ -513,7 +655,8 @@
         price: 420,
         features: ["霧面抗眩光", "滑順抗指紋", "附全機清潔"],
         isNew: false,
-        note: "觸控滑順不澀手，減少指紋沾染"
+        note: "觸控滑順不澀手，減少指紋沾染",
+        imageUrl: "images/protectors/prot-hd-glass.jpg"
       },
       {
         id: "prot-lens-ring",
@@ -522,7 +665,8 @@
         price: 290,
         features: ["鏡頭防護", "高透光", "不影響拍照"],
         isNew: true,
-        note: "防刮耐磨，減少日常磕碰與閃光干擾"
+        note: "防刮耐磨，減少日常磕碰與閃光干擾",
+        imageUrl: "images/protectors/prot-hd-glass.jpg"
       }
     ];
 
@@ -607,27 +751,30 @@
       }
     ];
 
-    // 3. 傳輸線類（cowhorn 1米 $250 / 2米 $350）
+    // 3. 傳輸線類（cowhorn 1米 $350 / 2米 $450）
     const DEFAULT_COWHORN_CABLES = [
       {
         id: "cowhorn-usbc-usbc",
-        name: "cowhorn Type-C to Type-C 快充傳輸線",
-        spec: "PD 快充支援・編織耐磨線身",
-        prices: { "1m": 250, "2m": 350 },
+        name: "cowhorn 牛角 LC 65W Type-C to Type-C 編織快充線",
+        spec: "支援最高 65W PD 極速快充・鋁合金接頭＋高密度編織耐磨線身・防彎折設計",
+        prices: { "1m": 350, "2m": 450 },
+        imageUrl: "images/cables/cowhorn-usbc-usbc.jpg",
         isNew: true
       },
       {
         id: "cowhorn-usba-usbc",
-        name: "cowhorn USB-A to Type-C 充電傳輸線",
-        spec: "相容一般充電頭 / 車充 / 行動電源",
-        prices: { "1m": 250, "2m": 350 },
+        name: "cowhorn 牛角 LC 30W USB-A to Type-C 編織快充線",
+        spec: "支援最高 30W 快充・相容一般充電頭 / 車充 / 行動電源・高密度編織耐磨線身",
+        prices: { "1m": 350, "2m": 450 },
+        imageUrl: "images/cables/cowhorn-usba-usbc.jpg",
         isNew: false
       },
       {
         id: "cowhorn-usbc-ip",
-        name: "cowhorn Type-C to Lightning 傳輸線",
-        spec: "支援 iPhone 充電與資料傳輸",
-        prices: { "1m": 250, "2m": 350 },
+        name: "cowhorn 牛角 LC 30W Type-C to Lightning 編織快充線",
+        spec: "支援最高 30W PD 快充・iPhone 充電與資料傳輸・高密度編織耐磨線身",
+        prices: { "1m": 350, "2m": 450 },
+        imageUrl: "images/cables/cowhorn-usbc-ip.jpg",
         isNew: false
       }
     ];
@@ -961,11 +1108,197 @@
       }
     ];
 
+    // 6. 快充充電頭預設資料（12 款主力型號，八折去零頭）
+    const DEFAULT_CHARGER_PRODUCTS = [
+      {
+        id: "charger-lapo-70w",
+        brand: "LaPO",
+        name: "LaPO 70W 氮化鎵 3孔極速充電器",
+        spec: "70W GaN 氮化鎵・3孔輸出・支援 PD3.0 / QC / PPS・100V-240V 國際電壓",
+        price: 790,
+        features: ["70W", "GaN 氮化鎵", "3孔", "一年保固"],
+        isNew: true,
+        note: "一年保固・BSMI 認證",
+        imageUrl: "images/chargers/lapo-70w-black.jpg",
+        variants: [
+          { code: "black", label: "黑", price: 790, imageUrl: "images/chargers/lapo-70w-black.jpg" },
+          { code: "white", label: "白", price: 790, imageUrl: "images/chargers/lapo-70w-white.jpg" }
+        ]
+      },
+      {
+        id: "charger-powerrider-100w",
+        brand: "Power Rider",
+        name: "Power Rider 100W GaN 氮化鎵 4孔折疊充電器",
+        spec: "100W GaN 氮化鎵・4孔輸出（PD+QC）・折疊插腳好收納",
+        price: 1590,
+        features: ["100W", "GaN 氮化鎵", "4孔", "折疊插腳"],
+        isNew: false,
+        note: "12 個月保固・BSMI 認證",
+        imageUrl: "images/chargers/powerrider-100w-black.jpg",
+        variants: [
+          { code: "black", label: "黑", price: 1590, imageUrl: "images/chargers/powerrider-100w-black.jpg" },
+          { code: "white", label: "白", price: 1590, imageUrl: "images/chargers/powerrider-100w-white.jpg" }
+        ]
+      },
+      {
+        id: "charger-cp-42w-fold",
+        brand: "CP",
+        name: "CP 42W 雙孔摺疊插腳急速充電頭",
+        spec: "42W 雙孔輸出（PD+QC）・摺疊插腳輕巧便攜",
+        price: 340,
+        features: ["42W", "雙孔", "折疊插腳"],
+        isNew: false,
+        note: "BSMI 認證",
+        imageUrl: "images/chargers/cp-42w-fold-black.jpg",
+        variants: [
+          { code: "black", label: "黑", price: 340, imageUrl: "images/chargers/cp-42w-fold-black.jpg" },
+          { code: "white", label: "白", price: 340, imageUrl: "images/chargers/cp-42w-fold-white.jpg" }
+        ]
+      },
+      {
+        id: "charger-cp-42w-watch",
+        brand: "CP",
+        name: "CP 42W 手錶伸縮線充電頭",
+        spec: "42W・1A + 1C + 內建 70cm 伸縮 Type-C 線 + 手錶無線充・三裝置同步快充",
+        price: 630,
+        features: ["42W", "內建伸縮線", "手錶無線充"],
+        isNew: true,
+        note: "BSMI / NCC 雙認證",
+        imageUrl: "images/chargers/cp-42w-watch-black.jpg",
+        variants: [
+          { code: "black", label: "黑", price: 630, imageUrl: "images/chargers/cp-42w-watch-black.jpg" },
+          { code: "white", label: "白", price: 630, imageUrl: "images/chargers/cp-42w-watch-white.jpg" }
+        ]
+      },
+      {
+        id: "charger-imos-35w",
+        brand: "IMOS",
+        name: "IMOS PD 35W 急速快充充電器（三年保固）",
+        spec: "35W PD 急速快充・輕巧體積・原廠三年保固",
+        price: 550,
+        features: ["35W", "PD 快充", "三年保固"],
+        isNew: false,
+        note: "原廠三年保固・BSMI 認證",
+        imageUrl: "images/chargers/imos-35w-default.jpg",
+        variants: [
+          { code: "standard", label: "經典款", price: 550, imageUrl: "images/chargers/imos-35w-default.jpg" }
+        ]
+      },
+      {
+        id: "charger-imos-45w-2c",
+        brand: "IMOS",
+        name: "IMOS 45W Max 雙 Type-C 閃電快充充電器（三年保固）",
+        spec: "45W Max 第三代 GaN 氮化鎵・雙 Type-C（單口 45W / 雙口 25W+20W）",
+        price: 630,
+        features: ["45W", "GaN 氮化鎵", "雙 Type-C", "三年保固"],
+        isNew: false,
+        note: "原廠三年保固・BSMI 認證",
+        imageUrl: "images/chargers/imos-45w-2c-white.jpg",
+        variants: [
+          { code: "white", label: "白", price: 630, imageUrl: "images/chargers/imos-45w-2c-white.jpg" }
+        ]
+      },
+      {
+        id: "charger-imos-45w-travel",
+        brand: "IMOS",
+        name: "IMOS 45W 萬旅 GaN 極速充電器（四年保固）",
+        spec: "45W GaN 氮化鎵・PD 單孔萬國旅充・出國旅遊首選",
+        price: 630,
+        features: ["45W", "GaN 氮化鎵", "萬國旅充", "四年保固"],
+        isNew: true,
+        note: "原廠四年保固・BSMI 認證",
+        imageUrl: "images/chargers/imos-45w-travel-default.jpg",
+        variants: [
+          { code: "standard", label: "萬旅款", price: 630, imageUrl: "images/chargers/imos-45w-travel-default.jpg" }
+        ]
+      },
+      {
+        id: "charger-meetmind-42w-watch",
+        brand: "MeetMind",
+        name: "MeetMind 42W 2C1A + Watch 氮化鎵充電頭",
+        spec: "42W GaN 氮化鎵・2C1A 三孔快充＋手錶無線充・台灣製造",
+        price: 630,
+        features: ["42W", "GaN 氮化鎵", "手錶無線充", "台灣製造"],
+        isNew: true,
+        note: "台灣製造・一年保固・BSMI / NCC 雙認證",
+        imageUrl: "images/chargers/meetmind-42w-watch-black.jpg",
+        variants: [
+          { code: "black", label: "黑", price: 630, imageUrl: "images/chargers/meetmind-42w-watch-black.jpg" },
+          { code: "white", label: "白", price: 630, imageUrl: "images/chargers/meetmind-42w-watch-white.jpg" }
+        ]
+      },
+      {
+        id: "charger-miniq-95w",
+        brand: "MINIQ",
+        name: "MINIQ 95W 五合一氮化鎵電源供應器",
+        spec: "95W 高功率 GaN 氮化鎵・五合一多口快充（PD+QC）",
+        price: 1030,
+        features: ["95W", "GaN 氮化鎵", "五合一"],
+        isNew: false,
+        note: "BSMI 認證",
+        imageUrl: "images/chargers/miniq-95w-black.jpg",
+        variants: [
+          { code: "black", label: "黑", price: 1030, imageUrl: "images/chargers/miniq-95w-black.jpg" },
+          { code: "white", label: "白", price: 1030, imageUrl: "images/chargers/miniq-95w-white.jpg" }
+        ]
+      },
+      {
+        id: "charger-allite-a1pro-70w",
+        brand: "Allite",
+        name: "Allite A1 PRO 70W 1A+2C 氮化鎵充電頭",
+        spec: "70W GaN 氮化鎵・1A+2C 三孔・折疊插腳＋三合一國際轉接頭",
+        price: 790,
+        features: ["70W", "GaN 氮化鎵", "1A+2C", "附國際轉接頭"],
+        isNew: true,
+        note: "BSMI 認證",
+        imageUrl: "images/chargers/allite-a1pro-70w-blue.jpg",
+        variants: [
+          { code: "haze-blue", label: "霧霾藍", price: 790, imageUrl: "images/chargers/allite-a1pro-70w-blue.jpg" },
+          { code: "taupe", label: "淺灰褐", price: 790, imageUrl: "images/chargers/allite-a1pro-70w-taupe.jpg" }
+        ]
+      },
+      {
+        id: "charger-allite-a3-140w",
+        brand: "Allite",
+        name: "Allite A3 140W 氮化鎵三孔快充頭",
+        spec: "140W 超大功率 GaN 氮化鎵・PD 3.1・2C+1A 三孔筆電手機皆可充",
+        price: 1590,
+        features: ["140W", "GaN 氮化鎵", "PD 3.1", "2C+1A"],
+        isNew: true,
+        note: "BSMI 認證",
+        imageUrl: "images/chargers/allite-a3-140w-whitegray.jpg",
+        variants: [
+          { code: "white-gray", label: "白灰", price: 1590, imageUrl: "images/chargers/allite-a3-140w-whitegray.jpg" }
+        ]
+      },
+      {
+        id: "charger-allite-b3-45w",
+        brand: "Allite",
+        name: "Allite B3 45W 雙 Type-C 氮化鎵充電頭",
+        spec: "45W GaN 氮化鎵・雙 Type-C 迷你機身・質感莫蘭迪配色",
+        price: 470,
+        features: ["45W", "GaN 氮化鎵", "雙 Type-C"],
+        isNew: false,
+        note: "BSMI 認證",
+        imageUrl: "images/chargers/allite-b3-45w-gray.jpg",
+        variants: [
+          { code: "mist-gray", label: "冷霧灰", price: 470, imageUrl: "images/chargers/allite-b3-45w-gray.jpg" },
+          { code: "morning-yellow", label: "曦光黃", price: 470, imageUrl: "images/chargers/allite-b3-45w-yellow.jpg" }
+        ]
+      }
+    ];
+
     // 動態商品與型號資料（預設先用本地資料，載入 Supabase 後即時覆蓋）
     let protectorItems = DEFAULT_PROTECTOR_ITEMS.map(item => ({ ...item, features: [...item.features] }));
     let phoneModelGroups = DEFAULT_PHONE_MODEL_GROUPS.map(group => ({ ...group, models: [...group.models] }));
     let cowhornCables = DEFAULT_COWHORN_CABLES.map(item => ({ ...item, prices: { ...item.prices } }));
     let uagProducts = DEFAULT_UAG_PRODUCTS.map(item => ({
+      ...item,
+      imageUrl: item.imageUrl || `images/uag/${item.id}.jpg`,
+      features: [...(item.features || [])],
+      variants: (item.variants || []).map(v => ({ ...v }))
+    }));
+    let chargerProducts = DEFAULT_CHARGER_PRODUCTS.map(item => ({
       ...item,
       features: [...(item.features || [])],
       variants: (item.variants || []).map(v => ({ ...v }))
@@ -985,6 +1318,7 @@
       if (typeof url !== "string") return "";
       const trimmed = url.trim();
       if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      if (/^images\/[a-zA-Z0-9/_-]+\.(?:webp|png|jpe?g|gif)$/i.test(trimmed)) return trimmed;
       return "";
     }
 
@@ -992,13 +1326,13 @@
       const safeUrl = getSafeImageUrl(imageUrl);
       if (!safeUrl) return "";
       return `
-        <div class="mb-3.5 rounded-xl overflow-hidden border border-black/[0.05] bg-[#f5f5f7] aspect-[16/10]">
+        <div class="mb-3.5 rounded-xl overflow-hidden border border-black/[0.05] bg-white h-36 sm:h-40 p-3 flex items-center justify-center">
           <img
             src="${escapeHtml(safeUrl)}"
             alt="${escapeHtml(altText)}"
             loading="lazy"
             onerror="this.parentElement.remove()"
-            class="w-full h-full object-cover"
+            class="max-h-full max-w-full object-contain"
           />
         </div>
       `;
@@ -1099,12 +1433,27 @@
     // 狀態管理
     let activeMainCategory = "all";
     let selectedUagCategory = "all";
+    let selectedChargerBrand = "全部品牌";
     let selectedFeature = "全部";
     let cableLength = "1m";
     const selectedProtectorModels = {};
     const selectedUagState = {};
+    const selectedChargerColors = {};
     syncSelectedProtectorModels();
     let cart = loadCartFromStorage();
+
+    function syncSelectedChargerColors() {
+      chargerProducts.forEach(p => {
+        const list = Array.isArray(p.variants) && p.variants.length
+          ? p.variants
+          : [{ code: "default", label: "標準款", price: Number(p.price) || 0, imageUrl: p.imageUrl || "" }];
+        const cur = selectedChargerColors[p.id];
+        if (!cur || !list.some(v => v.code === cur)) {
+          selectedChargerColors[p.id] = list[0].code;
+        }
+      });
+    }
+    syncSelectedChargerColors();
 
     function getUagModelSize(modelId) {
       const found = UAG_MODELS.find(m => m.id === modelId);
@@ -1131,7 +1480,7 @@
     syncSelectedUagState();
 
     function setMainCategory(cat, updateHash = false) {
-      const validCats = ["all", "uag", "protector", "cable"];
+      const validCats = ["all", "uag", "protector", "cable", "charger"];
       const safeCat = validCats.includes(cat) ? cat : "all";
       activeMainCategory = safeCat;
 
@@ -1139,7 +1488,8 @@
         all: "mainCat-all",
         uag: "mainCat-uag",
         protector: "mainCat-protector",
-        cable: "mainCat-cable"
+        cable: "mainCat-cable",
+        charger: "mainCat-charger"
       };
 
       document.querySelectorAll(".main-cat-btn").forEach(btn => {
@@ -1151,17 +1501,29 @@
       }
 
       const secHero = document.getElementById("heroSection");
+      const secShortcuts = document.getElementById("homeCategoryShortcuts");
+      const mainNav = document.getElementById("mainCategoryNav");
       const secUag = document.getElementById("uagSection");
       const secProt = document.getElementById("protectors");
       const secCable = document.getElementById("cowhorn");
+      const secCharger = document.getElementById("chargerSection");
       const uagBackBtn = document.getElementById("uagBackBtn");
+      const chargerBackBtn = document.getElementById("chargerBackBtn");
 
-      // 點進「UAG 軍規保護殼」獨立分頁時隱藏首頁自傳大區塊，呈現乾淨的專屬分頁畫面
-      if (secHero) secHero.classList.toggle("hidden", safeCat === "uag");
+      const isSingleCategoryView = safeCat !== "all";
+      if (secHero) secHero.classList.toggle("hidden", isSingleCategoryView);
+      if (secShortcuts) secShortcuts.classList.toggle("hidden", isSingleCategoryView);
+      if (mainNav) {
+        mainNav.className = isSingleCategoryView
+          ? "flex bg-white/90 backdrop-blur-md rounded-full p-1.5 border border-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.03)] items-center gap-1 overflow-x-auto no-scrollbar"
+          : "hidden sm:flex bg-white/90 backdrop-blur-md rounded-full p-1.5 border border-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.03)] items-center gap-1 overflow-x-auto no-scrollbar";
+      }
       if (uagBackBtn) uagBackBtn.classList.toggle("hidden", safeCat !== "uag");
+      if (chargerBackBtn) chargerBackBtn.classList.toggle("hidden", safeCat !== "charger");
       if (secUag) secUag.classList.toggle("hidden", !(safeCat === "all" || safeCat === "uag"));
       if (secProt) secProt.classList.toggle("hidden", !(safeCat === "all" || safeCat === "protector"));
       if (secCable) secCable.classList.toggle("hidden", !(safeCat === "all" || safeCat === "cable"));
+      if (secCharger) secCharger.classList.toggle("hidden", !(safeCat === "all" || safeCat === "charger"));
 
       if (updateHash) {
         try {
@@ -1170,10 +1532,24 @@
         } catch {
           // 忽略 file:// 歷史更新限制
         }
-        if (safeCat === "uag") {
+        if (isSingleCategoryView) {
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
       }
+    }
+
+    function toggleMobileWhyPanel() {
+      const panel = document.getElementById("whyPeterPanel");
+      const chevron = document.getElementById("mobileWhyChevron");
+      if (!panel) return;
+      const isHidden = panel.classList.toggle("hidden");
+      if (chevron) chevron.textContent = isHidden ? "展開 ▾" : "收合 ▴";
+    }
+
+    function goHome() {
+      closeCartDrawer();
+      setMainCategory("all", true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function copyUagTabLink() {
@@ -1181,6 +1557,13 @@
       const url = `${base}#uag`;
       navigator.clipboard?.writeText(url);
       showToast("已複製 UAG 保護殼獨立分頁連結");
+    }
+
+    function copyChargerTabLink() {
+      const base = window.location.href.split("#")[0];
+      const url = `${base}#charger`;
+      navigator.clipboard?.writeText(url);
+      showToast("已複製充電頭獨立分頁連結");
     }
 
     function showToast(msg) {
@@ -1203,7 +1586,19 @@
       return found ? found.qty : 0;
     }
 
+    function updateShortcutCounts() {
+      const uagEl = document.getElementById("shortcutCountUag");
+      const protEl = document.getElementById("shortcutCountProtector");
+      const cableEl = document.getElementById("shortcutCountCable");
+      const chargerEl = document.getElementById("shortcutCountCharger");
+      if (uagEl) uagEl.textContent = uagProducts.length;
+      if (protEl) protEl.textContent = protectorItems.length;
+      if (cableEl) cableEl.textContent = cowhornCables.length;
+      if (chargerEl) chargerEl.textContent = chargerProducts.length;
+    }
+
     function rerenderAllSections() {
+      updateShortcutCounts();
       renderCartUI();
       renderUagCategoryTabs();
       renderUagGrid();
@@ -1211,6 +1606,35 @@
       renderProtectors();
       updateCableToggleLabels();
       renderCowhorn();
+      renderChargerBrandTabs();
+      renderChargerGrid();
+    }
+
+    function selectChargerBrand(brand) {
+      selectedChargerBrand = brand;
+      renderChargerBrandTabs();
+      renderChargerGrid();
+    }
+
+    function onChargerColorChange(productId, colorCode) {
+      selectedChargerColors[productId] = colorCode;
+      renderChargerGrid();
+    }
+
+    function addChargerToCart(productId) {
+      const p = chargerProducts.find(item => item.id === productId);
+      if (!p) return;
+      const variants = Array.isArray(p.variants) && p.variants.length
+        ? p.variants
+        : [{ code: "default", label: "標準款", price: Number(p.price) || 0 }];
+      const chosenCode = selectedChargerColors[p.id] || variants[0].code;
+      const chosen = variants.find(v => v.code === chosenCode) || variants[0];
+      addToCart({
+        id: p.id,
+        name: p.name,
+        variant: chosen.label,
+        unitPrice: chosen.price
+      });
     }
 
     function addToCart({ id, name, variant = "", unitPrice, priceNote = "" }) {
@@ -1789,6 +2213,121 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       }).join("");
     }
 
+    function renderChargerBrandTabs() {
+      const container = document.getElementById("chargerBrandTabs");
+      if (!container) return;
+
+      const brands = ["全部品牌"];
+      chargerProducts.forEach(p => {
+        if (p.brand && !brands.includes(p.brand)) brands.push(p.brand);
+      });
+
+      if (!brands.includes(selectedChargerBrand)) {
+        selectedChargerBrand = "全部品牌";
+      }
+
+      container.innerHTML = brands.map(brand => {
+        const active = selectedChargerBrand === brand;
+        const label = brand === "全部品牌" ? `全部品牌 (${chargerProducts.length})` : brand;
+        return `
+          <button
+            data-charger-brand="${escapeHtml(brand)}"
+            onclick="selectChargerBrand(this.dataset.chargerBrand)"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${
+              active
+                ? "bg-[#1d1d1f] text-white border-[#1d1d1f]"
+                : "bg-[#f5f5f7] text-[#424245] border-transparent hover:bg-[#e8e8ed]"
+            }"
+          >
+            ${escapeHtml(label)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderChargerGrid() {
+      const grid = document.getElementById("chargerGrid");
+      if (!grid) return;
+
+      const list = selectedChargerBrand === "全部品牌"
+        ? chargerProducts
+        : chargerProducts.filter(p => p.brand === selectedChargerBrand);
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-[#6e6e73]">目前沒有符合條件的充電頭。</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const variants = Array.isArray(p.variants) && p.variants.length
+          ? p.variants
+          : [{ code: "default", label: "標準款", price: Number(p.price) || 0, imageUrl: p.imageUrl || "" }];
+        const chosenCode = selectedChargerColors[p.id] || variants[0].code;
+        const chosen = variants.find(v => v.code === chosenCode) || variants[0];
+        const activeImage = chosen.imageUrl || p.imageUrl || "";
+        const qtyInCart = getCartItemQty(`${p.id}__${chosen.label}`);
+
+        const colorOptionsHtml = variants.map(v => {
+          const sel = v.code === chosen.code ? "selected" : "";
+          return `<option value="${escapeHtml(v.code)}" ${sel}>${escapeHtml(v.label)}</option>`;
+        }).join("");
+
+        return `
+          <article class="rounded-2xl border border-black/[0.06] hover:border-black/[0.12] bg-[#fbfbfd] p-5 flex flex-col justify-between gap-4 transition">
+            <div class="space-y-2.5">
+              ${renderProductImageHtml(activeImage, `${p.name} ${chosen.label}`)}
+              <div class="flex items-start justify-between gap-2">
+                <div class="space-y-1">
+                  <div class="flex items-center flex-wrap gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full bg-white border border-black/[0.06] text-[10px] font-semibold text-[#424245]">${escapeHtml(p.brand)}</span>
+                    ${p.isNew ? `<span class="text-[11px] font-semibold text-[#bf4800]">熱銷</span>` : ""}
+                  </div>
+                  <h3 class="font-semibold text-sm sm:text-base tracking-tight text-[#1d1d1f] leading-snug">${escapeHtml(p.name)}</h3>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-lg font-semibold tracking-tight text-[#1d1d1f]">NT$${Number(chosen.price).toLocaleString()}</div>
+                </div>
+              </div>
+
+              ${p.spec ? `<p class="text-xs text-[#6e6e73] leading-relaxed">${escapeHtml(p.spec)}</p>` : ""}
+
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                ${(p.features || []).map(f => `
+                  <span class="px-2 py-0.5 rounded-full bg-white text-[#424245] border border-black/[0.06] text-[10px] font-medium">${escapeHtml(f)}</span>
+                `).join("")}
+              </div>
+              ${p.note ? `<p class="text-[11px] text-[#86868b]">${escapeHtml(p.note)}</p>` : ""}
+            </div>
+
+            <div class="space-y-2.5 pt-3 border-t border-black/[0.06]">
+              <div>
+                <label for="chargerColor-${escapeHtml(p.id)}" class="block text-[11px] font-medium text-[#6e6e73] mb-1">
+                  選擇顏色 / 款式（共 ${variants.length} 款）
+                </label>
+                <select
+                  id="chargerColor-${escapeHtml(p.id)}"
+                  data-charger-id="${escapeHtml(p.id)}"
+                  onchange="onChargerColorChange(this.dataset.chargerId, this.value)"
+                  class="w-full px-3 py-2.5 rounded-xl bg-white hover:border-black/20 border border-black/[0.1] focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 text-xs font-medium text-[#1d1d1f] focus:outline-none transition"
+                >
+                  ${colorOptionsHtml}
+                </select>
+              </div>
+
+              <button
+                data-charger-id="${escapeHtml(p.id)}"
+                onclick="addChargerToCart(this.dataset.chargerId)"
+                class="w-full py-2.5 px-4 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-xs sm:text-sm transition active:scale-[0.99] flex items-center justify-center gap-2"
+              >
+                <span>加入購物車</span>
+                ${qtyInCart > 0 ? `<span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-medium">已選 ${qtyInCart}</span>` : ""}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
     async function fetchSupabaseTable(queryPath) {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/${queryPath}`, {
         headers: {
@@ -1806,7 +2345,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       try {
         const [productsRows, brandsRows] = await Promise.all([
           fetchSupabaseTable(
-            "products?select=slug,category,brand,name,spec,price,price_label,features,status,is_new,note,image_url,sort_order,product_variants(variant_code,label,price,size_scope,sort_order)&is_active=eq.true&order=sort_order.asc,id.asc"
+            "products?select=slug,category,brand,name,spec,price,price_label,features,status,is_new,note,image_url,sort_order,product_variants(variant_code,label,price,size_scope,image_url,sort_order)&is_active=eq.true&order=sort_order.asc,id.asc"
           ),
           fetchSupabaseTable(
             "device_brands?select=name,sort_order,device_models(name,device_type,sort_order)&is_active=eq.true&order=sort_order.asc,id.asc"
@@ -1817,6 +2356,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
           const nextProtectors = [];
           const nextCables = [];
           const nextUag = [];
+          const nextChargers = [];
 
           productsRows.forEach(row => {
             if (row.category === "protector") {
@@ -1875,12 +2415,36 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
                 imageUrl: row.image_url || "",
                 variants
               });
+            } else if (row.category === "charger") {
+              const variants = Array.isArray(row.product_variants)
+                ? [...row.product_variants]
+                    .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+                    .map(v => ({
+                      code: v.variant_code,
+                      label: v.label,
+                      price: Number(v.price) || Number(row.price) || 0,
+                      imageUrl: v.image_url || row.image_url || ""
+                    }))
+                : [];
+              nextChargers.push({
+                id: row.slug,
+                brand: row.brand,
+                name: row.name,
+                spec: row.spec || "",
+                price: Number(row.price) || 0,
+                features: Array.isArray(row.features) ? row.features : [],
+                isNew: Boolean(row.is_new),
+                note: row.note || "",
+                imageUrl: row.image_url || "",
+                variants
+              });
             }
           });
 
           if (nextProtectors.length > 0) protectorItems = nextProtectors;
           if (nextCables.length > 0) cowhornCables = nextCables;
           if (nextUag.length > 0) uagProducts = nextUag;
+          if (nextChargers.length > 0) chargerProducts = nextChargers;
         }
 
         if (Array.isArray(brandsRows) && brandsRows.length > 0) {
@@ -1900,6 +2464,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
 
         syncSelectedProtectorModels();
         syncSelectedUagState();
+        syncSelectedChargerColors();
         rerenderAllSections();
         setSyncStatus("ok", "已同步雲端最新報價與型號");
       } catch (err) {
@@ -1913,7 +2478,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       const params = new URLSearchParams(window.location.search);
       const tabParam = (params.get("tab") || "").toLowerCase();
       const target = tabParam || hash;
-      if (["uag", "protector", "cable", "all"].includes(target)) {
+      if (["uag", "protector", "cable", "charger", "all"].includes(target)) {
         setMainCategory(target, false);
       }
     }
