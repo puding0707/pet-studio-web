@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>彼特到府工作室｜彼特通訊工作室 — 手機保護貼、cowhorn傳輸線、DEVILCASE與五匹車架</title>
+  <title>彼特到府工作室｜彼特通訊工作室 — UAG軍規保護殼、手機保護貼、cowhorn傳輸線</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,19 +60,24 @@
           <div class="text-[11px] text-[#86868b] mt-0.5">大里永隆里核心・大台中到府服務・真人售後</div>
         </div>
       </a>
-      <button onclick="openCartDrawer()" class="relative px-3.5 py-1.5 rounded-full bg-[#1d1d1f] hover:bg-[#323236] text-white text-xs font-medium active:scale-95 transition flex items-center gap-2">
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
-        </svg>
-        <span>購物車</span>
-        <span id="headerCartBadge" class="min-w-4 h-4 px-1 rounded-full bg-white text-[#1d1d1f] text-[10px] font-bold flex items-center justify-center">0</span>
-      </button>
+      <div class="flex items-center gap-2">
+        <button onclick="setMainCategory('uag', true)" class="px-3 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition active:scale-95">
+          UAG 專區
+        </button>
+        <button onclick="openCartDrawer()" class="relative px-3.5 py-1.5 rounded-full bg-[#1d1d1f] hover:bg-[#323236] text-white text-xs font-medium active:scale-95 transition flex items-center gap-2">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span>購物車</span>
+          <span id="headerCartBadge" class="min-w-4 h-4 px-1 rounded-full bg-white text-[#1d1d1f] text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6 sm:space-y-8">
     <!-- 主視覺與品牌自傳大區塊 -->
-    <section class="rounded-[28px] bg-white border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] overflow-hidden">
+    <section id="heroSection" class="rounded-[28px] bg-white border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] overflow-hidden">
       <!-- 上半部：品牌自傳與 LINE 預約卡 -->
       <div class="p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
         <div class="space-y-4 max-w-2xl">
@@ -200,30 +205,85 @@
       </div>
     </section>
 
-    <!-- 大類別切換列（保貼類 / 傳輸線類 / 保護殼類 / 車架配件） -->
+    <!-- 大類別分頁切換列（全部商品 / UAG 獨立分頁 / 保貼類 / 傳輸線類） -->
     <nav aria-label="商品大類別" class="bg-white/90 backdrop-blur-md rounded-full p-1.5 border border-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.03)] flex items-center gap-1 overflow-x-auto no-scrollbar">
-      <button id="mainCat-all" onclick="setMainCategory('all')" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-[#1d1d1f] text-white">
+      <button id="mainCat-all" onclick="setMainCategory('all', true)" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-[#1d1d1f] text-white">
         全部商品
       </button>
-      <button id="mainCat-protector" onclick="setMainCategory('protector')" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
+      <button id="mainCat-uag" onclick="setMainCategory('uag', true)" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
+        UAG 軍規保護殼
+      </button>
+      <button id="mainCat-protector" onclick="setMainCategory('protector', true)" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
         保貼類
       </button>
-      <button id="mainCat-cable" onclick="setMainCategory('cable')" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
+      <button id="mainCat-cable" onclick="setMainCategory('cable', true)" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
         傳輸線類
-      </button>
-      <button id="mainCat-case" onclick="setMainCategory('case')" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
-        保護殼類
-      </button>
-      <button id="mainCat-mount" onclick="setMainCategory('mount')" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
-        五匹車架 / 配件
       </button>
     </nav>
 
-    <!-- 1. 保貼類 -->
+    <!-- 1. UAG 軍規耐衝擊保護殼獨立分頁專區（主力 4 機型，每款獨立分類） -->
+    <section id="uagSection" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-black/[0.06]">
+        <div class="space-y-2">
+          <div class="flex items-center flex-wrap gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">UAG Dedicated Tab・主力推薦</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#f5f5f7] text-[11px] font-medium text-[#424245]">20 款系列獨立分類</span>
+          </div>
+          <h2 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#1d1d1f]">UAG 軍規耐衝擊保護殼</h2>
+          <p class="text-xs sm:text-sm text-[#6e6e73]">
+            主力供應四款旗艦機型，請點選下方款式分類，並在每張卡片內以「型號」與「顏色」下拉選單挑選加入購物車。
+          </p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2.5 py-1 rounded-full bg-[#f5f5f7] text-[11px] font-medium text-[#1d1d1f]">iPhone 18 Pro Max (6.9")</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#f5f5f7] text-[11px] font-medium text-[#1d1d1f]">iPhone 18 Pro (6.3")</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#f5f5f7] text-[11px] font-medium text-[#1d1d1f]">iPhone 17 Pro Max (6.9")</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#f5f5f7] text-[11px] font-medium text-[#1d1d1f]">iPhone 17 Pro (6.3")</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 self-start sm:self-end">
+          <button
+            id="uagBackBtn"
+            onclick="setMainCategory('all', true)"
+            class="hidden px-3.5 py-2 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition"
+          >
+            ← 返回全部商品
+          </button>
+          <button
+            onclick="copyUagTabLink()"
+            class="px-3.5 py-2 rounded-full bg-white hover:bg-[#f5f5f7] text-[#424245] border border-black/[0.08] text-xs font-medium transition"
+          >
+            複製 UAG 分頁連結
+          </button>
+        </div>
+      </div>
+
+      <!-- 每一個款式殼一個獨立分類標籤 -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#86868b]">依款式分類篩選</span>
+          <span id="uagCountLabel" class="text-[11px] text-[#86868b]">共 20 款系列</span>
+        </div>
+        <div id="uagCategoryTabs" class="flex gap-1.5 overflow-x-auto sm:flex-wrap no-scrollbar pb-1">
+          <!-- 由 JS 渲染 20 個獨立款式分類 -->
+        </div>
+      </div>
+
+      <!-- UAG 各款式獨立卡片（內含型號 + 顏色雙下拉選單） -->
+      <div id="uagGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 由 JS 渲染 -->
+      </div>
+
+      <p class="text-[11px] text-[#86868b] pt-2 border-t border-black/[0.05]">
+        ※ 部分機型各系列保護殼僅推出部分顏色（例如 6.9" Pro Max 與 6.3" Pro 顏色略有差異），切換型號時顏色選單會自動同步為該機型實際可選色，商品以原廠實體為主。
+      </p>
+    </section>
+
+    <!-- 2. 保貼類 -->
     <section id="protectors" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-black/[0.06]">
         <div>
-          <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">01・Screen Protectors</span>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">02・Screen Protectors</span>
           <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] mt-1">保貼類・報價與型號選擇</h2>
         </div>
         <p class="text-xs text-[#6e6e73]">選擇手機或平板型號後加入購物車</p>
@@ -240,11 +300,11 @@
       </div>
     </section>
 
-    <!-- 2. 傳輸線類（cowhorn 1米 $250 / 2米 $350 即時切換） -->
+    <!-- 3. 傳輸線類（cowhorn 1米 $250 / 2米 $350 即時切換） -->
     <section id="cowhorn" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-black/[0.06]">
         <div>
-          <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">02・Cables</span>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">03・Cables</span>
           <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] mt-1">傳輸線類・cowhorn</h2>
           <p class="text-xs text-[#6e6e73] mt-1">
             切換長度規格後加入購物車，系統將自動帶入對應金額。
@@ -271,40 +331,6 @@
       </div>
 
       <div id="cowhornGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- 由 JS 渲染 -->
-      </div>
-    </section>
-
-    <!-- 3. 保護殼類 -->
-    <section id="cases" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-black/[0.06]">
-        <div>
-          <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">03・Cases</span>
-          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] mt-1">保護殼類・DEVILCASE 惡魔防摔殼</h2>
-        </div>
-        <div class="text-xs text-[#6e6e73]">
-          手機防摔殼、AirPods 與 Apple Watch 保護殼
-        </div>
-      </div>
-
-      <div id="caseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- 由 JS 渲染 -->
-      </div>
-    </section>
-
-    <!-- 4. 五匹車架/配件 -->
-    <section id="mounts" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-black/[0.06]">
-        <div>
-          <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">04・Mounts &amp; Accessories</span>
-          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] mt-1">五匹車架 / 配件・MWUPP</h2>
-        </div>
-        <div class="text-xs text-[#6e6e73]">
-          點選加入購物車即可自動加總報價
-        </div>
-      </div>
-
-      <div id="mountGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- 由 JS 渲染 -->
       </div>
     </section>
@@ -606,194 +632,332 @@
       }
     ];
 
-    // 4. 保護殼類
-    const DEFAULT_CASE_PRODUCTS = [
-      {
-        id: "devilcase-ultra-2",
-        category: "保護殼類",
-        brand: "DEVILCASE 惡魔防摔殼",
-        name: "DEVILCASE 惡魔防摔殼 ULTRA 2",
-        spec: "i15 Pro / i15 Pro Max NT$1,380；i16 系列 NT$1,580（預購）",
-        price: 1380,
-        priceLabel: "NT$1,380 起（i16 系列 NT$1,580）",
-        status: "預購",
-        isNew: true,
-        note: "依機型售價不同，歡迎 LINE 確認現貨與型號"
-      },
-      {
-        id: "devilcase-ip16-mag-2",
-        category: "保護殼類",
-        brand: "DEVILCASE 惡魔防摔殼",
-        name: "IP16 DEVILCASE 惡魔防摔殼標準磁吸版 2",
-        spec: "iPhone 16 系列 / 標準磁吸版 2",
-        price: 1280,
-        status: "預購",
-        isNew: true
-      },
-      {
-        id: "devilcase-std-mag",
-        category: "保護殼類",
-        brand: "DEVILCASE 惡魔防摔殼",
-        name: "DEVILCASE 惡魔防摔殼標準磁吸版",
-        spec: "標準磁吸版",
-        price: 980,
-        status: "現貨/洽詢",
-        isNew: false
-      },
-      {
-        id: "devilcase-std-mag-2",
-        category: "保護殼類",
-        brand: "DEVILCASE 惡魔防摔殼",
-        name: "DEVILCASE 惡魔防摔殼標準磁吸版 2",
-        spec: "標準磁吸版 2",
-        price: 1280,
-        status: "現貨/洽詢",
-        isNew: false
-      },
-      {
-        id: "devilcase-std-2",
-        category: "保護殼類",
-        brand: "DEVILCASE 惡魔防摔殼",
-        name: "DEVILCASE 惡魔防摔殼標準版 2",
-        spec: "標準版 2",
-        price: 1180,
-        status: "現貨/洽詢",
-        isNew: false
-      },
-      {
-        id: "devilcase-ultra",
-        category: "保護殼類",
-        brand: "DEVILCASE 惡魔防摔殼",
-        name: "DEVILCASE 惡魔防摔殼 ULTRA",
-        spec: "ULTRA 系列",
-        price: 1580,
-        status: "現貨/洽詢",
-        isNew: false
-      },
-      {
-        id: "devilcase-v3",
-        category: "保護殼類",
-        brand: "DEVILCASE 惡魔防摔殼",
-        name: "DEVILCASE 惡魔防摔殼 3",
-        spec: "第 3 代",
-        price: 1180,
-        status: "現貨/洽詢",
-        isNew: false
-      },
-      {
-        id: "devilcase-pro-2",
-        category: "保護殼類",
-        brand: "DEVILCASE 惡魔防摔殼",
-        name: "DEVILCASE 惡魔防摔殼 PRO 2",
-        spec: "PRO 2 系列",
-        price: 1580,
-        status: "現貨/洽詢",
-        isNew: false
-      },
-      {
-        id: "devilcase-air",
-        category: "保護殼類",
-        brand: "DEVILCASE 惡魔防摔殼",
-        name: "DEVILCASE 惡魔防摔殼 AIR",
-        spec: "輕薄 AIR 系列",
-        price: 680,
-        status: "現貨/洽詢",
-        isNew: false
-      },
-      {
-        id: "devilcase-airpods-hook",
-        category: "保護殼類",
-        brand: "DEVILCASE 惡魔防摔殼",
-        name: "惡魔盾 AirPods 保護殼含五金快扣-雙環款（霧面黑）",
-        spec: "含五金快扣 / 雙環款 / 霧面黑",
-        price: 570,
-        status: "現貨/洽詢",
-        isNew: false
-      },
-      {
-        id: "devilcase-watch",
-        category: "保護殼類",
-        brand: "DEVILCASE 惡魔防摔殼",
-        name: "Apple Watch 惡魔盾保護殼",
-        spec: "Apple Watch 適用",
-        price: 980,
-        status: "現貨/洽詢",
-        isNew: false
-      },
-      {
-        id: "devilcase-pro",
-        category: "保護殼類",
-        brand: "DEVILCASE 惡魔防摔殼",
-        name: "DEVILCASE 惡魔防摔殼 PRO",
-        spec: "PRO 系列",
-        price: 1180,
-        status: "現貨/洽詢",
-        isNew: false
-      }
+    // 4. UAG 主力四機型清單（iPhone 18 / 17 Pro 6.3" & Pro Max 6.9"）
+    const UAG_MODELS = [
+      { id: "iPhone 18 Pro Max (6.9\")", label: "iPhone 18 Pro Max (6.9\")", size: "6.9" },
+      { id: "iPhone 18 Pro (6.3\")", label: "iPhone 18 Pro (6.3\")", size: "6.3" },
+      { id: "iPhone 17 Pro Max (6.9\")", label: "iPhone 17 Pro Max (6.9\")", size: "6.9" },
+      { id: "iPhone 17 Pro (6.3\")", label: "iPhone 17 Pro (6.3\")", size: "6.3" }
     ];
 
-    // 5. 五匹車架/配件
-    const DEFAULT_MOUNT_PRODUCTS = [
+    // 5. UAG 全系列 20 款軍規保護殼預設資料（連線 Supabase 後自動同步最新雲端資料）
+    const DEFAULT_UAG_PRODUCTS = [
       {
-        id: "mwupp-zongheng-shock",
-        category: "五匹車架/配件",
-        brand: "MWUPP 五匹",
-        name: "MWUPP五匹縱橫減震支架系列",
-        spec: "減震支架系列（零售參考 NT$1,040 / 1,095 元）",
-        price: 1040,
-        priceLabel: "NT$1,040 / 1,095 元",
-        status: "現貨/洽詢",
-        isNew: false
+        id: "uag-monarch-pro-lens",
+        brand: "UAG",
+        name: "磁吸頂級版鏡頭保護(相機按鍵)",
+        spec: "軍規耐衝擊頂級防護・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 2680,
+        features: ["MAGSAFE 磁吸", "十年保固", "鏡頭保護", "相機按鍵"],
+        status: "現貨/預購",
+        isNew: true,
+        note: "透明、透黑為無相機按鍵款式",
+        variants: [
+          { code: "titanium", label: "鈦金", price: 2680, sizeScope: "all" },
+          { code: "carbon-black", label: "碳黑", price: 2680, sizeScope: "all" },
+          { code: "crimson", label: "紅金", price: 2680, sizeScope: "all" },
+          { code: "purple", label: "紫", price: 2680, sizeScope: "all" },
+          { code: "clear-no-cam", label: "透明 (無相機按鍵)", price: 2680, sizeScope: "all" },
+          { code: "ash-no-cam", label: "透黑 (無相機按鍵)", price: 2680, sizeScope: "all" }
+        ]
       },
       {
-        id: "mwupp-xuanwu-shock",
-        category: "五匹車架/配件",
-        brand: "MWUPP 五匹",
-        name: "五匹玄武支架減震版",
-        spec: "減震版支架",
-        price: 1190,
-        status: "現貨/洽詢",
-        isNew: false
+        id: "uag-monarch-pro-kevlar-lens",
+        brand: "UAG",
+        name: "磁吸頂級特仕版鏡頭保護(相機按鍵)",
+        spec: "頂級特仕軍規材質・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 3380,
+        features: ["MAGSAFE 磁吸", "十年保固", "鏡頭保護", "相機按鍵"],
+        status: "現貨/預購",
+        isNew: true,
+        note: "旗艦特仕版，享十年保固",
+        variants: [
+          { code: "kevlar-black", label: "軍用黑", price: 3380, sizeScope: "all" },
+          { code: "kevlar-orange", label: "軍用橘", price: 3380, sizeScope: "all" },
+          { code: "kevlar-blue", label: "軍用藍", price: 3380, sizeScope: "all" },
+          { code: "kevlar-green", label: "軍用綠", price: 3380, sizeScope: "all" }
+        ]
       },
       {
-        id: "mwupp-shell-angle-shock",
-        category: "五匹車架/配件",
-        brand: "MWUPP 五匹",
-        name: "五匹手機支架斜角甲殼(減震版)",
-        spec: "斜角甲殼 / 減震版",
-        price: 1090,
-        status: "現貨/洽詢",
-        isNew: false
+        id: "uag-plyo-pro",
+        brand: "UAG",
+        name: "磁吸全透系列(相機按鍵)",
+        spec: "高透防黃設計・依相機按鍵版本定價 NT$1,580 / NT$1,780",
+        price: 1580,
+        priceLabel: "NT$1,580 / NT$1,780",
+        features: ["MAGSAFE 磁吸", "全透系列", "相機按鍵"],
+        status: "現貨/預購",
+        isNew: false,
+        note: "極透明(相機按鍵) NT$1,780；灰圈/玫瑰金圈(無相機按鍵) NT$1,580",
+        variants: [
+          { code: "ice-cam", label: "極透明 (相機按鍵)", price: 1780, sizeScope: "all" },
+          { code: "ice-gray-no-cam", label: "極透明(灰圈) (無相機按鍵)", price: 1580, sizeScope: "all" },
+          { code: "ice-rosegold-no-cam", label: "極透明(玫瑰金圈) (無相機按鍵)", price: 1580, sizeScope: "all" }
+        ]
       },
       {
-        id: "mwupp-helmet-cover",
-        category: "五匹車架/配件",
-        brand: "MWUPP 五匹",
-        name: "五匹遮陽蔽雨手機支架鋼盔舊款/減震版(斜角甲殼支架專用)",
-        spec: "斜角甲殼支架專用 / 遮陽蔽雨鋼盔",
-        price: 490,
-        status: "現貨/洽詢",
-        isNew: false
+        id: "uag-plyo-print",
+        brand: "UAG",
+        name: "磁吸全透系列(印刷版)",
+        spec: "特殊背板印刷紋理・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 1780,
+        features: ["MAGSAFE 磁吸", "全透系列"],
+        status: "現貨/預購",
+        isNew: false,
+        variants: [
+          { code: "smoke-gray", label: "透灰", price: 1780, sizeScope: "all" },
+          { code: "iridescent", label: "炫彩", price: 1780, sizeScope: "all" }
+        ]
       },
       {
-        id: "mwupp-octopus",
-        category: "五匹車架/配件",
-        brand: "MWUPP 五匹",
-        name: "五匹MWUPP手機架章魚款",
-        spec: "章魚款手機架",
-        price: 890,
-        status: "現貨/洽詢",
-        isNew: false
+        id: "uag-plyo-gradient",
+        brand: "UAG",
+        name: "磁吸全透系列(漸層)",
+        spec: "時尚漸層透色背板・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 1780,
+        features: ["MAGSAFE 磁吸", "全透系列"],
+        status: "現貨/預購",
+        isNew: false,
+        variants: [
+          { code: "grad-black", label: "漸層黑(灰圈)", price: 1780, sizeScope: "all" },
+          { code: "grad-purple", label: "漸層紫(灰圈)", price: 1780, sizeScope: "all" }
+        ]
       },
       {
-        id: "mwupp-shell-angle",
-        category: "五匹車架/配件",
-        brand: "MWUPP 五匹",
-        name: "五匹手機支架斜角甲殼款",
-        spec: "斜角甲殼款",
-        price: 980,
-        status: "現貨/洽詢",
-        isNew: false
+        id: "uag-plyo-360",
+        brand: "UAG",
+        name: "磁吸360支架全透系列",
+        spec: "內建 360 度旋轉磁吸支架・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 1580,
+        features: ["MAGSAFE 磁吸", "360支架", "全透系列"],
+        status: "現貨/預購",
+        isNew: false,
+        variants: [
+          { code: "clear", label: "透明", price: 1580, sizeScope: "all" },
+          { code: "ash", label: "透黑", price: 1580, sizeScope: "all" },
+          { code: "blue", label: "透藍", price: 1580, sizeScope: "all" }
+        ]
+      },
+      {
+        id: "uag-plyo-lt",
+        brand: "UAG",
+        name: "磁吸全透LT系列",
+        spec: "輕盈簡潔全透磁吸款・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 1280,
+        features: ["MAGSAFE 磁吸", "全透系列"],
+        status: "現貨/預購",
+        isNew: false,
+        variants: [
+          { code: "clear", label: "透明", price: 1280, sizeScope: "all" },
+          { code: "ash", label: "透黑", price: 1280, sizeScope: "all" },
+          { code: "blue", label: "透藍", price: 1280, sizeScope: "all" }
+        ]
+      },
+      {
+        id: "uag-pathfinder-360",
+        brand: "UAG",
+        name: "磁吸360支架經典系列(相機按鍵)",
+        spec: "經典軍規外型結合 360 度磁吸支架・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 2580,
+        features: ["MAGSAFE 磁吸", "360支架", "相機按鍵"],
+        status: "現貨/預購",
+        isNew: false,
+        note: "透灰(鈦灰圈)為無相機按鍵款式",
+        variants: [
+          { code: "clear-black-ring", label: "透明(黑圈)", price: 2580, sizeScope: "all" },
+          { code: "ash-black-ring", label: "透黑(黑圈)", price: 2580, sizeScope: "all" },
+          { code: "gray-ti-ring-no-cam", label: "透灰(鈦灰圈) (無相機按鍵)", price: 2580, sizeScope: "all" }
+        ]
+      },
+      {
+        id: "uag-pathfinder-stand",
+        brand: "UAG",
+        name: "磁吸支架經典系列",
+        spec: "經典軍規結合整合式支架・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 2380,
+        features: ["MAGSAFE 磁吸", "內建支架"],
+        status: "現貨/預購",
+        isNew: false,
+        note: "透藍(鈦灰圈)僅推出 6.9\" Pro Max 款式",
+        variants: [
+          { code: "clear-ti-ring", label: "透明(鈦灰圈)", price: 2380, sizeScope: "all" },
+          { code: "gray-ti-ring", label: "透灰(鈦灰圈)", price: 2380, sizeScope: "all" },
+          { code: "clear-black-ring", label: "透明(黑圈)", price: 2380, sizeScope: "all" },
+          { code: "ash-black-ring", label: "透黑(黑圈)", price: 2380, sizeScope: "all" },
+          { code: "blue-ti-ring", label: "透藍(鈦灰圈)", price: 2380, sizeScope: "6.9" }
+        ]
+      },
+      {
+        id: "uag-plasma-lite",
+        brand: "UAG",
+        name: "磁吸輕量系列",
+        spec: "蜂巢輕量化結構設計・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 1380,
+        features: ["MAGSAFE 磁吸", "輕量防摔"],
+        status: "現貨/預購",
+        isNew: false,
+        variants: [
+          { code: "ash", label: "透黑", price: 1380, sizeScope: "all" },
+          { code: "blue", label: "透藍", price: 1380, sizeScope: "all" },
+          { code: "black", label: "黑", price: 1380, sizeScope: "all" }
+        ]
+      },
+      {
+        id: "uag-plasma-xte-clear",
+        brand: "UAG",
+        name: "磁吸經典系列(透色)",
+        spec: "經典裝甲外型搭配半透明背板・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 1880,
+        features: ["MAGSAFE 磁吸", "經典系列"],
+        status: "現貨/預購",
+        isNew: false,
+        variants: [
+          { code: "clear-gray-ring", label: "透明(灰圈)", price: 1880, sizeScope: "all" },
+          { code: "clear-neon-ring", label: "透明(螢光圈)", price: 1880, sizeScope: "all" },
+          { code: "ash-black-ring", label: "透黑(黑圈)", price: 1880, sizeScope: "all" }
+        ]
+      },
+      {
+        id: "uag-plasma-clear-lanyard",
+        brand: "UAG",
+        name: "磁吸經典系列(透色)+手腕掛繩",
+        spec: "經典透色款附專用防摔手腕掛繩・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 2180,
+        features: ["MAGSAFE 磁吸", "附手腕掛繩"],
+        status: "現貨/預購",
+        isNew: false,
+        note: "透明(橘圈)僅推出 6.9\" Pro Max 款式",
+        variants: [
+          { code: "clear-blue-ring", label: "透明(藍圈)", price: 2180, sizeScope: "all" },
+          { code: "clear-neon-pink-ring", label: "透明(霓虹圈)", price: 2180, sizeScope: "all" },
+          { code: "clear-orange-ring", label: "透明(橘圈)", price: 2180, sizeScope: "6.9" }
+        ]
+      },
+      {
+        id: "uag-plasma-duo",
+        brand: "UAG",
+        name: "磁吸雙件式系列",
+        spec: "雙層複合防震結構・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 1980,
+        features: ["MAGSAFE 磁吸", "雙件式防護"],
+        status: "現貨/預購",
+        isNew: false,
+        note: "透藍僅推出 6.9\" Pro Max 款式",
+        variants: [
+          { code: "clear", label: "透明", price: 1980, sizeScope: "all" },
+          { code: "ash", label: "透黑", price: 1980, sizeScope: "all" },
+          { code: "blue", label: "透藍", price: 1980, sizeScope: "6.9" },
+          { code: "black", label: "黑", price: 1980, sizeScope: "all" }
+        ]
+      },
+      {
+        id: "uag-pathfinder-solid",
+        brand: "UAG",
+        name: "磁吸經典鏡頭保護系列(實色)",
+        spec: "多色實色經典軍規外型搭配鏡頭保護・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 1880,
+        features: ["MAGSAFE 磁吸", "鏡頭保護", "經典系列"],
+        status: "現貨/預購",
+        isNew: false,
+        variants: [
+          { code: "black", label: "黑", price: 1880, sizeScope: "all" },
+          { code: "green", label: "綠", price: 1880, sizeScope: "all" },
+          { code: "white", label: "白", price: 1880, sizeScope: "all" },
+          { code: "yellow", label: "黃", price: 1880, sizeScope: "all" },
+          { code: "red", label: "紅", price: 1880, sizeScope: "all" },
+          { code: "orange", label: "橘", price: 1880, sizeScope: "all" },
+          { code: "blue", label: "藍", price: 1880, sizeScope: "all" }
+        ]
+      },
+      {
+        id: "uag-civilian",
+        brand: "UAG",
+        name: "磁吸簡約系列",
+        spec: "低調俐落防摔設計・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 1980,
+        features: ["MAGSAFE 磁吸", "簡約設計"],
+        status: "現貨/預購",
+        isNew: false,
+        variants: [
+          { code: "black", label: "黑", price: 1980, sizeScope: "all" },
+          { code: "green", label: "綠", price: 1980, sizeScope: "all" },
+          { code: "blue", label: "藍", price: 1980, sizeScope: "all" },
+          { code: "orange", label: "橘", price: 1980, sizeScope: "all" },
+          { code: "red", label: "紅", price: 1980, sizeScope: "all" }
+        ]
+      },
+      {
+        id: "uag-essential-armor",
+        brand: "UAG",
+        name: "磁吸極簡款",
+        spec: "高性價比極簡透明磁吸款・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 1180,
+        features: ["MAGSAFE 磁吸", "極簡款"],
+        status: "現貨/預購",
+        isNew: false,
+        variants: [
+          { code: "clear", label: "透明", price: 1180, sizeScope: "all" }
+        ]
+      },
+      {
+        id: "uag-metropolis",
+        brand: "UAG",
+        name: "磁吸都會系列",
+        spec: "防彈尼龍質感織紋背板・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 2180,
+        features: ["MAGSAFE 磁吸", "都會系列"],
+        status: "現貨/預購",
+        isNew: false,
+        note: "迷彩黑僅推出 6.9\" Pro Max 款式",
+        variants: [
+          { code: "kevlar-black", label: "軍用黑", price: 2180, sizeScope: "all" },
+          { code: "kevlar-blue", label: "軍用藍", price: 2180, sizeScope: "all" },
+          { code: "kevlar-orange", label: "軍用橘", price: 2180, sizeScope: "all" },
+          { code: "camo-black", label: "迷彩黑", price: 2180, sizeScope: "6.9" }
+        ]
+      },
+      {
+        id: "uag-metropolis-ultra200",
+        brand: "UAG",
+        name: "磁吸都會-Ultra 200",
+        spec: "高強度 Ultra 200 機能材質・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 2580,
+        features: ["MAGSAFE 磁吸", "都會系列"],
+        status: "現貨/預購",
+        isNew: true,
+        variants: [
+          { code: "ultra-200", label: "Ultra 200", price: 2580, sizeScope: "all" }
+        ]
+      },
+      {
+        id: "uag-lucent-slim",
+        brand: "UAG",
+        name: "磁吸輕薄系列",
+        spec: "輕薄親膚手感・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 1380,
+        features: ["MAGSAFE 磁吸", "輕薄手感"],
+        status: "現貨/預購",
+        isNew: false,
+        variants: [
+          { code: "clear", label: "透明", price: 1380, sizeScope: "all" },
+          { code: "ash", label: "透黑", price: 1380, sizeScope: "all" },
+          { code: "pink", label: "透粉", price: 1380, sizeScope: "all" },
+          { code: "black", label: "黑", price: 1380, sizeScope: "all" }
+        ]
+      },
+      {
+        id: "uag-plyo-classic",
+        brand: "UAG",
+        name: "全透系列",
+        spec: "經典設計款式（無磁吸圈）・適用 iPhone 18 / 17 Pro & Pro Max",
+        price: 1280,
+        features: ["經典設計款式", "全透系列"],
+        status: "現貨/預購",
+        isNew: false,
+        note: "非 MagSafe 磁吸款",
+        variants: [
+          { code: "clear", label: "透明", price: 1280, sizeScope: "all" }
+        ]
       }
     ];
 
@@ -801,8 +965,11 @@
     let protectorItems = DEFAULT_PROTECTOR_ITEMS.map(item => ({ ...item, features: [...item.features] }));
     let phoneModelGroups = DEFAULT_PHONE_MODEL_GROUPS.map(group => ({ ...group, models: [...group.models] }));
     let cowhornCables = DEFAULT_COWHORN_CABLES.map(item => ({ ...item, prices: { ...item.prices } }));
-    let caseProducts = DEFAULT_CASE_PRODUCTS.map(item => ({ ...item }));
-    let mountProducts = DEFAULT_MOUNT_PRODUCTS.map(item => ({ ...item }));
+    let uagProducts = DEFAULT_UAG_PRODUCTS.map(item => ({
+      ...item,
+      features: [...(item.features || [])],
+      variants: (item.variants || []).map(v => ({ ...v }))
+    }));
 
     // 安全跳脫與網址驗證工具
     function escapeHtml(str) {
@@ -931,40 +1098,89 @@
 
     // 狀態管理
     let activeMainCategory = "all";
+    let selectedUagCategory = "all";
     let selectedFeature = "全部";
     let cableLength = "1m";
     const selectedProtectorModels = {};
+    const selectedUagState = {};
     syncSelectedProtectorModels();
     let cart = loadCartFromStorage();
 
-    function setMainCategory(cat) {
-      activeMainCategory = cat;
+    function getUagModelSize(modelId) {
+      const found = UAG_MODELS.find(m => m.id === modelId);
+      return found ? found.size : "6.9";
+    }
+
+    function getUagAvailableVariants(product, modelId) {
+      const size = getUagModelSize(modelId);
+      const list = Array.isArray(product.variants) ? product.variants : [];
+      const matched = list.filter(v => !v.sizeScope || v.sizeScope === "all" || v.sizeScope === size);
+      if (matched.length > 0) return matched;
+      return [{ code: "default", label: "標準色", price: Number(product.price) || 0, sizeScope: "all" }];
+    }
+
+    function syncSelectedUagState() {
+      uagProducts.forEach(p => {
+        const cur = selectedUagState[p.id] || {};
+        const model = UAG_MODELS.some(m => m.id === cur.model) ? cur.model : UAG_MODELS[0].id;
+        const avail = getUagAvailableVariants(p, model);
+        const colorCode = avail.some(v => v.code === cur.colorCode) ? cur.colorCode : avail[0].code;
+        selectedUagState[p.id] = { model, colorCode };
+      });
+    }
+    syncSelectedUagState();
+
+    function setMainCategory(cat, updateHash = false) {
+      const validCats = ["all", "uag", "protector", "cable"];
+      const safeCat = validCats.includes(cat) ? cat : "all";
+      activeMainCategory = safeCat;
 
       const map = {
         all: "mainCat-all",
+        uag: "mainCat-uag",
         protector: "mainCat-protector",
-        cable: "mainCat-cable",
-        case: "mainCat-case",
-        mount: "mainCat-mount"
+        cable: "mainCat-cable"
       };
 
       document.querySelectorAll(".main-cat-btn").forEach(btn => {
         btn.className = "main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]";
       });
-      const activeBtn = document.getElementById(map[cat]);
+      const activeBtn = document.getElementById(map[safeCat]);
       if (activeBtn) {
         activeBtn.className = "main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-[#1d1d1f] text-white";
       }
 
+      const secHero = document.getElementById("heroSection");
+      const secUag = document.getElementById("uagSection");
       const secProt = document.getElementById("protectors");
       const secCable = document.getElementById("cowhorn");
-      const secCase = document.getElementById("cases");
-      const secMount = document.getElementById("mounts");
+      const uagBackBtn = document.getElementById("uagBackBtn");
 
-      secProt.classList.toggle("hidden", !(cat === "all" || cat === "protector"));
-      secCable.classList.toggle("hidden", !(cat === "all" || cat === "cable"));
-      secCase.classList.toggle("hidden", !(cat === "all" || cat === "case"));
-      secMount.classList.toggle("hidden", !(cat === "all" || cat === "mount"));
+      // 點進「UAG 軍規保護殼」獨立分頁時隱藏首頁自傳大區塊，呈現乾淨的專屬分頁畫面
+      if (secHero) secHero.classList.toggle("hidden", safeCat === "uag");
+      if (uagBackBtn) uagBackBtn.classList.toggle("hidden", safeCat !== "uag");
+      if (secUag) secUag.classList.toggle("hidden", !(safeCat === "all" || safeCat === "uag"));
+      if (secProt) secProt.classList.toggle("hidden", !(safeCat === "all" || safeCat === "protector"));
+      if (secCable) secCable.classList.toggle("hidden", !(safeCat === "all" || safeCat === "cable"));
+
+      if (updateHash) {
+        try {
+          const targetHash = safeCat === "all" ? "" : `#${safeCat}`;
+          history.replaceState(null, "", targetHash || window.location.pathname + window.location.search);
+        } catch {
+          // 忽略 file:// 歷史更新限制
+        }
+        if (safeCat === "uag") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+    }
+
+    function copyUagTabLink() {
+      const base = window.location.href.split("#")[0];
+      const url = `${base}#uag`;
+      navigator.clipboard?.writeText(url);
+      showToast("已複製 UAG 保護殼獨立分頁連結");
     }
 
     function showToast(msg) {
@@ -989,12 +1205,12 @@
 
     function rerenderAllSections() {
       renderCartUI();
+      renderUagCategoryTabs();
+      renderUagGrid();
       renderFeatureChips();
       renderProtectors();
       updateCableToggleLabels();
       renderCowhorn();
-      renderProductCards("caseGrid", caseProducts);
-      renderProductCards("mountGrid", mountProducts);
     }
 
     function addToCart({ id, name, variant = "", unitPrice, priceNote = "" }) {
@@ -1016,6 +1232,45 @@
       saveCartToStorage();
       rerenderAllSections();
       showToast(`已加入購物車：${name}${variant ? `（${variant}）` : ""}`);
+    }
+
+    function selectUagCategory(catId) {
+      selectedUagCategory = catId;
+      renderUagCategoryTabs();
+      renderUagGrid();
+    }
+
+    function onUagModelChange(productId, modelId) {
+      const p = uagProducts.find(item => item.id === productId);
+      if (!p) return;
+      const prev = selectedUagState[productId] || {};
+      const avail = getUagAvailableVariants(p, modelId);
+      const nextColor = avail.some(v => v.code === prev.colorCode) ? prev.colorCode : avail[0].code;
+      selectedUagState[productId] = { model: modelId, colorCode: nextColor };
+      renderUagGrid();
+    }
+
+    function onUagColorChange(productId, colorCode) {
+      const p = uagProducts.find(item => item.id === productId);
+      if (!p) return;
+      const prev = selectedUagState[productId] || { model: UAG_MODELS[0].id };
+      selectedUagState[productId] = { model: prev.model, colorCode };
+      renderUagGrid();
+    }
+
+    function addUagToCart(productId) {
+      const p = uagProducts.find(item => item.id === productId);
+      if (!p) return;
+      const state = selectedUagState[productId] || { model: UAG_MODELS[0].id, colorCode: "" };
+      const avail = getUagAvailableVariants(p, state.model);
+      const chosenVariant = avail.find(v => v.code === state.colorCode) || avail[0];
+      const variantLabel = `${state.model} / ${chosenVariant.label}`;
+      addToCart({
+        id: p.id,
+        name: `UAG ${p.name}`,
+        variant: variantLabel,
+        unitPrice: chosenVariant.price
+      });
     }
 
     function addProtectorToCart(protectorId) {
@@ -1042,17 +1297,6 @@
         name: c.name,
         variant: label,
         unitPrice: price
-      });
-    }
-
-    function addCatalogProductToCart(productId) {
-      const p = [...caseProducts, ...mountProducts].find(item => item.id === productId);
-      if (!p) return;
-      addToCart({
-        id: p.id,
-        name: p.name,
-        unitPrice: p.price,
-        priceNote: p.priceLabel || ""
       });
     }
 
@@ -1402,40 +1646,145 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       }).join("");
     }
 
-    function renderProductCards(targetId, items) {
-      const grid = document.getElementById(targetId);
-      if (!grid) return;
-      grid.innerHTML = items.map(p => {
-        const displayPrice = p.priceLabel ? escapeHtml(p.priceLabel) : `NT$${Number(p.price).toLocaleString()}`;
-        const qtyInCart = getCartItemQty(`${p.id}__`);
+    function renderUagCategoryTabs() {
+      const container = document.getElementById("uagCategoryTabs");
+      const countLabel = document.getElementById("uagCountLabel");
+      if (!container) return;
+
+      if (selectedUagCategory !== "all" && !uagProducts.some(p => p.id === selectedUagCategory)) {
+        selectedUagCategory = "all";
+      }
+
+      if (countLabel) {
+        countLabel.textContent = selectedUagCategory === "all"
+          ? `共 ${uagProducts.length} 款系列`
+          : "已選取單一款式分類";
+      }
+
+      const tabs = [
+        { id: "all", label: `全部款式 (${uagProducts.length})` },
+        ...uagProducts.map(p => ({ id: p.id, label: p.name }))
+      ];
+
+      container.innerHTML = tabs.map(tab => {
+        const active = selectedUagCategory === tab.id;
         return `
-          <div class="rounded-2xl border border-black/[0.06] hover:border-black/[0.12] bg-[#fbfbfd] p-5 flex flex-col justify-between gap-4 transition">
-            <div class="space-y-2">
-              ${renderProductImageHtml(p.imageUrl, p.name)}
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-medium text-[#6e6e73]">${escapeHtml(p.brand)}</span>
-                <div class="flex items-center gap-2">
-                  ${p.isNew ? `<span class="text-[11px] font-semibold text-[#bf4800]">新品</span>` : ""}
-                  <span class="px-2 py-0.5 rounded-full bg-white border border-black/[0.06] text-[#6e6e73] text-[10px] font-medium">${escapeHtml(p.status || "洽詢")}</span>
+          <button
+            data-uag-cat="${escapeHtml(tab.id)}"
+            onclick="selectUagCategory(this.dataset.uagCat)"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${
+              active
+                ? "bg-[#1d1d1f] text-white border-[#1d1d1f]"
+                : "bg-[#f5f5f7] text-[#424245] border-transparent hover:bg-[#e8e8ed]"
+            }"
+          >
+            ${escapeHtml(tab.label)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderUagGrid() {
+      const grid = document.getElementById("uagGrid");
+      if (!grid) return;
+
+      const list = selectedUagCategory === "all"
+        ? uagProducts
+        : uagProducts.filter(p => p.id === selectedUagCategory);
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-[#6e6e73]">目前沒有 UAG 保護殼資料。</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((p, idx) => {
+        const state = selectedUagState[p.id] || { model: UAG_MODELS[0].id, colorCode: "" };
+        const availVariants = getUagAvailableVariants(p, state.model);
+        const chosenVariant = availVariants.find(v => v.code === state.colorCode) || availVariants[0];
+        const hasPriceDiff = new Set(availVariants.map(v => v.price)).size > 1;
+        const isTenYearWarranty = (p.features || []).includes("十年保固");
+        const isClassicNonMag = (p.features || []).includes("經典設計款式");
+        const cartKey = `${p.id}__${state.model} / ${chosenVariant.label}`;
+        const qtyInCart = getCartItemQty(cartKey);
+        const catIndex = uagProducts.findIndex(item => item.id === p.id) + 1;
+
+        const modelOptionsHtml = UAG_MODELS.map(m => {
+          const sel = m.id === state.model ? "selected" : "";
+          return `<option value="${escapeHtml(m.id)}" ${sel}>${escapeHtml(m.label)}</option>`;
+        }).join("");
+
+        const colorOptionsHtml = availVariants.map(v => {
+          const sel = v.code === chosenVariant.code ? "selected" : "";
+          const priceSuffix = hasPriceDiff ? ` — NT$${Number(v.price).toLocaleString()}` : "";
+          return `<option value="${escapeHtml(v.code)}" ${sel}>${escapeHtml(v.label)}${priceSuffix}</option>`;
+        }).join("");
+
+        return `
+          <article class="rounded-2xl border border-black/[0.06] hover:border-black/[0.12] bg-[#fbfbfd] p-5 flex flex-col justify-between gap-4 transition">
+            <div class="space-y-2.5">
+              ${renderProductImageHtml(p.imageUrl, `UAG ${p.name}`)}
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex items-center flex-wrap gap-1.5">
+                    <span class="text-[11px] font-semibold tracking-wider text-[#86868b]">款式 ${String(catIndex).padStart(2, "0")}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-white border border-black/[0.06] text-[10px] font-medium text-[#424245]">
+                      ${isClassicNonMag ? "經典設計款式" : "MAGSAFE 磁吸"}
+                    </span>
+                    ${isTenYearWarranty ? `<span class="px-2 py-0.5 rounded-full bg-[#fff3e8] text-[#bf4800] text-[10px] font-semibold">十年保固</span>` : ""}
+                  </div>
+                  <h3 class="font-semibold text-base tracking-tight text-[#1d1d1f] leading-snug">${escapeHtml(p.name)}</h3>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-[10px] text-[#86868b]">建議售價</div>
+                  <div class="text-lg font-semibold tracking-tight text-[#1d1d1f]">NT$${Number(chosenVariant.price).toLocaleString()}</div>
                 </div>
               </div>
-              <h3 class="font-semibold text-sm sm:text-base tracking-tight text-[#1d1d1f] leading-snug">${escapeHtml(p.name)}</h3>
+
               ${p.spec ? `<p class="text-xs text-[#6e6e73] leading-relaxed">${escapeHtml(p.spec)}</p>` : ""}
               ${p.note ? `<p class="text-[11px] text-[#86868b]">${escapeHtml(p.note)}</p>` : ""}
             </div>
 
-            <div class="flex items-center justify-between pt-3 border-t border-black/[0.06] gap-2">
-              <div class="font-semibold text-xs sm:text-sm tracking-tight text-[#1d1d1f]">${displayPrice}</div>
+            <div class="space-y-3 pt-3 border-t border-black/[0.06]">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="uagModel-${escapeHtml(p.id)}" class="block text-[11px] font-medium text-[#6e6e73] mb-1">
+                    選擇型號
+                  </label>
+                  <select
+                    id="uagModel-${escapeHtml(p.id)}"
+                    data-uag-id="${escapeHtml(p.id)}"
+                    onchange="onUagModelChange(this.dataset.uagId, this.value)"
+                    class="w-full px-3 py-2.5 rounded-xl bg-white hover:border-black/20 border border-black/[0.1] focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 text-xs font-medium text-[#1d1d1f] focus:outline-none transition"
+                  >
+                    ${modelOptionsHtml}
+                  </select>
+                </div>
+
+                <div>
+                  <label for="uagColor-${escapeHtml(p.id)}" class="block text-[11px] font-medium text-[#6e6e73] mb-1">
+                    選擇顏色（共 ${availVariants.length} 色）
+                  </label>
+                  <select
+                    id="uagColor-${escapeHtml(p.id)}"
+                    data-uag-id="${escapeHtml(p.id)}"
+                    onchange="onUagColorChange(this.dataset.uagId, this.value)"
+                    class="w-full px-3 py-2.5 rounded-xl bg-white hover:border-black/20 border border-black/[0.1] focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 text-xs font-medium text-[#1d1d1f] focus:outline-none transition"
+                  >
+                    ${colorOptionsHtml}
+                  </select>
+                </div>
+              </div>
+
               <button
-                data-product-id="${escapeHtml(p.id)}"
-                onclick="addCatalogProductToCart(this.dataset.productId)"
-                class="px-3.5 py-2 rounded-full bg-[#1d1d1f] hover:bg-[#323236] text-white font-medium text-xs transition active:scale-[0.98] shrink-0 flex items-center gap-1.5"
+                data-uag-id="${escapeHtml(p.id)}"
+                onclick="addUagToCart(this.dataset.uagId)"
+                class="w-full py-2.5 px-4 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-xs sm:text-sm transition active:scale-[0.99] flex items-center justify-center gap-2"
               >
                 <span>加入購物車</span>
-                ${qtyInCart > 0 ? `<span class="px-1.5 py-0.2 rounded-full bg-white/20 text-white text-[10px]">${qtyInCart}</span>` : ""}
+                ${qtyInCart > 0 ? `<span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-medium">此規格已選 ${qtyInCart}</span>` : ""}
               </button>
             </div>
-          </div>
+          </article>
         `;
       }).join("");
     }
@@ -1457,7 +1806,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       try {
         const [productsRows, brandsRows] = await Promise.all([
           fetchSupabaseTable(
-            "products?select=slug,category,brand,name,spec,price,price_label,features,status,is_new,note,image_url,sort_order,product_variants(variant_code,label,price,sort_order)&is_active=eq.true&order=sort_order.asc,id.asc"
+            "products?select=slug,category,brand,name,spec,price,price_label,features,status,is_new,note,image_url,sort_order,product_variants(variant_code,label,price,size_scope,sort_order)&is_active=eq.true&order=sort_order.asc,id.asc"
           ),
           fetchSupabaseTable(
             "device_brands?select=name,sort_order,device_models(name,device_type,sort_order)&is_active=eq.true&order=sort_order.asc,id.asc"
@@ -1467,8 +1816,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
         if (Array.isArray(productsRows) && productsRows.length > 0) {
           const nextProtectors = [];
           const nextCables = [];
-          const nextCases = [];
-          const nextMounts = [];
+          const nextUag = [];
 
           productsRows.forEach(row => {
             if (row.category === "protector") {
@@ -1502,41 +1850,37 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
                 isNew: Boolean(row.is_new),
                 imageUrl: row.image_url || ""
               });
-            } else if (row.category === "case") {
-              nextCases.push({
+            } else if (row.category === "case" && row.brand === "UAG") {
+              const variants = Array.isArray(row.product_variants)
+                ? [...row.product_variants]
+                    .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+                    .map(v => ({
+                      code: v.variant_code,
+                      label: v.label,
+                      price: Number(v.price) || Number(row.price) || 0,
+                      sizeScope: v.size_scope || "all"
+                    }))
+                : [];
+              nextUag.push({
                 id: row.slug,
-                category: "保護殼類",
                 brand: row.brand,
                 name: row.name,
                 spec: row.spec || "",
                 price: Number(row.price) || 0,
                 priceLabel: row.price_label || "",
-                status: row.status || "現貨/洽詢",
+                features: Array.isArray(row.features) ? row.features : [],
+                status: row.status || "現貨/預購",
                 isNew: Boolean(row.is_new),
                 note: row.note || "",
-                imageUrl: row.image_url || ""
-              });
-            } else if (row.category === "mount") {
-              nextMounts.push({
-                id: row.slug,
-                category: "五匹車架/配件",
-                brand: row.brand,
-                name: row.name,
-                spec: row.spec || "",
-                price: Number(row.price) || 0,
-                priceLabel: row.price_label || "",
-                status: row.status || "現貨/洽詢",
-                isNew: Boolean(row.is_new),
-                note: row.note || "",
-                imageUrl: row.image_url || ""
+                imageUrl: row.image_url || "",
+                variants
               });
             }
           });
 
-          protectorItems = nextProtectors;
-          cowhornCables = nextCables;
-          caseProducts = nextCases;
-          mountProducts = nextMounts;
+          if (nextProtectors.length > 0) protectorItems = nextProtectors;
+          if (nextCables.length > 0) cowhornCables = nextCables;
+          if (nextUag.length > 0) uagProducts = nextUag;
         }
 
         if (Array.isArray(brandsRows) && brandsRows.length > 0) {
@@ -1555,6 +1899,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
         }
 
         syncSelectedProtectorModels();
+        syncSelectedUagState();
         rerenderAllSections();
         setSyncStatus("ok", "已同步雲端最新報價與型號");
       } catch (err) {
@@ -1563,8 +1908,21 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       }
     }
 
+    function applyInitialTabFromUrl() {
+      const hash = (window.location.hash || "").replace("#", "").toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = (params.get("tab") || "").toLowerCase();
+      const target = tabParam || hash;
+      if (["uag", "protector", "cable", "all"].includes(target)) {
+        setMainCategory(target, false);
+      }
+    }
+
+    window.addEventListener("hashchange", applyInitialTabFromUrl);
+
     // 初始化渲染（先立即呈現預設資料與本地購物車，再背景同步 Supabase 最新資料）
     loadNotesFromStorage();
+    applyInitialTabFromUrl();
     rerenderAllSections();
     loadCatalogFromSupabase();
   </script>
