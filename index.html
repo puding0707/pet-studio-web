@@ -1481,9 +1481,88 @@
       }
     ];
 
+    // 7. HODA 2.5D 專屬支援機型預設清單（9 大品牌，連線 Supabase 後自動同步）
+    const DEFAULT_HODA_MODEL_GROUPS = [
+      {
+        brand: "Apple iPhone",
+        models: [
+          "iPhone 18 Pro Max", "iPhone 18 Pro", "iPhone DUO",
+          "iPhone 17 Pro Max", "iPhone 17 Pro", "iPhone 17", "iPhone 17 Air", "iPhone 17 E",
+          "iPhone 16 Pro Max", "iPhone 16 Pro", "iPhone 16 Plus", "iPhone 16", "iPhone 16e",
+          "iPhone 15 Pro Max", "iPhone 15 Pro", "iPhone 15 Plus", "iPhone 15",
+          "iPhone 14 Pro Max", "iPhone 14 Pro", "iPhone 14 Plus", "iPhone 14",
+          "iPhone 13 Pro Max", "iPhone 13 Pro", "iPhone 13",
+          "iPhone 12 Pro Max", "iPhone 12 Pro / 12", "iPhone 12 mini",
+          "iPhone 11 Pro / Xs / X", "iPhone 11 / XR"
+        ]
+      },
+      {
+        brand: "三星 Samsung",
+        models: [
+          "S26 ULTRA", "S26+", "S26",
+          "S25 ULTRA", "S25 Edge", "S25+", "S25", "S25 FE",
+          "S24+", "S24", "S24 FE", "S21 FE (5G)",
+          "Z FOLD 8 ULTRA", "Z FOLD 8", "Z Fold7 (外螢幕)", "Z Fold6 (外螢幕)", "Z Fold5 (外螢幕)",
+          "Z Flip8 (外螢幕)", "Z Flip7 (外螢幕)", "Z Flip6 (外螢幕)", "Z Flip5 (外螢幕)",
+          "A57", "A37", "A55", "A35", "A50", "A30"
+        ]
+      },
+      {
+        brand: "Google Pixel",
+        models: [
+          "Pixel 11 Pro XL", "Pixel 11 Pro", "Pixel 11",
+          "Pixel 10 Pro XL", "Pixel 10 Pro", "Pixel 10",
+          "Pixel 9 Pro XL", "Pixel 9 Pro", "Pixel 9",
+          "Pixel 8 Pro", "Pixel 8", "Pixel 7", "Pixel 7a"
+        ]
+      },
+      {
+        brand: "ASUS 華碩",
+        models: [
+          "ROG Phone 9 / 9 Pro / 9 Pro Edition",
+          "ROG Phone 8 / 8 Pro / 8 Pro Edition",
+          "ROG Phone 3",
+          "Zenfone 12 Ultra", "Zenfone 11 Ultra",
+          "Zenfone 10", "Zenfone 9", "Zenfone 8 Flip", "Zenfone 7 / 7 Pro"
+        ]
+      },
+      {
+        brand: "OPPO",
+        models: [
+          "FIND X9 ULTRA",
+          "Reno 14 Pro", "Reno 14", "Reno 14 F", "Reno 11 F (5G)", "Reno 7 Pro",
+          "A5 Pro (5G)", "A78 (5G)", "A77 (5G)", "A57 (5G)"
+        ]
+      },
+      {
+        brand: "VIVO",
+        models: [
+          "X500 PROMAX", "X500 Pro",
+          "X300 Ultra", "X300 Pro", "X300", "X200 FE"
+        ]
+      },
+      {
+        brand: "小米 Xiaomi",
+        models: [
+          "小米 18 Pro Max", "小米 18 Pro",
+          "小米 17 Ultra", "小米 17 Ultra 萊卡版", "小米 17 Pro Max", "小米 17 Pro", "小米 17",
+          "小米 14", "小米 13"
+        ]
+      },
+      {
+        brand: "SHARP",
+        models: ["AQUOS sense9", "AQUOS sense7 Plus", "AQUOS sense7"]
+      },
+      {
+        brand: "Realme",
+        models: ["realme C21"]
+      }
+    ];
+
     // 動態商品與型號資料（預設先用本地資料，載入 Supabase 後即時覆蓋）
     let protectorItems = DEFAULT_PROTECTOR_ITEMS.map(item => ({ ...item, features: [...item.features] }));
     let phoneModelGroups = DEFAULT_PHONE_MODEL_GROUPS.map(group => ({ ...group, models: [...group.models] }));
+    let hodaModelGroups = DEFAULT_HODA_MODEL_GROUPS.map(group => ({ ...group, models: [...group.models] }));
     let cowhornCables = DEFAULT_COWHORN_CABLES.map(item => ({ ...item, prices: { ...item.prices } }));
     let uagProducts = DEFAULT_UAG_PRODUCTS.map(item => ({
       ...item,
@@ -1531,24 +1610,33 @@
       `;
     }
 
-    function getDefaultModelName() {
-      for (const group of phoneModelGroups) {
+    function isHodaProtector(item) {
+      return Boolean(item && (item.brand === "HODA" || (item.features || []).includes("HODA 2.5D")));
+    }
+
+    function getModelGroupsForProtector(item) {
+      return isHodaProtector(item) ? hodaModelGroups : phoneModelGroups;
+    }
+
+    function getDefaultModelName(item = null) {
+      const groups = item ? getModelGroupsForProtector(item) : phoneModelGroups;
+      for (const group of groups) {
         if (group.models && group.models.length > 0) return group.models[0];
       }
       return "未指定型號（待確認）";
     }
 
-    function hasModelInGroups(modelName) {
+    function hasModelInGroups(modelName, groups = phoneModelGroups) {
       if (modelName === "未指定型號（待確認）") return true;
-      return phoneModelGroups.some(group => group.models.includes(modelName));
+      return groups.some(group => group.models.includes(modelName));
     }
 
     function syncSelectedProtectorModels() {
-      const fallbackModel = getDefaultModelName();
       protectorItems.forEach(p => {
+        const groups = getModelGroupsForProtector(p);
         const prev = selectedProtectorModels[p.id];
-        if (!prev || !hasModelInGroups(prev)) {
-          selectedProtectorModels[p.id] = fallbackModel;
+        if (!prev || !hasModelInGroups(prev, groups)) {
+          selectedProtectorModels[p.id] = getDefaultModelName(p);
         }
       });
     }
@@ -2085,9 +2173,9 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       }
     }
 
-    function buildModelDropdownOptions(selectedValue) {
+    function buildModelDropdownOptions(selectedValue, groups = phoneModelGroups) {
       const optionsHtml = [];
-      phoneModelGroups.forEach(group => {
+      groups.forEach(group => {
         if (!group.models || !group.models.length) return;
         optionsHtml.push(`<optgroup label="${escapeHtml(group.brand)}">`);
         group.models.forEach(model => {
@@ -2150,9 +2238,11 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       }
 
       grid.innerHTML = filtered.map(item => {
-        const currentModel = selectedProtectorModels[item.id] || getDefaultModelName();
+        const modelGroups = getModelGroupsForProtector(item);
+        const currentModel = selectedProtectorModels[item.id] || getDefaultModelName(item);
         const qtyInCart = getCartItemQty(`${item.id}__${currentModel}`);
         const displayPrice = item.priceLabel ? escapeHtml(item.priceLabel) : `NT$${Number(item.price).toLocaleString()}`;
+        const modelLabel = isHodaProtector(item) ? "選擇支援機型（HODA 2.5D）" : "選擇手機 / 平板型號";
         return `
           <div class="rounded-2xl border border-black/[0.06] hover:border-black/[0.12] bg-[#fbfbfd] p-5 flex flex-col justify-between gap-4 transition">
             <div class="space-y-2.5">
@@ -2181,7 +2271,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
 
             <div class="space-y-2.5 pt-3 border-t border-black/[0.06]">
               <label for="modelSelect-${escapeHtml(item.id)}" class="block text-[11px] font-medium text-[#6e6e73]">
-                選擇手機 / 平板型號
+                ${modelLabel}
               </label>
               <select
                 id="modelSelect-${escapeHtml(item.id)}"
@@ -2189,7 +2279,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
                 onchange="onProtectorModelChange(this.dataset.protectorId, this.value)"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-white hover:border-black/20 border border-black/[0.1] focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 text-xs sm:text-sm font-medium text-[#1d1d1f] focus:outline-none transition"
               >
-                ${buildModelDropdownOptions(currentModel)}
+                ${buildModelDropdownOptions(currentModel, modelGroups)}
               </select>
 
               <button
@@ -2544,7 +2634,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
             "products?select=slug,category,brand,name,spec,price,price_label,features,status,is_new,note,image_url,sort_order,product_variants(variant_code,label,price,size_scope,image_url,sort_order)&is_active=eq.true&order=sort_order.asc,id.asc"
           ),
           fetchSupabaseTable(
-            "device_brands?select=name,sort_order,device_models(name,device_type,sort_order)&is_active=eq.true&order=sort_order.asc,id.asc"
+            "device_brands?select=name,sort_order,device_models(name,device_type,catalog_scope,sort_order)&is_active=eq.true&order=sort_order.asc,id.asc"
           )
         ]);
 
@@ -2645,17 +2735,37 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
         }
 
         if (Array.isArray(brandsRows) && brandsRows.length > 0) {
-          const nextGroups = brandsRows
+          const hodaBrandLabelMap = {
+            "iPhone / iPad": "Apple iPhone",
+            "三星（手機 / 平板）": "三星 Samsung",
+            "小米 & 紅米": "小米 Xiaomi"
+          };
+
+          const nextGeneralGroups = brandsRows
             .map(b => ({
               brand: b.name,
               models: (Array.isArray(b.device_models) ? [...b.device_models] : [])
+                .filter(m => (m.catalog_scope || "general") !== "hoda_25d")
                 .sort((a, b2) => (a.sort_order ?? 0) - (b2.sort_order ?? 0))
                 .map(m => m.name)
             }))
             .filter(g => g.models.length > 0);
 
-          if (nextGroups.length > 0) {
-            phoneModelGroups = nextGroups;
+          const nextHodaGroups = brandsRows
+            .map(b => ({
+              brand: hodaBrandLabelMap[b.name] || b.name,
+              models: (Array.isArray(b.device_models) ? [...b.device_models] : [])
+                .filter(m => m.catalog_scope === "hoda_25d" || m.catalog_scope === "both")
+                .sort((a, b2) => (a.sort_order ?? 0) - (b2.sort_order ?? 0))
+                .map(m => m.name)
+            }))
+            .filter(g => g.models.length > 0);
+
+          if (nextGeneralGroups.length > 0) {
+            phoneModelGroups = nextGeneralGroups;
+          }
+          if (nextHodaGroups.length > 0) {
+            hodaModelGroups = nextHodaGroups;
           }
         }
 
