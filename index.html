@@ -468,6 +468,42 @@
       </div>
     </section>
 
+    <!-- 每日科技短片輪播（自動同步 TechDroider 官方 YouTube） -->
+    <section id="dailyTechVideoSection" class="bg-white rounded-[24px] sm:rounded-[28px] p-5 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-4 sm:space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-black/[0.06]">
+        <div class="space-y-1">
+          <div class="flex items-center flex-wrap gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">Daily Tech Reel・每日自動輪播</span>
+            <span id="dailyVideoCounter" class="px-2 py-0.5 rounded-full bg-[#f5f5f7] text-[10px] font-medium text-[#6e6e73] tabular-nums">今日精選</span>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-semibold tracking-tight text-[#1d1d1f]">每日科技短片</h2>
+          <p class="text-xs text-[#6e6e73]">
+            每日自動更新與輪播熱門新機與手機科技短片・來源：
+            <a href="https://www.youtube.com/@techdroider" target="_blank" rel="noopener noreferrer" class="text-[#0071e3] hover:underline font-medium">YouTube @techdroider ↗</a>
+          </p>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0 self-start sm:self-end">
+          <button
+            onclick="stepDailyVideo(-1)"
+            class="px-3 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition active:scale-95"
+          >
+            ‹ 上一支
+          </button>
+          <button
+            onclick="stepDailyVideo(1)"
+            class="px-3 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition active:scale-95"
+          >
+            下一支 ›
+          </button>
+        </div>
+      </div>
+
+      <div id="dailyVideoPlayerContainer" class="max-w-2xl mx-auto space-y-3">
+        <!-- 由 JS 渲染點擊播放預覽框與標題 -->
+      </div>
+    </section>
+
     <!-- 頁尾：極簡瀏覽人數與資料同步狀態 -->
     <footer class="pt-3 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[11px] text-[#86868b] px-1 border-t border-black/[0.05]">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -1772,12 +1808,14 @@
       const secProt = document.getElementById("protectors");
       const secCable = document.getElementById("cowhorn");
       const secCharger = document.getElementById("chargerSection");
+      const secDailyVideo = document.getElementById("dailyTechVideoSection");
       const uagBackBtn = document.getElementById("uagBackBtn");
       const chargerBackBtn = document.getElementById("chargerBackBtn");
 
       const isSingleCategoryView = safeCat !== "all";
       if (secHero) secHero.classList.toggle("hidden", isSingleCategoryView);
       if (secShortcuts) secShortcuts.classList.toggle("hidden", isSingleCategoryView);
+      if (secDailyVideo) secDailyVideo.classList.toggle("hidden", isSingleCategoryView);
       if (mainNav) {
         mainNav.className = isSingleCategoryView
           ? "flex bg-white/90 backdrop-blur-md rounded-full p-1.5 border border-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.03)] items-center gap-1 overflow-x-auto no-scrollbar"
@@ -2804,6 +2842,142 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       }
     }
 
+    // 每日科技短片（TechDroider 官方 YouTube 預設清單，會自動抓取 data/techdroider-videos.json 最新清單）
+    const DEFAULT_DAILY_VIDEOS = [
+      { videoId: "wanKVJHq8WY", title: "Samsung vs iPhone DROPPED in Water 😨", publishedAt: "2026-12-31T07:50:57+00:00" },
+      { videoId: "pjfsP_n7-f0", title: "REAL Windows Phone Installed on Android 🤯", publishedAt: "2026-12-29T11:52:19+00:00" },
+      { videoId: "sgBP9b-o-6M", title: "Motorola made an iPhone Duo - Motorola Razr Flex 27 Hands On Video", publishedAt: "2026-12-28T14:23:22+00:00" },
+      { videoId: "6_xNIlSzQVM", title: "iPhone 18 Hands On... OMG!", publishedAt: "2026-12-24T13:41:01+00:00" },
+      { videoId: "Qwqa5z0L2zw", title: "Apple Smart Glasses - MIND BLOWING!", publishedAt: "2026-12-23T13:59:49+00:00" },
+      { videoId: "Tcuif0OUDhY", title: "iPhone Duo Hologram - MIND BLOWING!!! 🤯", publishedAt: "2026-12-20T14:41:03+00:00" },
+      { videoId: "K4Xn_sSTfIw", title: "Motorola vs iPhone vs Samsung - SPEED TEST 🤯", publishedAt: "2026-12-18T07:34:09+00:00" },
+      { videoId: "uOV-mqfVuNk", title: "Motorola Signature 27 vs iPhone 18 Pro - Camera Comparison 🤯", publishedAt: "2026-12-17T09:29:57+00:00" }
+    ];
+    let dailyVideos = [...DEFAULT_DAILY_VIDEOS];
+    let dailyVideoIndex = 0;
+    let isDailyVideoPlaying = false;
+
+    function getTodayTaiwanVideoIndex(total) {
+      if (!total) return 0;
+      const twDayNumber = Math.floor((Date.now() + 8 * 3600 * 1000) / 86400000);
+      return ((twDayNumber % total) + total) % total;
+    }
+
+    function getSafeYoutubeId(id) {
+      return typeof id === "string" && /^[a-zA-Z0-9_-]{11}$/.test(id.trim()) ? id.trim() : "";
+    }
+
+    function renderDailyVideo() {
+      const container = document.getElementById("dailyVideoPlayerContainer");
+      const counterEl = document.getElementById("dailyVideoCounter");
+      if (!container || !dailyVideos.length) return;
+
+      const safeIdx = ((dailyVideoIndex % dailyVideos.length) + dailyVideos.length) % dailyVideos.length;
+      dailyVideoIndex = safeIdx;
+      const video = dailyVideos[safeIdx];
+      const vid = getSafeYoutubeId(video.videoId);
+      if (!vid) return;
+
+      const todayIdx = getTodayTaiwanVideoIndex(dailyVideos.length);
+      if (counterEl) {
+        counterEl.textContent = safeIdx === todayIdx
+          ? `今日精選・第 ${safeIdx + 1} / ${dailyVideos.length} 支`
+          : `第 ${safeIdx + 1} / ${dailyVideos.length} 支`;
+      }
+
+      const pubDate = video.publishedAt ? String(video.publishedAt).slice(0, 10) : "";
+      const watchUrl = `https://www.youtube.com/watch?v=${vid}`;
+      const thumbUrl = `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
+
+      const playerHtml = isDailyVideoPlaying
+        ? `
+          <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#1d1d1f] border border-black/[0.08]">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0"
+              title="${escapeHtml(video.title)}"
+              class="w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </div>
+        `
+        : `
+          <button
+            type="button"
+            onclick="playDailyVideo()"
+            aria-label="播放影片：${escapeHtml(video.title)}"
+            class="relative block w-full aspect-video rounded-2xl overflow-hidden bg-[#1d1d1f] border border-black/[0.08] group text-left"
+          >
+            <img
+              src="${thumbUrl}"
+              alt="${escapeHtml(video.title)}"
+              loading="lazy"
+              class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition duration-300"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent flex items-center justify-center">
+              <span class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/90 backdrop-blur-md text-[#1d1d1f] shadow-lg flex items-center justify-center group-hover:scale-105 transition">
+                <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v14l11-7-11-7z"/>
+                </svg>
+              </span>
+            </div>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 text-[11px] text-white/90">
+              <span class="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm font-medium">點擊播放</span>
+              ${pubDate ? `<span class="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm tabular-nums">${escapeHtml(pubDate)}</span>` : ""}
+            </div>
+          </button>
+        `;
+
+      container.innerHTML = `
+        ${playerHtml}
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+          <div class="text-xs sm:text-sm font-medium text-[#1d1d1f] leading-snug line-clamp-2">${escapeHtml(video.title)}</div>
+          <a
+            href="${watchUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 text-xs font-medium text-[#0071e3] hover:underline"
+          >
+            在 YouTube 開啟 ↗
+          </a>
+        </div>
+      `;
+    }
+
+    function playDailyVideo() {
+      isDailyVideoPlaying = true;
+      renderDailyVideo();
+    }
+
+    function stepDailyVideo(delta) {
+      if (!dailyVideos.length) return;
+      dailyVideoIndex = (dailyVideoIndex + delta + dailyVideos.length) % dailyVideos.length;
+      isDailyVideoPlaying = false;
+      renderDailyVideo();
+    }
+
+    async function loadDailyVideos() {
+      dailyVideoIndex = getTodayTaiwanVideoIndex(dailyVideos.length);
+      renderDailyVideo();
+      try {
+        const res = await fetch("data/techdroider-videos.json", { cache: "no-cache" });
+        if (!res.ok) return;
+        const payload = await res.json();
+        const list = Array.isArray(payload?.videos)
+          ? payload.videos.filter(v => v && getSafeYoutubeId(v.videoId))
+          : [];
+        if (list.length > 0) {
+          dailyVideos = list;
+          dailyVideoIndex = getTodayTaiwanVideoIndex(dailyVideos.length);
+          isDailyVideoPlaying = false;
+          renderDailyVideo();
+        }
+      } catch {
+        // 離線或 file:// 開啟時維持內建清單
+      }
+    }
+
     function applyInitialTabFromUrl() {
       const hash = (window.location.hash || "").replace("#", "").toLowerCase();
       const params = new URLSearchParams(window.location.search);
@@ -2822,6 +2996,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
     rerenderAllSections();
     loadCatalogFromSupabase();
     trackAndLoadSiteViews();
+    loadDailyVideos();
   </script>
 </body>
 </html>
