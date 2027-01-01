@@ -45,7 +45,7 @@
     }
   </style>
 </head>
-<body class="pb-32">
+<body class="pb-36 sm:pb-28">
   <!-- 頂部導覽列 -->
   <header class="sticky top-0 z-30 backdrop-blur-xl bg-white/80 border-b border-black/[0.06]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
@@ -281,7 +281,7 @@
               <span class="text-xs text-[#0071e3] group-hover:translate-x-0.5 transition">→</span>
             </div>
             <div class="text-[10px] sm:text-[11px] text-[#6e6e73] leading-snug">
-              <span id="shortcutCountProtector">5</span> 款精選・全機型可選
+              <span id="shortcutCountProtector">20</span> 款精選・含 HODA 2.5D
             </div>
           </div>
         </button>
@@ -468,10 +468,21 @@
       </div>
     </section>
 
-    <!-- 資料同步狀態列 -->
-    <footer class="pt-2 pb-6 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#86868b] px-1">
-      <div>彼特到府工作室｜彼特通訊工作室（<a href="https://line.me/ti/p/5kuLZnyOes" target="_blank" rel="noopener noreferrer" class="underline decoration-black/20 hover:text-[#1d1d1f] transition">加入彼特 LINE</a>）</div>
-      <div id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black/[0.06] text-[#6e6e73] font-medium">
+    <!-- 頁尾：極簡瀏覽人數與資料同步狀態 -->
+    <footer class="pt-3 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[11px] text-[#86868b] px-1 border-t border-black/[0.05]">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <span>彼特到府工作室｜彼特通訊工作室（<a href="https://line.me/ti/p/5kuLZnyOes" target="_blank" rel="noopener noreferrer" class="underline decoration-black/20 hover:text-[#1d1d1f] transition">加入彼特 LINE</a>）</span>
+        <span class="hidden sm:inline text-black/15">•</span>
+        <span id="siteViewBadge" class="inline-flex items-center gap-1.5 text-[#6e6e73]">
+          <svg class="w-3.5 h-3.5 text-[#86868b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span>瀏覽人數</span>
+          <span id="siteViewCount" class="font-medium text-[#1d1d1f] tabular-nums">--</span>
+        </span>
+      </div>
+      <div id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black/[0.06] text-[#6e6e73] font-medium self-start sm:self-auto">
         <span class="w-1.5 h-1.5 rounded-full bg-[#0071e3] animate-pulse"></span>
         <span>正在同步最新雲端報價...</span>
       </div>
@@ -480,39 +491,57 @@
 
   <!-- 底部固定購物車總計列 -->
   <div class="fixed bottom-0 inset-x-0 z-30 bg-white/92 backdrop-blur-xl text-[#1d1d1f] border-t border-black/[0.08] shadow-[0_-4px_24px_rgba(0,0,0,0.05)]">
-    <div class="max-w-5xl mx-auto px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3">
-      <button onclick="openCartDrawer()" class="flex items-center gap-2.5 sm:gap-3 text-left min-w-0 group">
-        <div class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#f5f5f7] border border-black/[0.06] flex items-center justify-center text-[#1d1d1f] shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
-          </svg>
-          <span id="bottomCartQty" class="absolute -top-1 -right-1 min-w-4 h-4 sm:min-w-5 sm:h-5 px-1 rounded-full bg-[#0071e3] text-white text-[10px] font-semibold flex items-center justify-center">
-            0
-          </span>
-        </div>
-        <div class="min-w-0">
-          <div class="text-[10px] sm:text-[11px] text-[#6e6e73] font-medium truncate group-hover:text-[#0071e3] transition">
-            <span class="hidden sm:inline">查看已選明細（</span><span id="bottomCartSummary">尚未挑選商品</span><span class="hidden sm:inline">）</span>
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-6 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
+      <div class="flex items-center justify-between gap-2.5 sm:flex-1 min-w-0">
+        <button onclick="openCartDrawer()" class="flex items-center gap-2.5 sm:gap-3 text-left min-w-0 group">
+          <div class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#f5f5f7] border border-black/[0.06] flex items-center justify-center text-[#1d1d1f] shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span id="bottomCartQty" class="absolute -top-1 -right-1 min-w-4 h-4 sm:min-w-5 sm:h-5 px-1 rounded-full bg-[#0071e3] text-white text-[10px] font-semibold flex items-center justify-center">
+              0
+            </span>
           </div>
-          <div class="text-sm sm:text-lg font-semibold tracking-tight text-[#1d1d1f] leading-tight">
-            <span class="hidden sm:inline">總金額 </span><span id="bottomCartTotal" class="text-[#1d1d1f]">NT$0</span>
+          <div class="min-w-0">
+            <div class="text-[10px] sm:text-[11px] text-[#6e6e73] font-medium truncate group-hover:text-[#0071e3] transition">
+              <span class="hidden sm:inline">查看已選明細（</span><span id="bottomCartSummary">尚未挑選商品</span><span class="hidden sm:inline">）</span>
+            </div>
+            <div class="text-sm sm:text-lg font-semibold tracking-tight text-[#1d1d1f] leading-tight">
+              <span class="hidden sm:inline">總金額 </span><span id="bottomCartTotal" class="text-[#1d1d1f]">NT$0</span>
+            </div>
           </div>
-        </div>
-      </button>
+        </button>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button
           onclick="quickCopyOrder()"
-          class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs sm:text-sm font-medium transition active:scale-[0.98]"
+          class="sm:hidden px-3.5 py-2 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs font-medium transition active:scale-[0.98] shrink-0"
         >
-          複製<span class="hidden sm:inline">訂單</span>
+          複製訂單
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:flex sm:items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          onclick="quickCopyOrder()"
+          class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-sm font-medium transition active:scale-[0.98]"
+        >
+          複製訂單
         </button>
         <a
           href="https://line.me/ti/p/5kuLZnyOes"
           target="_blank"
           rel="noopener noreferrer"
+          class="px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] border border-black/[0.08] text-xs sm:text-sm font-medium transition active:scale-[0.98] flex items-center justify-center gap-1.5"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-[#06c755] shrink-0"></span>
+          <span>有問題要問彼特</span>
+        </a>
+        <a
+          href="https://line.me/ti/p/5kuLZnyOes"
+          target="_blank"
+          rel="noopener noreferrer"
           onclick="copyOrderSilentlyIfNotEmpty()"
-          class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-[#06c755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-medium transition active:scale-[0.98] flex items-center gap-1"
+          class="px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-[#06c755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-medium transition active:scale-[0.98] flex items-center justify-center gap-1"
         >
           <span>傳給彼特</span>
         </a>
@@ -610,10 +639,11 @@
     const NOTES_STORAGE_KEY = "pet_studio_notes_v1";
 
     // 離線 / 載入中預設報價資料（連線 Supabase 成功後會自動以雲端資料取代）
-    // 1. 保貼類報價資料
+    // 1. 保貼類報價資料（含彼特精選 + HODA 2.5D 玻璃貼 15 款）
     const DEFAULT_PROTECTOR_ITEMS = [
       {
         id: "prot-hd-glass",
+        brand: "彼特精選",
         name: "高透滿版鋼化玻璃貼",
         modelHint: "支援多品牌手機與平板，請在下方下拉選單選擇型號",
         price: 390,
@@ -624,6 +654,7 @@
       },
       {
         id: "prot-anti-peep",
+        brand: "彼特精選",
         name: "28度防窺鋼化玻璃貼",
         modelHint: "通勤搭車隱私防護首選，請在下方下拉選單選擇型號",
         price: 490,
@@ -634,6 +665,7 @@
       },
       {
         id: "prot-blue-light",
+        brand: "彼特精選",
         name: "護眼抗藍光玻璃貼",
         modelHint: "長時間追劇 / 滑手機適用，請在下方下拉選單選擇型號",
         price: 450,
@@ -644,6 +676,7 @@
       },
       {
         id: "prot-matte-film",
+        brand: "彼特精選",
         name: "電競霧面抗眩光保護貼",
         modelHint: "手遊玩家 / 戶外強光不易反光，請在下方下拉選單選擇型號",
         price: 420,
@@ -654,6 +687,7 @@
       },
       {
         id: "prot-lens-ring",
+        brand: "彼特精選",
         name: "藍寶石/金屬邊框鏡頭保護貼",
         modelHint: "多鏡頭模組精準貼合，請在下方下拉選單選擇型號",
         price: 290,
@@ -661,6 +695,171 @@
         isNew: true,
         note: "防刮耐磨，減少日常磕碰與閃光干擾",
         imageUrl: "images/protectors/prot-hd-glass.jpg"
+      },
+      {
+        id: "hoda-25d-clear",
+        brand: "HODA",
+        name: "HODA 2.5D 高透玻璃保護貼",
+        modelHint: "HODA 經典高透光滿版玻璃・請在下方選擇手機/平板型號",
+        price: 470,
+        features: ["HODA 2.5D", "高透光", "附全機清潔"],
+        isNew: false,
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/hoda-25d-clear.jpg"
+      },
+      {
+        id: "hoda-25d-matte",
+        brand: "HODA",
+        name: "HODA 2.5D 微米磨砂玻璃保護貼",
+        modelHint: "細緻微米霧面不沾指紋、手遊滑順・請選擇機型",
+        price: 550,
+        features: ["HODA 2.5D", "霧面抗眩光", "附全機清潔"],
+        isNew: false,
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/hoda-25d-matte.jpg"
+      },
+      {
+        id: "hoda-25d-rpf20",
+        brand: "HODA",
+        name: "HODA 2.5D 藍光 RPF20 玻璃保護貼",
+        modelHint: "德國萊因 TÜV RPF20 抗藍光認證・護眼不偏黃",
+        price: 550,
+        features: ["HODA 2.5D", "抗藍光", "附全機清潔"],
+        isNew: false,
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/hoda-25d-rpf20.jpg"
+      },
+      {
+        id: "hoda-25d-blr60",
+        brand: "HODA",
+        name: "HODA 2.5D 藍光 BLR60 玻璃保護貼",
+        modelHint: "德國萊因 TÜV BLR60 高效抗藍光認證・長時間護眼首選",
+        price: 550,
+        features: ["HODA 2.5D", "抗藍光", "附全機清潔"],
+        isNew: false,
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/hoda-25d-blr60.jpg"
+      },
+      {
+        id: "hoda-25d-privacy",
+        brand: "HODA",
+        name: "HODA 2.5D 防窺玻璃保護貼",
+        modelHint: "側視防偷窺隱私保護・正面清晰好閱讀",
+        price: 550,
+        features: ["HODA 2.5D", "防窺隱私", "附全機清潔"],
+        isNew: false,
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/hoda-25d-privacy.jpg"
+      },
+      {
+        id: "hoda-25d-matte-privacy",
+        brand: "HODA",
+        name: "HODA 2.5D 霧面防窺玻璃保護貼",
+        modelHint: "霧面抗指紋結合防窺隱私防護・滑順不反光",
+        price: 630,
+        features: ["HODA 2.5D", "防窺隱私", "霧面抗眩光", "附全機清潔"],
+        isNew: false,
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/hoda-25d-matte-privacy.jpg"
+      },
+      {
+        id: "hoda-25d-ultra-privacy",
+        brand: "HODA",
+        name: "HODA 2.5D 極透防窺玻璃保護貼",
+        modelHint: "高透光率升級防窺塗層・正面更亮更清晰",
+        price: 630,
+        features: ["HODA 2.5D", "防窺隱私", "高透光", "附全機清潔"],
+        isNew: true,
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/hoda-25d-ultra-privacy.jpg"
+      },
+      {
+        id: "hoda-25d-4way-privacy",
+        brand: "HODA",
+        name: "HODA 2.5D 四向防窺玻璃保護貼",
+        modelHint: "360° 上下左右全方位防窺・橫拿追劇一樣安心",
+        price: 630,
+        features: ["HODA 2.5D", "防窺隱私", "附全機清潔"],
+        isNew: true,
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/hoda-25d-4way-privacy.jpg"
+      },
+      {
+        id: "hoda-25d-blr80",
+        brand: "HODA",
+        name: "HODA 2.5D BLR80 抗藍光玻璃保護貼",
+        modelHint: "德國萊因 TÜV BLR80 頂級抗藍光防護・追劇滑手機更舒適",
+        price: 790,
+        features: ["HODA 2.5D", "抗藍光", "附全機清潔"],
+        isNew: true,
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/hoda-25d-blr80.jpg"
+      },
+      {
+        id: "hoda-25d-ar",
+        brand: "HODA",
+        name: "HODA 2.5D AR 抗反射玻璃保護貼",
+        modelHint: "光學級 AR 抗反射鍍膜・大幅降低強光反光、還原原色",
+        price: 790,
+        features: ["HODA 2.5D", "AR抗反射", "高透光", "附全機清潔"],
+        isNew: true,
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/hoda-25d-ar.jpg"
+      },
+      {
+        id: "hoda-25d-ar-ultra-privacy",
+        brand: "HODA",
+        name: "HODA 2.5D AR 抗反射極透防窺玻璃保護貼",
+        modelHint: "AR 抗反射結合極透防窺・低反光同時守護隱私",
+        price: 950,
+        features: ["HODA 2.5D", "AR抗反射", "防窺隱私", "附全機清潔"],
+        isNew: true,
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/hoda-25d-ar-ultra-privacy.jpg"
+      },
+      {
+        id: "hoda-25d-ar-4way-privacy",
+        brand: "HODA",
+        name: "HODA 2.5D AR 抗反射四向防窺玻璃保護貼",
+        modelHint: "AR 抗反射結合 360° 四向防窺・橫直都防窺且清晰",
+        price: 950,
+        features: ["HODA 2.5D", "AR抗反射", "防窺隱私", "附全機清潔"],
+        isNew: true,
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/hoda-25d-ar-4way-privacy.jpg"
+      },
+      {
+        id: "hoda-25d-ar-blr80",
+        brand: "HODA",
+        name: "HODA 2.5D AR 抗反射 BLR80 玻璃保護貼",
+        modelHint: "AR 抗反射結合 BLR80 頂級抗藍光・戶外清晰又護眼",
+        price: 1030,
+        features: ["HODA 2.5D", "AR抗反射", "抗藍光", "附全機清潔"],
+        isNew: true,
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/hoda-25d-ar-blr80.jpg"
+      },
+      {
+        id: "hoda-25d-ar-matte-privacy",
+        brand: "HODA",
+        name: "HODA 2.5D AR 抗反射微米磨砂極透防窺玻璃保護貼",
+        modelHint: "AR 抗反射＋微米霧面＋極透防窺三合一旗艦防護",
+        price: 1030,
+        features: ["HODA 2.5D", "AR抗反射", "霧面抗眩光", "防窺隱私", "附全機清潔"],
+        isNew: true,
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/hoda-25d-ar-matte-privacy.jpg"
+      },
+      {
+        id: "hoda-25d-ar-matte-blr80",
+        brand: "HODA",
+        name: "HODA 2.5D AR 抗反射微米磨砂 BLR80 玻璃保護貼",
+        modelHint: "AR 抗反射＋微米磨砂＋BLR80 頂級抗藍光全能款",
+        price: 1110,
+        features: ["HODA 2.5D", "AR抗反射", "霧面抗眩光", "抗藍光", "附全機清潔"],
+        isNew: true,
+        note: "預約貼膜即享全機清潔服務",
+        imageUrl: "images/protectors/hoda-25d-ar-matte-blr80.jpg"
       }
     ];
 
@@ -1903,7 +2102,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
     }
 
     function renderFeatureChips() {
-      const featureSet = new Set(["全部", "新品上架"]);
+      const featureSet = new Set(["全部", "HODA 2.5D", "AR抗反射", "防窺隱私", "抗藍光", "霧面抗眩光", "高透光", "新品上架"]);
       protectorItems.forEach(item => (item.features || []).forEach(f => featureSet.add(f)));
 
       if (!featureSet.has(selectedFeature)) {
@@ -1959,8 +2158,11 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
             <div class="space-y-2.5">
               ${renderProductImageHtml(item.imageUrl, item.name)}
               <div class="flex items-start justify-between gap-3">
-                <div>
-                  ${item.isNew ? `<div class="text-[11px] font-semibold tracking-wide text-[#bf4800] mb-0.5">全新</div>` : ""}
+                <div class="space-y-1">
+                  <div class="flex items-center flex-wrap gap-1.5">
+                    ${item.brand ? `<span class="px-2 py-0.5 rounded-full bg-white border border-black/[0.06] text-[10px] font-semibold text-[#424245]">${escapeHtml(item.brand)}</span>` : ""}
+                    ${item.isNew ? `<span class="text-[11px] font-semibold tracking-wide text-[#bf4800]">新品</span>` : ""}
+                  </div>
                   <h3 class="font-semibold text-base tracking-tight text-[#1d1d1f]">${escapeHtml(item.name)}</h3>
                   ${item.modelHint ? `<p class="text-xs text-[#6e6e73] mt-1 leading-relaxed">${escapeHtml(item.modelHint)}</p>` : ""}
                 </div>
@@ -2356,6 +2558,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
             if (row.category === "protector") {
               nextProtectors.push({
                 id: row.slug,
+                brand: row.brand || "",
                 name: row.name,
                 modelHint: row.spec || "",
                 price: Number(row.price) || 0,
@@ -2467,6 +2670,46 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       }
     }
 
+    function getVisitSessionKey() {
+      const storageKey = "pet_studio_visit_session_v1";
+      try {
+        let key = sessionStorage.getItem(storageKey);
+        if (!key) {
+          const rand = (crypto?.randomUUID ? crypto.randomUUID().replace(/-/g, "") : `${Date.now()}${Math.random().toString(36).slice(2)}`).slice(0, 28);
+          key = `v1_${rand}`;
+          sessionStorage.setItem(storageKey, key);
+        }
+        return key;
+      } catch {
+        return `v1_${Date.now()}${Math.random().toString(36).slice(2, 10)}`;
+      }
+    }
+
+    async function trackAndLoadSiteViews() {
+      const countEl = document.getElementById("siteViewCount");
+      if (!countEl) return;
+      try {
+        const sessionKey = getVisitSessionKey();
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/record_site_visit`, {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({ p_session_key: sessionKey })
+        });
+        if (!res.ok) throw new Error(`RPC error ${res.status}`);
+        const total = await res.json();
+        if (typeof total === "number" && Number.isFinite(total)) {
+          countEl.textContent = total.toLocaleString();
+        }
+      } catch (err) {
+        console.warn("瀏覽人數讀取失敗：", err);
+        countEl.textContent = "—";
+      }
+    }
+
     function applyInitialTabFromUrl() {
       const hash = (window.location.hash || "").replace("#", "").toLowerCase();
       const params = new URLSearchParams(window.location.search);
@@ -2484,6 +2727,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
     applyInitialTabFromUrl();
     rerenderAllSections();
     loadCatalogFromSupabase();
+    trackAndLoadSiteViews();
   </script>
 </body>
 </html>
