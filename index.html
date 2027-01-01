@@ -229,10 +229,10 @@
       </div>
     </section>
 
-    <!-- 大類別分頁切換列（手機在「全部商品」主頁改由下方 2x2 圖卡操作，避免重複兩排選單） -->
+    <!-- 大類別分頁切換列（手機在首頁改由下方 2x2 圖卡操作，避免重複兩排選單） -->
     <nav id="mainCategoryNav" aria-label="商品大類別" class="hidden sm:flex bg-white/90 backdrop-blur-md rounded-full p-1.5 border border-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.03)] items-center gap-1 overflow-x-auto no-scrollbar">
       <button id="mainCat-all" onclick="setMainCategory('all', true)" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-[#1d1d1f] text-white">
-        全部商品
+        首頁
       </button>
       <button id="mainCat-uag" onclick="setMainCategory('uag', true)" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
         美國軍規 UAG
@@ -248,7 +248,43 @@
       </button>
     </nav>
 
-    <!-- 全部商品主頁限定：四大分類快捷按鈕卡片 -->
+    <!-- 每日科技短片輪播（首頁限定，位於商品分類上方，自動同步 TechDroider 官方 YouTube） -->
+    <section id="dailyTechVideoSection" class="bg-white rounded-[24px] sm:rounded-[28px] p-5 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-4 sm:space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-black/[0.06]">
+        <div class="space-y-1">
+          <div class="flex items-center flex-wrap gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">Daily Tech Reel・每日自動輪播</span>
+            <span id="dailyVideoCounter" class="px-2 py-0.5 rounded-full bg-[#f5f5f7] text-[10px] font-medium text-[#6e6e73] tabular-nums">今日精選</span>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-semibold tracking-tight text-[#1d1d1f]">每日科技短片</h2>
+          <p class="text-xs text-[#6e6e73]">
+            每日自動更新與輪播熱門新機與手機科技短片・來源：
+            <a href="https://www.youtube.com/@techdroider" target="_blank" rel="noopener noreferrer" class="text-[#0071e3] hover:underline font-medium">YouTube @techdroider ↗</a>
+          </p>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0 self-start sm:self-end">
+          <button
+            onclick="stepDailyVideo(-1)"
+            class="px-3 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition active:scale-95"
+          >
+            ‹ 上一支
+          </button>
+          <button
+            onclick="stepDailyVideo(1)"
+            class="px-3 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition active:scale-95"
+          >
+            下一支 ›
+          </button>
+        </div>
+      </div>
+
+      <div id="dailyVideoPlayerContainer" class="max-w-2xl mx-auto space-y-3">
+        <!-- 由 JS 渲染點擊播放預覽框與標題 -->
+      </div>
+    </section>
+
+    <!-- 首頁限定：四大分類快捷按鈕卡片（點選分類後才展開對應商品細項） -->
     <section id="homeCategoryShortcuts" aria-label="商品分類快捷入口" class="space-y-2.5 sm:space-y-3">
       <div class="flex items-center justify-between px-1">
         <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">選擇商品分類</span>
@@ -319,7 +355,7 @@
     </section>
 
     <!-- 1. UAG 軍規耐衝擊保護殼獨立分頁專區（主力 4 機型，每款獨立分類） -->
-    <section id="uagSection" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
+    <section id="uagSection" class="hidden bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-black/[0.06]">
         <div class="space-y-2">
           <div class="flex items-center flex-wrap gap-2">
@@ -338,7 +374,7 @@
             onclick="setMainCategory('all', true)"
             class="hidden px-3.5 py-2 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition"
           >
-            ← 返回全部商品
+            ← 返回首頁
           </button>
           <button
             onclick="copyUagTabLink()"
@@ -371,7 +407,7 @@
     </section>
 
     <!-- 2. 保貼類 -->
-    <section id="protectors" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
+    <section id="protectors" class="hidden bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-black/[0.06]">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">02・Screen Protectors</span>
@@ -392,7 +428,7 @@
     </section>
 
     <!-- 3. 傳輸線類（cowhorn 1米 $350 / 2米 $450 即時切換） -->
-    <section id="cowhorn" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
+    <section id="cowhorn" class="hidden bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-black/[0.06]">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">03・Cables</span>
@@ -427,7 +463,7 @@
     </section>
 
     <!-- 4. 快充充電頭獨立分頁專區（同型號多色下拉選單，即時切換實品圖） -->
-    <section id="chargerSection" class="bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
+    <section id="chargerSection" class="hidden bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-black/[0.06]">
         <div class="space-y-1.5">
           <div class="flex items-center flex-wrap gap-2">
@@ -446,7 +482,7 @@
             onclick="setMainCategory('all', true)"
             class="hidden px-3.5 py-2 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition"
           >
-            ← 返回全部商品
+            ← 返回首頁
           </button>
           <button
             onclick="copyChargerTabLink()"
@@ -465,42 +501,6 @@
       <!-- 充電頭卡片列表（同型號多色下拉選單） -->
       <div id="chargerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- 由 JS 渲染 -->
-      </div>
-    </section>
-
-    <!-- 每日科技短片輪播（自動同步 TechDroider 官方 YouTube） -->
-    <section id="dailyTechVideoSection" class="bg-white rounded-[24px] sm:rounded-[28px] p-5 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-4 sm:space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-black/[0.06]">
-        <div class="space-y-1">
-          <div class="flex items-center flex-wrap gap-2">
-            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">Daily Tech Reel・每日自動輪播</span>
-            <span id="dailyVideoCounter" class="px-2 py-0.5 rounded-full bg-[#f5f5f7] text-[10px] font-medium text-[#6e6e73] tabular-nums">今日精選</span>
-          </div>
-          <h2 class="text-lg sm:text-2xl font-semibold tracking-tight text-[#1d1d1f]">每日科技短片</h2>
-          <p class="text-xs text-[#6e6e73]">
-            每日自動更新與輪播熱門新機與手機科技短片・來源：
-            <a href="https://www.youtube.com/@techdroider" target="_blank" rel="noopener noreferrer" class="text-[#0071e3] hover:underline font-medium">YouTube @techdroider ↗</a>
-          </p>
-        </div>
-
-        <div class="flex items-center gap-1.5 shrink-0 self-start sm:self-end">
-          <button
-            onclick="stepDailyVideo(-1)"
-            class="px-3 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition active:scale-95"
-          >
-            ‹ 上一支
-          </button>
-          <button
-            onclick="stepDailyVideo(1)"
-            class="px-3 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition active:scale-95"
-          >
-            下一支 ›
-          </button>
-        </div>
-      </div>
-
-      <div id="dailyVideoPlayerContainer" class="max-w-2xl mx-auto space-y-3">
-        <!-- 由 JS 渲染點擊播放預覽框與標題 -->
       </div>
     </section>
 
@@ -1823,10 +1823,10 @@
       }
       if (uagBackBtn) uagBackBtn.classList.toggle("hidden", safeCat !== "uag");
       if (chargerBackBtn) chargerBackBtn.classList.toggle("hidden", safeCat !== "charger");
-      if (secUag) secUag.classList.toggle("hidden", !(safeCat === "all" || safeCat === "uag"));
-      if (secProt) secProt.classList.toggle("hidden", !(safeCat === "all" || safeCat === "protector"));
-      if (secCable) secCable.classList.toggle("hidden", !(safeCat === "all" || safeCat === "cable"));
-      if (secCharger) secCharger.classList.toggle("hidden", !(safeCat === "all" || safeCat === "charger"));
+      if (secUag) secUag.classList.toggle("hidden", safeCat !== "uag");
+      if (secProt) secProt.classList.toggle("hidden", safeCat !== "protector");
+      if (secCable) secCable.classList.toggle("hidden", safeCat !== "cable");
+      if (secCharger) secCharger.classList.toggle("hidden", safeCat !== "charger");
 
       if (updateHash) {
         try {
