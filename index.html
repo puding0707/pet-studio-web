@@ -807,7 +807,7 @@
           href="https://line.me/ti/p/5kuLZnyOes"
           target="_blank"
           rel="noopener noreferrer"
-          onclick="copyOrderSilentlyIfNotEmpty()"
+          onclick="return handleBottomLineClick(event)"
           class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#06c755] hover:bg-[#05b34c] text-white transition active:scale-[0.98] flex flex-col items-center justify-center leading-tight"
         >
           <span class="text-xs sm:text-sm font-medium">傳給彼特</span>
@@ -881,7 +881,7 @@
             href="https://line.me/ti/p/5kuLZnyOes"
             target="_blank"
             rel="noopener noreferrer"
-            onclick="copyOrderText()"
+            onclick="return copyOrderAndOpenLine(event)"
             class="w-full py-2.5 px-4 rounded-full bg-[#06c755] hover:bg-[#05b34c] text-white transition flex flex-col items-center justify-center leading-tight"
           >
             <span class="text-xs sm:text-sm font-medium">開啟 LINE 傳送</span>
@@ -2651,8 +2651,15 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       const msg = buildOrderMessage();
       const preview = document.getElementById("orderMessagePreview");
       if (preview) preview.value = msg;
-      navigator.clipboard?.writeText(msg);
+      copyTextWithFallback(msg);
       showToast("已一鍵複製訂單與總金額，可直接貼到彼特 LINE");
+    }
+
+    function copyOrderAndOpenLine(event) {
+      const msg = buildOrderMessage();
+      const preview = document.getElementById("orderMessagePreview");
+      if (preview) preview.value = msg;
+      return copyAndOpenLine(event, msg, "已自動複製訂單與總金額，進 LINE 貼上即可傳送");
     }
 
     function quickCopyOrder() {
@@ -2668,9 +2675,19 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
     function copyOrderSilentlyIfNotEmpty() {
       if (cart.length > 0) {
         const msg = buildOrderMessage();
-        navigator.clipboard?.writeText(msg);
+        copyTextWithFallback(msg);
         showToast("已自動複製訂單文案，開啟 LINE 後直接貼上即可傳送");
       }
+    }
+
+    function handleBottomLineClick(event) {
+      if (activeMainCategory === "tradein") {
+        return sendTradeinToLine(event);
+      }
+      if (cart.length > 0) {
+        return copyAndOpenLine(event, buildOrderMessage(), "已自動複製訂單文案，開啟 LINE 後直接貼上即可傳送");
+      }
+      return true;
     }
 
     function buildModelDropdownOptions(selectedValue, groups = phoneModelGroups) {
@@ -3882,23 +3899,57 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       }
     }
 
-    function copyTextWithFallback(text) {
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-        return;
-      }
+    function copyTextSync(text) {
       try {
         const ta = document.createElement("textarea");
         ta.value = text;
+        ta.setAttribute("readonly", "");
         ta.style.position = "fixed";
-        ta.style.opacity = "0";
+        ta.style.top = "0";
+        ta.style.left = "-9999px";
+        ta.style.fontSize = "16px";
         document.body.appendChild(ta);
+        ta.focus();
         ta.select();
-        document.execCommand("copy");
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand("copy");
         document.body.removeChild(ta);
+        return Boolean(ok);
       } catch {
-        // 忽略瀏覽器剪貼簿限制
+        return false;
       }
+    }
+
+    function copyTextWithFallback(text) {
+      const syncOk = copyTextSync(text);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      return syncOk;
+    }
+
+    function copyAndOpenLine(event, text, toastMsg) {
+      const lineUrl = "https://line.me/ti/p/5kuLZnyOes";
+      const syncOk = copyTextSync(text);
+      if (syncOk) {
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        showToast(toastMsg);
+        return true;
+      }
+      if (navigator.clipboard?.writeText) {
+        if (event) event.preventDefault();
+        navigator.clipboard.writeText(text)
+          .catch(() => {})
+          .finally(() => {
+            showToast(toastMsg);
+            window.location.href = lineUrl;
+          });
+        return false;
+      }
+      showToast(toastMsg);
+      return true;
     }
 
     function sendTradeinToLine(event) {
@@ -3924,9 +3975,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
 
       tradeinState.missingKeys = new Set();
       const msg = buildTradeinMessage();
-      copyTextWithFallback(msg);
-      showToast("已自動複製中古機估價單，進入 LINE 貼上即可傳給彼特");
-      return true;
+      return copyAndOpenLine(event, msg, "已自動複製中古機估價單，進入 LINE 貼上即可傳給彼特");
     }
 
     function applyInitialTabFromUrl() {
