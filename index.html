@@ -67,6 +67,12 @@
           </svg>
           <span>回主頁</span>
         </button>
+        <button onclick="openShareSheet(activeMainCategory)" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition active:scale-95 flex items-center gap-1.5" title="分享專區連結給好友挑選" aria-label="分享頁面">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+          <span class="hidden sm:inline">分享</span>
+        </button>
         <button onclick="setMainCategory('uag', true)" class="hidden md:inline-flex px-3 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition active:scale-95">
           美國軍規 UAG
         </button>
@@ -246,6 +252,9 @@
       <button id="mainCat-charger" onclick="setMainCategory('charger', true)" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
         充電頭
       </button>
+      <button id="mainCat-tradein" onclick="setMainCategory('tradein', true)" class="main-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f5f5f7]">
+        中古機估價
+      </button>
     </nav>
 
     <!-- 每日科技短片輪播（首頁限定，位於商品分類上方，自動同步 TechDroider 官方 YouTube） -->
@@ -352,6 +361,29 @@
           </div>
         </button>
       </div>
+
+      <!-- 中古機估價快捷橫幅卡片 -->
+      <button onclick="setMainCategory('tradein', true)" class="apple-card w-full rounded-2xl p-3.5 sm:p-5 text-left group flex items-center justify-between gap-3 sm:gap-4 active:scale-[0.99]">
+        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-[#f5f5f7] border border-black/[0.05] text-[#1d1d1f] flex items-center justify-center shrink-0 group-hover:scale-105 transition duration-300">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/>
+            </svg>
+          </div>
+          <div class="min-w-0 space-y-0.5">
+            <div class="flex items-center flex-wrap gap-1.5">
+              <span class="font-semibold text-xs sm:text-base text-[#1d1d1f] tracking-tight">中古機線上估價・實務收購</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#f5f5f7] text-[10px] font-medium text-[#0071e3]">免費評估</span>
+            </div>
+            <div class="text-[10px] sm:text-xs text-[#6e6e73] leading-snug">
+              30 秒勾選機況與電池健康度，自動整理清單傳 LINE 由彼特真人報價
+            </div>
+          </div>
+        </div>
+        <span class="shrink-0 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#1d1d1f] text-white text-[11px] sm:text-xs font-medium group-hover:bg-[#0071e3] transition">
+          開始估價 →
+        </span>
+      </button>
     </section>
 
     <!-- 1. UAG 軍規耐衝擊保護殼獨立分頁專區（主力 4 機型，每款獨立分類） -->
@@ -377,10 +409,13 @@
             ← 返回首頁
           </button>
           <button
-            onclick="copyUagTabLink()"
-            class="px-3.5 py-2 rounded-full bg-white hover:bg-[#f5f5f7] text-[#424245] border border-black/[0.08] text-xs font-medium transition"
+            onclick="openShareSheet('uag')"
+            class="px-3.5 py-2 rounded-full bg-white hover:bg-[#f5f5f7] text-[#424245] border border-black/[0.08] text-xs font-medium transition inline-flex items-center gap-1.5"
           >
-            複製 UAG 分頁連結
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+            <span>分享 UAG 分頁</span>
           </button>
         </div>
       </div>
@@ -408,12 +443,30 @@
 
     <!-- 2. 保貼類 -->
     <section id="protectors" class="hidden bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-black/[0.06]">
-        <div>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-black/[0.06]">
+        <div class="space-y-1">
           <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">02・Screen Protectors</span>
-          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] mt-1">保貼類・報價與型號選擇</h2>
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f]">保貼類・報價與型號選擇</h2>
+          <p class="text-xs text-[#6e6e73]">選擇手機或平板型號後加入購物車</p>
         </div>
-        <p class="text-xs text-[#6e6e73]">選擇手機或平板型號後加入購物車</p>
+        <div class="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-end">
+          <button
+            id="protectorBackBtn"
+            onclick="setMainCategory('all', true)"
+            class="hidden px-3.5 py-2 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition"
+          >
+            ← 返回首頁
+          </button>
+          <button
+            onclick="openShareSheet('protector')"
+            class="px-3.5 py-2 rounded-full bg-white hover:bg-[#f5f5f7] text-[#424245] border border-black/[0.08] text-xs font-medium transition inline-flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+            <span>分享保貼分頁</span>
+          </button>
+        </div>
       </div>
 
       <!-- 功能篩選標籤列 -->
@@ -429,17 +482,38 @@
 
     <!-- 3. 傳輸線類（cowhorn 1米 $350 / 2米 $450 即時切換） -->
     <section id="cowhorn" class="hidden bg-white rounded-[28px] p-6 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-black/[0.06]">
-        <div>
-          <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">03・Cables</span>
-          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] mt-1">傳輸線類・cowhorn</h2>
-          <p class="text-xs text-[#6e6e73] mt-1">
-            切換長度規格後加入購物車，系統將自動帶入對應金額。
-          </p>
+      <div class="flex flex-col gap-4 pb-5 border-b border-black/[0.06]">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#86868b]">03・Cables</span>
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1d1d1f] mt-1">傳輸線類・cowhorn</h2>
+            <p class="text-xs text-[#6e6e73] mt-1">
+              切換長度規格後加入購物車，系統將自動帶入對應金額。
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-end">
+            <button
+              id="cableBackBtn"
+              onclick="setMainCategory('all', true)"
+              class="hidden px-3.5 py-2 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition"
+            >
+              ← 返回首頁
+            </button>
+            <button
+              onclick="openShareSheet('cable')"
+              class="px-3.5 py-2 rounded-full bg-white hover:bg-[#f5f5f7] text-[#424245] border border-black/[0.08] text-xs font-medium transition inline-flex items-center gap-1.5"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+              </svg>
+              <span>分享傳輸線分頁</span>
+            </button>
+          </div>
         </div>
 
         <!-- Apple 風格分段切換開關 -->
-        <div class="inline-flex p-1 rounded-full bg-[#f5f5f7] border border-black/[0.06] self-start sm:self-auto">
+        <div class="inline-flex p-1 rounded-full bg-[#f5f5f7] border border-black/[0.06] self-start">
           <button
             id="lenBtn1m"
             onclick="setCableLength('1m')"
@@ -485,10 +559,13 @@
             ← 返回首頁
           </button>
           <button
-            onclick="copyChargerTabLink()"
-            class="px-3.5 py-2 rounded-full bg-white hover:bg-[#f5f5f7] text-[#424245] border border-black/[0.08] text-xs font-medium transition"
+            onclick="openShareSheet('charger')"
+            class="px-3.5 py-2 rounded-full bg-white hover:bg-[#f5f5f7] text-[#424245] border border-black/[0.08] text-xs font-medium transition inline-flex items-center gap-1.5"
           >
-            複製充電頭分頁連結
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+            <span>分享充電頭分頁</span>
           </button>
         </div>
       </div>
@@ -501,6 +578,175 @@
       <!-- 充電頭卡片列表（同型號多色下拉選單） -->
       <div id="chargerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- 由 JS 渲染 -->
+      </div>
+    </section>
+
+    <!-- 5. 中古機估價回收獨立分頁專區（勾選機況 → 自動整理清單傳彼特 LINE 真人估價） -->
+    <section id="tradeinSection" class="hidden bg-white rounded-[28px] p-5 sm:p-8 border border-black/[0.06] shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-black/[0.06]">
+        <div class="space-y-1.5">
+          <div class="flex items-center flex-wrap gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#0071e3]">05・Trade-In・中古機線上估價</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#f5f5f7] text-[11px] font-medium text-[#424245]">真人實務報價</span>
+          </div>
+          <h2 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#1d1d1f]">中古機估價回收</h2>
+          <p class="text-xs sm:text-sm text-[#6e6e73]">
+            依實際機況勾選下方項目，系統會自動整理成完整估價單，一鍵複製並傳給彼特 LINE 取得實務報價區間。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-end">
+          <button
+            id="tradeinBackBtn"
+            onclick="setMainCategory('all', true)"
+            class="hidden px-3.5 py-2 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition"
+          >
+            ← 返回首頁
+          </button>
+          <button
+            onclick="openShareSheet('tradein')"
+            class="px-3.5 py-2 rounded-full bg-white hover:bg-[#f5f5f7] text-[#424245] border border-black/[0.08] text-xs font-medium transition inline-flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+            <span>分享估價分頁</span>
+          </button>
+          <button
+            onclick="resetTradeinForm(true)"
+            class="px-3.5 py-2 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-xs font-medium transition active:scale-95"
+          >
+            清除勾選項目
+          </button>
+        </div>
+      </div>
+
+      <!-- 基本機型資訊 -->
+      <div id="tradeinBasicCard" class="rounded-2xl bg-[#fbfbfd] border border-black/[0.06] p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-semibold text-[#1d1d1f]">基本機型資訊</h3>
+          <span class="text-[11px] text-[#86868b]">先選系統與型號</span>
+        </div>
+
+        <!-- 手機系統 -->
+        <div class="space-y-2">
+          <label class="block text-xs font-medium text-[#424245]">手機系統</label>
+          <div id="tradeinOsBtns" class="inline-flex p-1 rounded-full bg-[#f5f5f7] border border-black/[0.06]">
+            <!-- 由 JS 渲染 iOS / Android -->
+          </div>
+        </div>
+
+        <!-- 手機類別 + 手機機型 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="space-y-1.5">
+            <label for="tradeinBrandSelect" class="block text-xs font-medium text-[#424245]">手機類別（品牌）</label>
+            <select
+              id="tradeinBrandSelect"
+              onchange="onTradeinBrandChange(this.value)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white hover:border-black/20 border border-black/[0.1] focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 text-xs sm:text-sm font-medium text-[#1d1d1f] focus:outline-none transition"
+            >
+              <!-- 由 JS 渲染 -->
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="tradeinModelSelect" class="block text-xs font-medium text-[#424245]">手機機型</label>
+            <select
+              id="tradeinModelSelect"
+              onchange="onTradeinModelChange(this.value)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white hover:border-black/20 border border-black/[0.1] focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 text-xs sm:text-sm font-medium text-[#1d1d1f] focus:outline-none transition"
+            >
+              <!-- 由 JS 渲染 -->
+            </select>
+          </div>
+        </div>
+
+        <!-- 自填機型輸入框（選「其他機型」時展開） -->
+        <div id="tradeinCustomModelWrap" class="hidden space-y-1.5">
+          <label for="tradeinCustomModelInput" class="block text-xs font-medium text-[#424245]">請輸入您的手機完整型號</label>
+          <input
+            id="tradeinCustomModelInput"
+            type="text"
+            oninput="onTradeinCustomModelInput(this.value)"
+            placeholder="例如：iPhone 15 Pro 256G 原色鈦金屬 / Galaxy S24 Ultra"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-black/[0.1] focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 text-xs sm:text-sm text-[#1d1d1f] placeholder:text-[#86868b] focus:outline-none transition"
+          />
+        </div>
+
+        <!-- 儲存容量（選填） -->
+        <div class="space-y-2">
+          <label class="block text-xs font-medium text-[#424245]">儲存容量 <span class="text-[#86868b] font-normal">（選填，填寫可更精準估價）</span></label>
+          <div id="tradeinStorageBtns" class="flex flex-wrap gap-1.5">
+            <!-- 由 JS 渲染容量選項 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 機況分區檢測（開關機／螢幕外觀／相機／其它） -->
+      <div id="tradeinConditionSections" class="space-y-4">
+        <!-- 由 JS 渲染 4 大檢測區塊 -->
+      </div>
+
+      <!-- 補充說明 -->
+      <div class="rounded-2xl bg-[#fbfbfd] border border-black/[0.06] p-4 sm:p-5 space-y-2">
+        <label for="tradeinNoteInput" class="block text-xs sm:text-sm font-semibold text-[#1d1d1f]">補充說明 <span class="text-[#86868b] font-normal text-xs">（選填）</span></label>
+        <input
+          id="tradeinNoteInput"
+          type="text"
+          oninput="onTradeinNoteInput(this.value)"
+          placeholder="例如：保固期限、其餘異常細項、大里／大台中方便面交時間"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-black/[0.1] focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 text-xs sm:text-sm text-[#1d1d1f] placeholder:text-[#86868b] focus:outline-none transition"
+        />
+      </div>
+
+      <!-- 估價單預覽與傳送給彼特 -->
+      <div class="rounded-2xl bg-[#f5f5f7] border border-black/[0.06] p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-0.5">
+            <h3 class="text-sm sm:text-base font-semibold text-[#1d1d1f]">估價單摘要預覽</h3>
+            <p class="text-[11px] text-[#6e6e73]">點選下方按鈕會自動複製這份機況清單，進入 LINE 貼上即可傳給彼特。</p>
+          </div>
+          <span id="tradeinProgressBadge" class="px-2.5 py-1 rounded-full bg-white border border-black/[0.06] text-[11px] font-medium text-[#6e6e73] tabular-nums">
+            已填寫 0 / 11 項機況
+          </span>
+        </div>
+
+        <textarea
+          id="tradeinPreview"
+          rows="7"
+          readonly
+          class="w-full p-3.5 rounded-2xl bg-white border border-black/[0.08] text-xs text-[#1d1d1f] font-mono leading-relaxed focus:outline-none"
+        ></textarea>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
+          <button
+            onclick="resetTradeinForm(true)"
+            class="px-5 py-3 rounded-full bg-white hover:bg-[#e8e8ed] text-[#1d1d1f] border border-black/[0.08] text-xs sm:text-sm font-medium transition active:scale-[0.98]"
+          >
+            清除勾選項目
+          </button>
+          <a
+            id="tradeinSendLineBtn"
+            href="https://line.me/ti/p/5kuLZnyOes"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="return sendTradeinToLine(event)"
+            class="px-6 py-2.5 rounded-full bg-[#06c755] hover:bg-[#05b34c] text-white text-center transition active:scale-[0.98] flex flex-col items-center justify-center leading-tight shadow-xs"
+          >
+            <span class="text-xs sm:text-sm font-semibold">傳給彼特估價</span>
+            <span class="text-[10px] font-normal text-white/90">自動複製・進LINE貼上</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 回收注意事項 -->
+      <div class="rounded-2xl bg-[#fbfbfd] border border-black/[0.05] p-4 sm:p-5 space-y-2">
+        <div class="text-xs font-semibold text-[#1d1d1f]">回收注意事項</div>
+        <ul class="space-y-1 text-[11px] sm:text-xs text-[#6e6e73] list-disc pl-4 leading-relaxed">
+          <li>依機況、電池健康度、外觀與配件完整度給出合理實務報價區間，不玩話術套路，雙方確認同意後才成交。</li>
+          <li>交機前請先自行備份重要資料，並登出 Apple ID／Google 帳號及關閉「尋找我的裝置」。</li>
+          <li>最終收購價格以大里／大台中現場實機檢測結果為準，傳 LINE 時也可一併附上外觀照片加快估價。</li>
+        </ul>
       </div>
     </section>
 
@@ -641,6 +887,77 @@
             <span class="text-xs sm:text-sm font-medium">開啟 LINE 傳送</span>
             <span class="text-[10px] text-white/90 font-normal">自動複製・進LINE貼上</span>
           </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分享專區彈窗（可切換任一專區，支援 LINE 轉傳 / 一鍵複製 / 系統原生分享） -->
+  <div id="shareModal" onclick="if(event.target === this) closeShareSheet();" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full shadow-2xl border border-black/[0.08] overflow-hidden">
+      <div class="px-5 py-4 border-b border-black/[0.06] flex items-center justify-between bg-[#fbfbfd]">
+        <div>
+          <h3 class="text-base sm:text-lg font-semibold tracking-tight text-[#1d1d1f]">分享專區給好友挑選</h3>
+          <p class="text-[11px] text-[#6e6e73]">選擇要分享的分類，對方點連結即可直接進入該專區</p>
+        </div>
+        <button onclick="closeShareSheet()" class="w-8 h-8 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#6e6e73] hover:text-[#1d1d1f] text-sm font-medium flex items-center justify-center transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- 快速切換要分享的專區 -->
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-medium text-[#6e6e73]">選擇分享頁面</div>
+          <div id="shareCategoryPills" class="flex flex-wrap gap-1.5">
+            <!-- 由 JS 渲染 -->
+          </div>
+        </div>
+
+        <!-- 分享文案與專屬連結預覽 -->
+        <div class="rounded-2xl bg-[#f5f5f7] border border-black/[0.06] p-3.5 space-y-2">
+          <div id="shareTargetLabel" class="text-xs font-semibold text-[#1d1d1f]">傳輸線類・cowhorn</div>
+          <div id="shareTargetDesc" class="text-[11px] text-[#6e6e73] leading-relaxed"></div>
+          <div id="shareUrlBox" class="px-3 py-2 rounded-xl bg-white border border-black/[0.06] text-[11px] font-mono text-[#424245] break-all select-all"></div>
+        </div>
+
+        <!-- 分享操作按鈕 -->
+        <div class="space-y-2">
+          <a
+            id="shareLineBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-2.5 px-4 rounded-full bg-[#06c755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-semibold transition active:scale-[0.98] flex items-center justify-center gap-2"
+          >
+            <span>透過 LINE 傳給好友</span>
+          </a>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="copyShareUrlOnly()"
+              class="py-2.5 px-3.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs font-medium transition active:scale-[0.98]"
+            >
+              複製專屬連結
+            </button>
+            <button
+              type="button"
+              onclick="copyShareTextAndUrl()"
+              class="py-2.5 px-3.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-medium transition active:scale-[0.98]"
+            >
+              複製文案＋連結
+            </button>
+          </div>
+
+          <button
+            id="shareNativeBtn"
+            type="button"
+            onclick="triggerNativeShare()"
+            class="hidden w-full py-2.5 px-4 rounded-full bg-white hover:bg-[#f5f5f7] text-[#1d1d1f] border border-black/[0.1] text-xs font-medium transition active:scale-[0.98]"
+          >
+            使用手機系統分享（AirDrop / Messenger 等）
+          </button>
         </div>
       </div>
     </div>
@@ -1781,7 +2098,7 @@
     syncSelectedUagState();
 
     function setMainCategory(cat, updateHash = false) {
-      const validCats = ["all", "uag", "protector", "cable", "charger"];
+      const validCats = ["all", "uag", "protector", "cable", "charger", "tradein"];
       const safeCat = validCats.includes(cat) ? cat : "all";
       activeMainCategory = safeCat;
 
@@ -1790,7 +2107,8 @@
         uag: "mainCat-uag",
         protector: "mainCat-protector",
         cable: "mainCat-cable",
-        charger: "mainCat-charger"
+        charger: "mainCat-charger",
+        tradein: "mainCat-tradein"
       };
 
       document.querySelectorAll(".main-cat-btn").forEach(btn => {
@@ -1808,9 +2126,13 @@
       const secProt = document.getElementById("protectors");
       const secCable = document.getElementById("cowhorn");
       const secCharger = document.getElementById("chargerSection");
+      const secTradein = document.getElementById("tradeinSection");
       const secDailyVideo = document.getElementById("dailyTechVideoSection");
       const uagBackBtn = document.getElementById("uagBackBtn");
+      const protectorBackBtn = document.getElementById("protectorBackBtn");
+      const cableBackBtn = document.getElementById("cableBackBtn");
       const chargerBackBtn = document.getElementById("chargerBackBtn");
+      const tradeinBackBtn = document.getElementById("tradeinBackBtn");
 
       const isSingleCategoryView = safeCat !== "all";
       if (secHero) secHero.classList.toggle("hidden", isSingleCategoryView);
@@ -1822,11 +2144,15 @@
           : "hidden sm:flex bg-white/90 backdrop-blur-md rounded-full p-1.5 border border-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.03)] items-center gap-1 overflow-x-auto no-scrollbar";
       }
       if (uagBackBtn) uagBackBtn.classList.toggle("hidden", safeCat !== "uag");
+      if (protectorBackBtn) protectorBackBtn.classList.toggle("hidden", safeCat !== "protector");
+      if (cableBackBtn) cableBackBtn.classList.toggle("hidden", safeCat !== "cable");
       if (chargerBackBtn) chargerBackBtn.classList.toggle("hidden", safeCat !== "charger");
+      if (tradeinBackBtn) tradeinBackBtn.classList.toggle("hidden", safeCat !== "tradein");
       if (secUag) secUag.classList.toggle("hidden", safeCat !== "uag");
       if (secProt) secProt.classList.toggle("hidden", safeCat !== "protector");
       if (secCable) secCable.classList.toggle("hidden", safeCat !== "cable");
       if (secCharger) secCharger.classList.toggle("hidden", safeCat !== "charger");
+      if (secTradein) secTradein.classList.toggle("hidden", safeCat !== "tradein");
 
       if (updateHash) {
         try {
@@ -1851,22 +2177,174 @@
 
     function goHome() {
       closeCartDrawer();
+      closeShareSheet();
       setMainCategory("all", true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    const PUBLIC_SITE_BASE_URL = "https://puding0707.github.io/pet-studio-web/";
+    const SHARE_CATEGORY_META = [
+      {
+        key: "all",
+        shortLabel: "首頁",
+        title: "彼特到府工作室｜商品與到府服務首頁",
+        desc: "大里＆大台中到府服務，保護貼、UAG 保護殼、快充線、充電頭與中古機估價一次看："
+      },
+      {
+        key: "uag",
+        shortLabel: "美國軍規 UAG",
+        title: "彼特到府工作室｜美國軍規 UAG 保護殼",
+        desc: "iPhone 18 / 17 Pro & Pro Max 20 款系列，點進來直接挑選款式、型號與顏色："
+      },
+      {
+        key: "protector",
+        shortLabel: "保貼類",
+        title: "彼特到府工作室｜手機保護貼專區（含 HODA 2.5D）",
+        desc: "精選保護貼與 HODA 2.5D 系列，點進來直接挑選款式與手機型號："
+      },
+      {
+        key: "cable",
+        shortLabel: "傳輸線類",
+        title: "彼特到府工作室｜cowhorn 編織快充傳輸線",
+        desc: "65W / 30W 編織快充線（1米 $350 / 2米 $450），點進來直接挑選接頭與長度："
+      },
+      {
+        key: "charger",
+        shortLabel: "充電頭",
+        title: "彼特到府工作室｜GaN 快充充電頭專區",
+        desc: "12 款精選 GaN 快充頭多色可選，點進來直接挑型號與顏色："
+      },
+      {
+        key: "tradein",
+        shortLabel: "中古機估價",
+        title: "彼特到府工作室｜中古機線上估價回收",
+        desc: "30 秒勾選機況與電池健康度，一鍵傳給彼特真人實務報價："
+      }
+    ];
+
+    let activeShareCategory = "all";
+
+    function getShareUrlForCategory(cat) {
+      const isHttp = /^https?:$/i.test(window.location.protocol) && !/^(127\.0\.0\.1|localhost)$/i.test(window.location.hostname);
+      const base = isHttp
+        ? `${window.location.origin}${window.location.pathname}`
+        : PUBLIC_SITE_BASE_URL;
+      return cat && cat !== "all" ? `${base}#${cat}` : base;
+    }
+
+    function getShareMeta(cat) {
+      return SHARE_CATEGORY_META.find(item => item.key === cat) || SHARE_CATEGORY_META[0];
+    }
+
+    function renderShareSheet() {
+      const meta = getShareMeta(activeShareCategory);
+      const url = getShareUrlForCategory(meta.key);
+      const fullText = `${meta.title}\n${meta.desc}\n${url}`;
+
+      const pillsEl = document.getElementById("shareCategoryPills");
+      if (pillsEl) {
+        pillsEl.innerHTML = SHARE_CATEGORY_META.map(item => {
+          const active = item.key === meta.key;
+          return `
+            <button
+              type="button"
+              onclick="selectShareCategory('${item.key}')"
+              class="px-3 py-1.5 rounded-full text-xs font-medium border transition active:scale-95 ${
+                active
+                  ? "bg-[#1d1d1f] text-white border-[#1d1d1f]"
+                  : "bg-white text-[#424245] border-black/[0.08] hover:bg-[#f5f5f7]"
+              }"
+            >
+              ${escapeHtml(item.shortLabel)}
+            </button>
+          `;
+        }).join("");
+      }
+
+      const labelEl = document.getElementById("shareTargetLabel");
+      const descEl = document.getElementById("shareTargetDesc");
+      const urlEl = document.getElementById("shareUrlBox");
+      const lineBtn = document.getElementById("shareLineBtn");
+      const nativeBtn = document.getElementById("shareNativeBtn");
+
+      if (labelEl) labelEl.textContent = meta.title;
+      if (descEl) descEl.textContent = meta.desc;
+      if (urlEl) urlEl.textContent = url;
+      if (lineBtn) {
+        lineBtn.href = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}&text=${encodeURIComponent(`${meta.title}\n${meta.desc}`)}`;
+      }
+      if (nativeBtn) {
+        nativeBtn.classList.toggle("hidden", typeof navigator.share !== "function");
+      }
+    }
+
+    function openShareSheet(cat = activeMainCategory) {
+      activeShareCategory = SHARE_CATEGORY_META.some(i => i.key === cat) ? cat : "all";
+      renderShareSheet();
+      const modal = document.getElementById("shareModal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeShareSheet() {
+      const modal = document.getElementById("shareModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function selectShareCategory(cat) {
+      activeShareCategory = cat;
+      renderShareSheet();
+    }
+
+    function copyShareUrlOnly() {
+      const meta = getShareMeta(activeShareCategory);
+      const url = getShareUrlForCategory(meta.key);
+      copyTextWithFallback(url);
+      showToast(`已複製「${meta.shortLabel}」專屬連結`);
+    }
+
+    function copyShareTextAndUrl() {
+      const meta = getShareMeta(activeShareCategory);
+      const url = getShareUrlForCategory(meta.key);
+      copyTextWithFallback(`${meta.title}\n${meta.desc}\n${url}`);
+      showToast(`已複製「${meta.shortLabel}」分享文案與連結`);
+    }
+
+    async function triggerNativeShare() {
+      if (typeof navigator.share !== "function") {
+        copyShareTextAndUrl();
+        return;
+      }
+      const meta = getShareMeta(activeShareCategory);
+      const url = getShareUrlForCategory(meta.key);
+      try {
+        await navigator.share({
+          title: meta.title,
+          text: `${meta.title}\n${meta.desc}`,
+          url
+        });
+      } catch (err) {
+        if (err && err.name !== "AbortError") {
+          copyShareTextAndUrl();
+        }
+      }
+    }
+
     function copyUagTabLink() {
-      const base = window.location.href.split("#")[0];
-      const url = `${base}#uag`;
-      navigator.clipboard?.writeText(url);
-      showToast("已複製 UAG 保護殼獨立分頁連結");
+      openShareSheet("uag");
     }
 
     function copyChargerTabLink() {
-      const base = window.location.href.split("#")[0];
-      const url = `${base}#charger`;
-      navigator.clipboard?.writeText(url);
-      showToast("已複製充電頭獨立分頁連結");
+      openShareSheet("charger");
+    }
+
+    function copyTradeinTabLink() {
+      openShareSheet("tradein");
     }
 
     function showToast(msg) {
@@ -2978,12 +3456,485 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
       }
     }
 
+    // =========================================================================
+    // 5. 中古機估價回收表單（機況勾選 → 自動整理清單並傳給彼特 LINE）
+    // =========================================================================
+    const TRADEIN_CATALOG = {
+      iOS: {
+        "Apple iPhone": [
+          "iPhone 18 Pro Max", "iPhone 18 Pro", "iPhone 18",
+          "iPhone 17 Pro Max", "iPhone 17 Pro", "iPhone 17 Air", "iPhone 17", "iPhone 17e",
+          "iPhone 16 Pro Max", "iPhone 16 Pro", "iPhone 16 Plus", "iPhone 16", "iPhone 16e",
+          "iPhone 15 Pro Max", "iPhone 15 Pro", "iPhone 15 Plus", "iPhone 15",
+          "iPhone 14 Pro Max", "iPhone 14 Pro", "iPhone 14 Plus", "iPhone 14",
+          "iPhone 13 Pro Max", "iPhone 13 Pro", "iPhone 13", "iPhone 13 mini",
+          "iPhone 12 Pro Max", "iPhone 12 Pro", "iPhone 12", "iPhone 12 mini",
+          "iPhone 11 Pro Max", "iPhone 11 Pro", "iPhone 11", "iPhone SE (第3代 / 第2代)"
+        ],
+        "Apple iPad": [
+          "iPad Pro 13\" / 11\"", "iPad Air 13\" / 11\"", "iPad mini", "iPad (標準版)"
+        ]
+      },
+      Android: {
+        "Samsung 三星": [
+          "Galaxy S26 Ultra", "Galaxy S26+", "Galaxy S26",
+          "Galaxy S25 Ultra", "Galaxy S25 Edge", "Galaxy S25+", "Galaxy S25", "Galaxy S25 FE",
+          "Galaxy S24 Ultra", "Galaxy S24+", "Galaxy S24", "Galaxy S24 FE",
+          "Galaxy S23 Ultra", "Galaxy S23+", "Galaxy S23",
+          "Galaxy Z Fold8 / Fold7 / Fold6 / Fold5",
+          "Galaxy Z Flip8 / Flip7 / Flip6 / Flip5",
+          "Galaxy A57 / A56 / A55 / A36 / A35"
+        ],
+        "Google Pixel": [
+          "Pixel 11 Pro XL", "Pixel 11 Pro", "Pixel 11",
+          "Pixel 10 Pro XL", "Pixel 10 Pro", "Pixel 10",
+          "Pixel 9 Pro XL", "Pixel 9 Pro", "Pixel 9", "Pixel 9a",
+          "Pixel 8 Pro", "Pixel 8", "Pixel 8a", "Pixel 7 Pro", "Pixel 7"
+        ],
+        "OPPO": [
+          "Find X9 Ultra / Find X9 Pro", "Find X8 Pro / Find X8",
+          "Reno 14 Pro / Reno 14 / Reno 14 F",
+          "Reno 13 Pro / Reno 13", "Reno 12 Pro / Reno 12", "Reno 11 Pro / Reno 11"
+        ],
+        "vivo": [
+          "X300 Ultra / X300 Pro / X300",
+          "X200 Pro / X200 / X200 FE",
+          "X100 Pro / X100", "V50 / V40 / V30 系列"
+        ],
+        "小米 / Redmi / POCO": [
+          "小米 17 Ultra / 17 Pro / 17",
+          "小米 15 Ultra / 15 Pro / 15",
+          "小米 14 Ultra / 14T Pro / 14",
+          "Redmi Note 14 / 13 系列", "POCO F7 / F6 / X7 系列"
+        ],
+        "ASUS 華碩": [
+          "ROG Phone 9 Pro / ROG Phone 9",
+          "ROG Phone 8 Pro / ROG Phone 8",
+          "Zenfone 12 Ultra", "Zenfone 11 Ultra", "Zenfone 10"
+        ],
+        "SONY": [
+          "Xperia 1 VII / 1 VI / 1 V",
+          "Xperia 5 V", "Xperia 10 VI / 10 V"
+        ],
+        "其他 Android 品牌": []
+      }
+    };
+
+    const TRADEIN_STORAGE_OPTIONS = ["64GB", "128GB", "256GB", "512GB", "1TB", "不確定"];
+
+    const TRADEIN_CONDITION_GROUPS = [
+      {
+        title: "開／關機功能",
+        fields: [
+          {
+            key: "power",
+            label: "開關機功能",
+            options: ["正常開機", "無法開機"]
+          }
+        ]
+      },
+      {
+        title: "螢幕／手機外觀",
+        fields: [
+          {
+            key: "frame",
+            label: "邊框",
+            options: ["完好無傷", "輕微痕跡", "明顯痕跡", "明顯撞傷", "明顯變形"]
+          },
+          {
+            key: "back",
+            label: "背蓋",
+            options: ["完好無傷", "輕微痕跡", "明顯痕跡", "明顯撞傷", "背玻破損"]
+          },
+          {
+            key: "display",
+            label: "液晶觸碰顯示",
+            options: [
+              "正常無傷痕",
+              "輕微刮傷",
+              "明顯刮傷／些微老化／泛黃／亮點",
+              "非原廠螢幕",
+              "顯示異常／破損／無法觸碰／烙印"
+            ]
+          }
+        ]
+      },
+      {
+        title: "相機功能",
+        fields: [
+          {
+            key: "frontCam",
+            label: "前自拍相機",
+            options: ["正常", "鏡頭內有黑點或異物", "故障"]
+          },
+          {
+            key: "rearCam",
+            label: "後相機",
+            options: ["正常", "鏡頭內有黑點或異物", "故障"]
+          }
+        ]
+      },
+      {
+        title: "其它",
+        fields: [
+          {
+            key: "biometric",
+            label: "生物辨識功能",
+            options: ["正常", "指紋辨識 NG", "臉部辨識 NG"]
+          },
+          {
+            key: "box",
+            label: "是否含有原廠外盒",
+            options: ["有原廠外盒", "沒有原廠外盒"]
+          },
+          {
+            key: "accessories",
+            label: "是否有原廠配件",
+            options: ["有原廠配件／無缺件", "無原廠配件／缺件"]
+          },
+          {
+            key: "otherIssue",
+            label: "其餘功能性異常",
+            options: ["無異常", "有異常"]
+          },
+          {
+            key: "battery",
+            label: "電池健康度",
+            options: ["高於 91%（含）", "86%～90%", "81%～85%", "低於 81% 或無法顯示健康度"]
+          }
+        ]
+      }
+    ];
+
+    const TRADEIN_REQUIRED_FIELDS = TRADEIN_CONDITION_GROUPS.flatMap(g => g.fields);
+    const TRADEIN_CUSTOM_MODEL_VALUE = "__custom__";
+
+    const tradeinState = {
+      os: "iOS",
+      brand: "",
+      model: "",
+      customModel: "",
+      storage: "",
+      note: "",
+      conditions: {},
+      missingKeys: new Set()
+    };
+
+    function renderTradeinOsButtons() {
+      const container = document.getElementById("tradeinOsBtns");
+      if (!container) return;
+      container.innerHTML = ["iOS", "Android"].map(os => {
+        const active = tradeinState.os === os;
+        return `
+          <button
+            type="button"
+            onclick="selectTradeinOs('${os}')"
+            class="px-5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition ${
+              active
+                ? "bg-white text-[#1d1d1f] shadow-xs"
+                : "text-[#6e6e73] hover:text-[#1d1d1f]"
+            }"
+          >
+            ${os}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderTradeinBrandAndModelSelects() {
+      const brandSelect = document.getElementById("tradeinBrandSelect");
+      const modelSelect = document.getElementById("tradeinModelSelect");
+      const customWrap = document.getElementById("tradeinCustomModelWrap");
+      if (!brandSelect || !modelSelect) return;
+
+      const brandsObj = TRADEIN_CATALOG[tradeinState.os] || {};
+      const brandNames = Object.keys(brandsObj);
+      if (tradeinState.brand && !brandNames.includes(tradeinState.brand)) {
+        tradeinState.brand = "";
+        tradeinState.model = "";
+      }
+
+      brandSelect.innerHTML =
+        `<option value="">請選擇手機類別</option>` +
+        brandNames.map(b => `<option value="${escapeHtml(b)}" ${tradeinState.brand === b ? "selected" : ""}>${escapeHtml(b)}</option>`).join("");
+
+      const models = tradeinState.brand ? (brandsObj[tradeinState.brand] || []) : [];
+      if (tradeinState.model && tradeinState.model !== TRADEIN_CUSTOM_MODEL_VALUE && !models.includes(tradeinState.model)) {
+        tradeinState.model = "";
+      }
+
+      if (!tradeinState.brand) {
+        modelSelect.innerHTML = `<option value="">請先選擇手機類別</option>`;
+        modelSelect.disabled = true;
+      } else {
+        modelSelect.disabled = false;
+        modelSelect.innerHTML =
+          `<option value="">請選擇手機機型</option>` +
+          models.map(m => `<option value="${escapeHtml(m)}" ${tradeinState.model === m ? "selected" : ""}>${escapeHtml(m)}</option>`).join("") +
+          `<option value="${TRADEIN_CUSTOM_MODEL_VALUE}" ${tradeinState.model === TRADEIN_CUSTOM_MODEL_VALUE ? "selected" : ""}>其他機型（自行輸入）</option>`;
+      }
+
+      if (customWrap) {
+        customWrap.classList.toggle("hidden", tradeinState.model !== TRADEIN_CUSTOM_MODEL_VALUE);
+      }
+    }
+
+    function renderTradeinStorageButtons() {
+      const container = document.getElementById("tradeinStorageBtns");
+      if (!container) return;
+      container.innerHTML = TRADEIN_STORAGE_OPTIONS.map(opt => {
+        const active = tradeinState.storage === opt;
+        return `
+          <button
+            type="button"
+            onclick="selectTradeinStorage('${opt}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition active:scale-95 ${
+              active
+                ? "bg-[#1d1d1f] text-white border-[#1d1d1f]"
+                : "bg-white text-[#424245] border-black/[0.08] hover:border-black/20"
+            }"
+          >
+            ${opt}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderTradeinConditionSections() {
+      const container = document.getElementById("tradeinConditionSections");
+      if (!container) return;
+
+      container.innerHTML = TRADEIN_CONDITION_GROUPS.map(group => `
+        <div class="rounded-2xl bg-[#fbfbfd] border border-black/[0.06] p-4 sm:p-5 space-y-4">
+          <h3 class="text-sm sm:text-base font-semibold text-[#1d1d1f]">${escapeHtml(group.title)}</h3>
+          <div class="space-y-4">
+            ${group.fields.map(field => {
+              const selected = tradeinState.conditions[field.key] || "";
+              const isMissing = tradeinState.missingKeys.has(field.key);
+              return `
+                <div id="tradeinField-${field.key}" class="space-y-2 ${isMissing ? "p-3 -mx-1 rounded-xl bg-amber-50/70 ring-1 ring-amber-400/60" : ""}">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-medium text-[#1d1d1f]">${escapeHtml(field.label)}</span>
+                    ${isMissing ? `<span class="text-[11px] font-medium text-amber-700">請勾選此項</span>` : ""}
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                    ${field.options.map(opt => {
+                      const active = selected === opt;
+                      return `
+                        <button
+                          type="button"
+                          data-ti-key="${escapeHtml(field.key)}"
+                          data-ti-val="${escapeHtml(opt)}"
+                          onclick="selectTradeinCondition(this.dataset.tiKey, this.dataset.tiVal)"
+                          class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-medium border transition active:scale-[0.98] text-left ${
+                            active
+                              ? "bg-[#1d1d1f] text-white border-[#1d1d1f] shadow-xs"
+                              : "bg-white text-[#424245] border-black/[0.08] hover:border-black/20 hover:bg-[#f5f5f7]"
+                          }"
+                        >
+                          ${escapeHtml(opt)}
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function getTradeinResolvedModelName() {
+      if (tradeinState.model === TRADEIN_CUSTOM_MODEL_VALUE) {
+        return tradeinState.customModel.trim();
+      }
+      return tradeinState.model || "";
+    }
+
+    function buildTradeinMessage() {
+      const modelName = getTradeinResolvedModelName() || "（尚未選擇機型）";
+      const storageText = tradeinState.storage ? ` / ${tradeinState.storage}` : "";
+      const brandText = tradeinState.brand ? `${tradeinState.brand} ` : "";
+
+      const lines = [
+        "您好，想向「彼特到府工作室 / 彼特通訊工作室」詢問中古機估價回收：",
+        `• 手機系統：${tradeinState.os}`,
+        `• 手機機型：${brandText}${modelName}${storageText}`,
+        "----------------------"
+      ];
+
+      TRADEIN_REQUIRED_FIELDS.forEach(field => {
+        const val = tradeinState.conditions[field.key] || "未選擇";
+        lines.push(`• ${field.label}：${val}`);
+      });
+
+      if (tradeinState.note.trim()) {
+        lines.push(`• 補充說明：${tradeinState.note.trim()}`);
+      }
+      lines.push("----------------------");
+      lines.push("麻煩彼特協助評估收購區間與可約檢測時間，謝謝！");
+      return lines.join("\n");
+    }
+
+    function updateTradeinPreview() {
+      const preview = document.getElementById("tradeinPreview");
+      const badge = document.getElementById("tradeinProgressBadge");
+      const filledCount = TRADEIN_REQUIRED_FIELDS.filter(f => Boolean(tradeinState.conditions[f.key])).length;
+      const totalCount = TRADEIN_REQUIRED_FIELDS.length;
+      const hasModel = Boolean(getTradeinResolvedModelName());
+
+      if (preview) {
+        preview.value = buildTradeinMessage();
+      }
+      if (badge) {
+        if (filledCount === totalCount && hasModel) {
+          badge.textContent = "已填寫完成・可傳送估價";
+          badge.className = "px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-medium text-emerald-700";
+        } else {
+          badge.textContent = `已填寫 ${filledCount} / ${totalCount} 項機況`;
+          badge.className = "px-2.5 py-1 rounded-full bg-white border border-black/[0.06] text-[11px] font-medium text-[#6e6e73] tabular-nums";
+        }
+      }
+    }
+
+    function selectTradeinOs(os) {
+      if (tradeinState.os === os) return;
+      tradeinState.os = os;
+      tradeinState.brand = "";
+      tradeinState.model = "";
+      tradeinState.customModel = "";
+      const customInput = document.getElementById("tradeinCustomModelInput");
+      if (customInput) customInput.value = "";
+      renderTradeinOsButtons();
+      renderTradeinBrandAndModelSelects();
+      updateTradeinPreview();
+    }
+
+    function onTradeinBrandChange(brand) {
+      tradeinState.brand = brand;
+      const models = brand ? ((TRADEIN_CATALOG[tradeinState.os] || {})[brand] || []) : [];
+      tradeinState.model = brand && models.length === 0 ? TRADEIN_CUSTOM_MODEL_VALUE : "";
+      tradeinState.customModel = "";
+      const customInput = document.getElementById("tradeinCustomModelInput");
+      if (customInput) customInput.value = "";
+      renderTradeinBrandAndModelSelects();
+      updateTradeinPreview();
+    }
+
+    function onTradeinModelChange(model) {
+      tradeinState.model = model;
+      const customWrap = document.getElementById("tradeinCustomModelWrap");
+      if (customWrap) {
+        customWrap.classList.toggle("hidden", model !== TRADEIN_CUSTOM_MODEL_VALUE);
+      }
+      updateTradeinPreview();
+    }
+
+    function onTradeinCustomModelInput(val) {
+      tradeinState.customModel = val;
+      updateTradeinPreview();
+    }
+
+    function selectTradeinStorage(opt) {
+      tradeinState.storage = tradeinState.storage === opt ? "" : opt;
+      renderTradeinStorageButtons();
+      updateTradeinPreview();
+    }
+
+    function selectTradeinCondition(key, val) {
+      tradeinState.conditions[key] = tradeinState.conditions[key] === val ? "" : val;
+      if (tradeinState.conditions[key]) {
+        tradeinState.missingKeys.delete(key);
+      }
+      renderTradeinConditionSections();
+      updateTradeinPreview();
+    }
+
+    function onTradeinNoteInput(val) {
+      tradeinState.note = val;
+      updateTradeinPreview();
+    }
+
+    function resetTradeinForm(showFeedback = false) {
+      tradeinState.os = "iOS";
+      tradeinState.brand = "";
+      tradeinState.model = "";
+      tradeinState.customModel = "";
+      tradeinState.storage = "";
+      tradeinState.note = "";
+      tradeinState.conditions = {};
+      tradeinState.missingKeys = new Set();
+
+      const customInput = document.getElementById("tradeinCustomModelInput");
+      const noteInput = document.getElementById("tradeinNoteInput");
+      if (customInput) customInput.value = "";
+      if (noteInput) noteInput.value = "";
+
+      renderTradeinOsButtons();
+      renderTradeinBrandAndModelSelects();
+      renderTradeinStorageButtons();
+      renderTradeinConditionSections();
+      updateTradeinPreview();
+
+      if (showFeedback) {
+        showToast("已清除全部估價勾選項目");
+      }
+    }
+
+    function copyTextWithFallback(text) {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+        return;
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch {
+        // 忽略瀏覽器剪貼簿限制
+      }
+    }
+
+    function sendTradeinToLine(event) {
+      const modelName = getTradeinResolvedModelName();
+      if (!tradeinState.brand || !modelName) {
+        if (event) event.preventDefault();
+        const basicCard = document.getElementById("tradeinBasicCard");
+        if (basicCard) basicCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast(!tradeinState.brand ? "請先選擇「手機類別（品牌）」" : "請先選擇或輸入「手機機型」");
+        return false;
+      }
+
+      const missing = TRADEIN_REQUIRED_FIELDS.filter(f => !tradeinState.conditions[f.key]);
+      if (missing.length > 0) {
+        if (event) event.preventDefault();
+        tradeinState.missingKeys = new Set(missing.map(f => f.key));
+        renderTradeinConditionSections();
+        const firstEl = document.getElementById(`tradeinField-${missing[0].key}`);
+        if (firstEl) firstEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast(`尚有 ${missing.length} 項機況未勾選，請先選擇「${missing[0].label}」`);
+        return false;
+      }
+
+      tradeinState.missingKeys = new Set();
+      const msg = buildTradeinMessage();
+      copyTextWithFallback(msg);
+      showToast("已自動複製中古機估價單，進入 LINE 貼上即可傳給彼特");
+      return true;
+    }
+
     function applyInitialTabFromUrl() {
       const hash = (window.location.hash || "").replace("#", "").toLowerCase();
       const params = new URLSearchParams(window.location.search);
       const tabParam = (params.get("tab") || "").toLowerCase();
       const target = tabParam || hash;
-      if (["uag", "protector", "cable", "charger", "all"].includes(target)) {
+      if (["uag", "protector", "cable", "charger", "tradein", "all"].includes(target)) {
         setMainCategory(target, false);
       }
     }
@@ -2992,6 +3943,7 @@ ${note ? `• 補充備註：${note}\n` : ""}• 地點與時間：${area}
 
     // 初始化渲染（先立即呈現預設資料與本地購物車，再背景同步 Supabase 最新資料）
     loadNotesFromStorage();
+    resetTradeinForm(false);
     applyInitialTabFromUrl();
     rerenderAllSections();
     loadCatalogFromSupabase();
